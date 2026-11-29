@@ -48,7 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "XAVIER+", "NBA LP", "MNMT", "Apple TV", "Patriot League TV", "SLN", "BlazerVision",
     "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
     "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
-    "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2"
+    "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
+    "Scripps"
   ];
 
   const SHARED_X_AXIS_VALS = [
@@ -1127,8 +1128,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
+    if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
+
     if (/\bvs\b/.test(matchup)) return '#C28C19';
-    
+
     if (/\bArmy-Navy\b/.test(matchup)) return '#B22234';
 
     if (/\bBig Noon Kickoff\b/.test(matchup)) return '#002a54';
