@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ===========================================================================
   // 2. CONSTANTS & DOM ELEMENT CACHE
   // ===========================================================================
-  
+
   const DIGITAL_NETWORKS = [
     "ESPN+", "FloHockey", "NCHC.tv", "B1G+", "CCHA TV", "Peacock",
     "YouTube", "Midco Sports", "USAHockeyTV.com", "[OffAir]", "TBA", "hudl", "NEC FR",
@@ -53,13 +53,13 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   const SHARED_X_AXIS_VALS = [
-    0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 
-    720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 
+    0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660,
+    720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380,
     1440, 1500, 1560
   ];
   const SHARED_X_AXIS_TEXT = [
-    '12:00 AM', '1:00 AM', '2:00 AM', '3:00 AM', '4:00 AM', '5:00 AM', '6:00 AM', '7:00 AM', '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', 
-    '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM', 
+    '12:00 AM', '1:00 AM', '2:00 AM', '3:00 AM', '4:00 AM', '5:00 AM', '6:00 AM', '7:00 AM', '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
+    '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM',
     '12:00 AM', '1:00 AM', '2:00 AM'
   ];
 
@@ -173,22 +173,22 @@ document.addEventListener("DOMContentLoaded", function () {
   // 3. OPTIMIZED TIMEZONE CONVERSION & ROBUST SEASON YEAR MAPPING
   // ===========================================================================
 
-  const chicagoFormatter = new Intl.DateTimeFormat('en-US', { 
-    timeZone: 'America/Chicago', 
-    year: 'numeric', 
-    month: 'numeric', 
-    day: 'numeric', 
-    hour: 'numeric', 
-    minute: 'numeric', 
-    second: 'numeric', 
-    hour12: false 
+  const chicagoFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+    hour12: false
   });
 
   const offsetCache = {};
 
   function centralDateTimeToEpoch(dateStr, timeStr, defaultYear) {
     if (!dateStr || !timeStr) return 0;
-    
+
     let cleanStr = dateStr.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s*/i, '');
     if (!/\b20\d{2}\b/.test(cleanStr)) {
       cleanStr = `${cleanStr}, ${defaultYear}`;
@@ -206,13 +206,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const utcGuess = Date.UTC(year, month, day, h, m, 0);
     const cacheKey = `${year}-${month}-${day}`;
-    
+
     let offsetMs = offsetCache[cacheKey];
     if (offsetMs === undefined) {
       const parts = chicagoFormatter.formatToParts(new Date(utcGuess));
       const chicagoParts = {};
       parts.forEach(p => chicagoParts[p.type] = p.value);
-      
+
       const chicagoAsUtc = Date.UTC(
         chicagoParts.year,
         chicagoParts.month - 1,
@@ -221,11 +221,11 @@ document.addEventListener("DOMContentLoaded", function () {
         chicagoParts.minute,
         chicagoParts.second
       );
-      
+
       offsetMs = chicagoAsUtc - utcGuess;
       offsetCache[cacheKey] = offsetMs;
     }
-    
+
     return utcGuess - offsetMs;
   }
 
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ===========================================================================
   // 4. DATA LOADING & INITIALIZATION WITH CROSS-YEAR RESOLUTION
   // ===========================================================================
-  
+
   d3.csv("currentWeek/weekFull.csv", raw => {
     const clean = {};
     Object.keys(raw).forEach(key => {
@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       const parsedDate = new Date(cleanStr);
       const m = !isNaN(parsedDate) ? parsedDate.getMonth() : 0;
-      
+
       if (lastMonth !== -1 && m < lastMonth && (lastMonth >= 10 && m <= 2)) {
         rollingYear++;
       }
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.gameData = processedRowsWithYears.map(({ row: d, inferredYear }) => {
       const startEpoch = centralDateTimeToEpoch(d.Date, d.Start_Time, inferredYear);
       const endEpoch = centralDateTimeToEpoch(d.Date, d.End_Time, inferredYear);
-      
+
       let adjustedEndEpoch = endEpoch;
       if (adjustedEndEpoch < startEpoch) {
         adjustedEndEpoch += 24 * 60 * 60 * 1000;
@@ -325,7 +325,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const initialDate = getFirstAvailableDate(window.gameData);
     updateDateSlicerOptions(window.gameData, initialDate);
-    
+
     refreshAllSlicersExcept(null);
     applyFilters();
 
@@ -545,8 +545,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (!isExcluded("conference")) {
-        if (d._isNcaa && !state.isConfAll) {
+        if (!state.isConfAll) {
           if (state.conferences.length === 0) return false;
+          if (!d._isNcaa) return false;
           if (!state.conferences.includes(d._cleanVisitorConf) && !state.conferences.includes(d._cleanHomeConf)) return false;
         }
       }
@@ -615,7 +616,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function renderCheckboxSlicer(containerEl, allId, itemClass, allLabel, items, selectedItems, isAllChecked, onChangeCallback) {
     if (!containerEl) return;
-    
+
     const scrollTop = containerEl.scrollTop;
     containerEl.innerHTML = "";
 
@@ -939,7 +940,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const subsetWithoutDate = getFilteredDataExcept("date");
       const dateSourceData = (subsetWithoutDate.length > 0) ? subsetWithoutDate : window.gameData;
       const firstMatchDate = getFirstAvailableDate(dateSourceData);
-      
+
       const targetDate = (currentSelectedDate && dateSourceData.some(d => d.Date === currentSelectedDate))
         ? currentSelectedDate
         : firstMatchDate;
@@ -1142,7 +1143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (/\bB1G Tailgate\b/.test(matchup)) return '#0f87c9';
     if (/\bCFP Rankings\b/.test(matchup)) return '#C28C19';
 
-    
+
     if (/\bNCAA Tournament Selection Show\b/.test(matchup)) return '#0f7cc1';
 
     if (/\bLive From\b/.test(matchup)) return '#003a6f';
@@ -1320,7 +1321,7 @@ document.addEventListener("DOMContentLoaded", function () {
           base: [game._startMins],
           name: game.Matchup,
           textfont: { size: isNarrow ? 14 : 16 },
-          marker: { 
+          marker: {
             color: teamHexColor,
             line: { color: '#eab308', width: 1.25 },
             cornerradius: "45%"
@@ -1328,7 +1329,7 @@ document.addEventListener("DOMContentLoaded", function () {
           text: [formattedLabel],
           textposition: 'inside',
           insidetextanchor: 'middle',
-          insidetextfont: { 
+          insidetextfont: {
             family: fontStack,
             color: '#ffffff'
           },
@@ -1349,7 +1350,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const ROW_HEIGHT = 58;
     const TOP_MARGIN = 45;
     const BOTTOM_MARGIN = 29;
-    
+
     const totalRows = yTicks.length;
     const calculatedPlotHeight = (totalRows * ROW_HEIGHT) + TOP_MARGIN + BOTTOM_MARGIN;
 
@@ -1379,16 +1380,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const now = new Date();
     const currentYear = now.getFullYear();
     const selectedDateText = DOM.dateFilter ? DOM.dateFilter.value : "";
-    
+
     let cleanSelected = selectedDateText.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s*/i, '');
     if (!/\b20\d{2}\b/.test(cleanSelected)) cleanSelected = `${cleanSelected}, ${currentYear}`;
     const selectedDateParsed = new Date(cleanSelected);
     const startOfSelected = new Date(selectedDateParsed.getFullYear(), selectedDateParsed.getMonth(), selectedDateParsed.getDate()).getTime();
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    
+
     const isToday = !isNaN(startOfSelected) && (startOfSelected === startOfToday);
     const currentMins = now.getHours() * 60 + now.getMinutes();
-    
+
     const shapes = [];
     if (isToday) {
       shapes.push({
@@ -1413,7 +1414,7 @@ document.addEventListener("DOMContentLoaded", function () {
       paper_bgcolor: 'rgba(0,0,0,0)',
       plot_bgcolor: 'rgba(0,0,0,0)',
       barmode: 'stack',
-      bargap: 0.15,      
+      bargap: 0.15,
       autosize: true,
       shapes: shapes,
       margin: { l: 67, r: 0, t: TOP_MARGIN, b: BOTTOM_MARGIN, pad: 0 },
