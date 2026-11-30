@@ -1118,6 +1118,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "WTGL": "#ec2c3f",
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
+    "NCAA Volleyball (W)": "#0f7cc1",
   };
 
   function getHomeTeamColor(matchup, league = "") {
