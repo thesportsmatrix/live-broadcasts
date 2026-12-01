@@ -3,16 +3,17 @@
 "Tue, Dec 01",NCAA Basketball (W),Norfolk State at Iowa State,ESPN+,N,11:00 AM,1:00 PM,MEAC,Big XII
 "Tue, Dec 01",NCAA Basketball (M),Boston College at Georgia,ESPN2,N,4:00 PM,6:00 PM,ACC,SEC
 "Tue, Dec 01",NCAA Basketball (W),Ball State at #18 Maryland,B1G+,Y,5:30 PM,7:30 PM,MAC,Big Ten
-"Tue, Dec 01",NCAA Basketball (M),Columbia at #15 St. John's,ESPN+,Y,5:30 PM,7:30 PM,Ivy League,Big East
 "Tue, Dec 01",NCAA Basketball (M),Villanova at Temple,ESPN+,N,5:30 PM,7:30 PM,Big East,AAC
+"Tue, Dec 01",NCAA Basketball (M),Columbia at #15 St. John's,ESPN+,Y,5:30 PM,7:30 PM,Ivy League,Big East
 "Tue, Dec 01",NCAA Basketball (M),South Carolina at NC State,ACCN,N,6:00 PM,8:00 PM,SEC,ACC
 "Tue, Dec 01",NCAA Basketball (M),UAlbany at Penn State,B1G+,N,6:00 PM,8:00 PM,America East,Big Ten
+"Tue, Dec 01",NCAA Basketball (M),Mississippi Valley State at Michigan,BTN,N,6:00 PM,8:00 PM,SWAC,Big Ten
 "Tue, Dec 01",NBA,Pacers at Cavaliers,DAZN CLE,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 01",NBA,Grizzlies at 76ers,DAZN MEM,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Tue, Dec 01",NCAA Football,CFP Rankings Show,ESPN,Y,6:00 PM,6:30 PM,CFP Rankings,CFP Rankings
 "Tue, Dec 01",NCAA Basketball (M),Jacksonville at UCF,ESPN+,N,6:00 PM,8:00 PM,Atlantic Sun,Big XII
-"Tue, Dec 01",NCAA Basketball (M),Mercyhurst at West Virginia,ESPN+,N,6:00 PM,8:00 PM,NEC,Big XII
 "Tue, Dec 01",NCAA Basketball (M),Stonehill at Providence,ESPN+,N,6:00 PM,8:00 PM,NEC,Big East
+"Tue, Dec 01",NCAA Basketball (M),Mercyhurst at West Virginia,ESPN+,N,6:00 PM,8:00 PM,NEC,Big XII
 "Tue, Dec 01",NCAA Basketball (W),#8 Iowa at Drake,ESPN+,Y,6:00 PM,8:00 PM,Big Ten,Missouri Valley
 "Tue, Dec 01",NCAA Basketball (W),Texas Southern at Texas Tech,ESPN+,N,6:00 PM,8:00 PM,SWAC,Big XII
 "Tue, Dec 01",NCAA Hockey (M),Sacred Heart at Brown,ESPN+,N,6:00 PM,8:30 PM,AHA,ECAC
@@ -26,13 +27,12 @@
 "Tue, Dec 01",NCAA Basketball (M),#25 Pitt at Missouri,SECN,Y,6:00 PM,8:00 PM,ACC,SEC
 "Tue, Dec 01",NCAA Basketball (M),Arkansas at North Carolina,ESPN,N,6:30 PM,8:30 PM,SEC,ACC
 "Tue, Dec 01",NCAA Basketball (M),Wagner at Marquette,ESPN+,N,6:30 PM,8:30 PM,NEC,Big East
-"Tue, Dec 01",NCAA Basketball (W),Central Arkansas at Kansas State,ESPN+,N,6:30 PM,8:30 PM,UAC,Big XII
 "Tue, Dec 01",NCAA Basketball (W),Oral Roberts at Oklahoma State,ESPN+,N,6:30 PM,8:30 PM,Summit League,Big XII
+"Tue, Dec 01",NCAA Basketball (W),Central Arkansas at Kansas State,ESPN+,N,6:30 PM,8:30 PM,UAC,Big XII
 "Tue, Dec 01",NHL,Sharks at Devils,ESPN+,Y,6:30 PM,9:00 PM,Western (Pacific),Eastern (Metropolitan)
 "Tue, Dec 01",NBA,Hawks at Heat,TBA,Y,6:30 PM,9:00 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 01",NCAA Basketball (M),Stephen F. Austin at SMU,ACCNX,N,7:00 PM,9:00 PM,Southland,ACC
 "Tue, Dec 01",NCAA Basketball (W),Omaha at #22 Nebraska,B1G+,Y,7:00 PM,9:00 PM,Summit League,Big Ten
-"Tue, Dec 01",NCAA Basketball (M),Mississippi Valley State at Michigan,BTN,N,7:00 PM,9:00 PM,SWAC,Big Ten
 "Tue, Dec 01",NCAA Basketball (M),Northern Iowa at #10 Kansas,ESPN+,Y,7:00 PM,9:00 PM,Missouri Valley,Big XII
 "Tue, Dec 01",NCAA Basketball (M),North Alabama at DePaul,ESPN+,N,7:00 PM,9:00 PM,UAC,Big East
 "Tue, Dec 01",NCAA Basketball (M),Alcorn State at Iowa State,ESPN+,N,7:00 PM,9:00 PM,SWAC,Big XII
@@ -78,10 +78,10 @@
 "Wed, Dec 02",NBA,Grizzlies at Pistons,DAZN MEM,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Wed, Dec 02",NCAA Basketball (M),Buffalo at Western Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Wed, Dec 02",NCAA Basketball (M),Presbyterian at Butler,ESPN+,N,6:00 PM,8:00 PM,Big South,Big East
-"Wed, Dec 02",NCAA Basketball (M),Central Michigan at Miami (OH),ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Wed, Dec 02",NCAA Basketball (M),Bowling Green at Kent State,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Wed, Dec 02",NCAA Basketball (M),Toledo at Ohio,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Wed, Dec 02",NCAA Basketball (M),Texas Southern at Xavier,ESPN+,N,6:00 PM,8:00 PM,SWAC,Big East
-"Wed, Dec 02",NCAA Basketball (M),Bowling Green at Kent State,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Wed, Dec 02",NCAA Basketball (M),Central Michigan at Miami (OH),ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Wed, Dec 02",NCAA Basketball (M),Monmouth at Cincinnati,ESPN+,N,6:00 PM,8:00 PM,CAA,Big XII
 "Wed, Dec 02",NBA,Nuggets at 76ers,NBA TV,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Wed, Dec 02",NCAA Basketball (M),#12 Vanderbilt at Notre Dame,ACCN,Y,6:15 PM,8:15 PM,SEC,ACC
@@ -281,8 +281,8 @@
 "Sat, Dec 05",NCAA Basketball (W),Radford at Ohio,ESPN+,N,12:00 PM,2:00 PM,Big South,MAC
 "Sat, Dec 05",NCAA Basketball (W),UMass at Binghamton,ESPN+,N,12:00 PM,2:00 PM,MAC,America East
 "Sat, Dec 05",NCAA Hockey (W),Post at Sacred Heart,ESPN+,N,12:00 PM,2:15 PM,NEWHA,NEWHA
-"Sat, Dec 05",NHL,Red Wings at Bruins,ESPN+,Y,12:00 PM,2:30 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Sat, Dec 05",NHL,FL Panthers at Canadiens,ESPN+,Y,12:00 PM,2:30 PM,Eastern (Atlantic),Eastern (Atlantic)
+"Sat, Dec 05",NHL,Red Wings at Bruins,ESPN+,Y,12:00 PM,2:30 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Sat, Dec 05",NCAA Hockey (W),Lindenwood at #14 Mercyhurst,FloSports,Y,12:00 PM,2:15 PM,AHA,AHA
 "Sat, Dec 05",NCAA Football (Pregame),SEC Nation (SEC Championship),SECN,Y,12:00 PM,3:00 PM,SEC,SEC
 "Sat, Dec 05",NCAA Basketball (M),App State at Kentucky,SECN+,N,12:00 PM,2:00 PM,Sun Belt,SEC
@@ -492,8 +492,8 @@
 "Mon, Dec 07",NBA,Hornets at Raptors,TBA,Y,6:30 PM,9:00 PM,Eastern Conference,Eastern Conference
 "Mon, Dec 07",NBA,Nets at Bulls,DAZN (YES),Y,7:00 PM,9:30 PM,Eastern Conference,Eastern Conference
 "Mon, Dec 07",NCAA Basketball (W),Montana State at Houston,ESPN+,N,7:00 PM,9:00 PM,Big Sky,Big XII
+"Mon, Dec 07",NBA,Warriors at Pelicans,Pelicans.com,Y,7:00 PM,9:30 PM,Western Conference,Western Conference
 "Mon, Dec 07",NCAA Basketball (M),William & Mary at #23 Ole Miss,SECN+,Y,7:00 PM,9:00 PM,CAA,SEC
-"Mon, Dec 07",NBA,Warriors at Pelicans,TBA,Y,7:00 PM,9:30 PM,Western Conference,Western Conference
 "Mon, Dec 07",NFL,Cowboys at Seahawks,ESPN/ABC,Y,7:15 PM,10:40 PM,NFC East,NFC West
 "Mon, Dec 07",NHL,Capitals at Canucks,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Mon, Dec 07",NCAA Basketball (M),Alabama State at Oklahoma,SECN,N,8:00 PM,10:00 PM,SWAC,SEC
