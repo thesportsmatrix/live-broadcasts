@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
     "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
     "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
-    "Scripps"
+    "Scripps", "Hudl.com", "Midco/NCHC.tv"
   ];
 
   const SHARED_X_AXIS_VALS = [
