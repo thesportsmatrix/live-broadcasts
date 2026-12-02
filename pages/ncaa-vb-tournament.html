@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="../images/ncaaVB.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090a0c'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23facc15' stroke-width='3'/%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>NCAA Volleyball (W) Tournament Bracket</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* =========================================================================
+       RESPONSIVE FULL-WIDTH BRACKET & GOLD DARK-MODE STYLING
+       ========================================================================= */
+
+    :root {
+      --bracket-gap: clamp(0.12rem, 0.35vw, 0.35rem);
+      color-scheme: dark;
+    }
+
+    /* Override styles.css height: 100% so dead space below content stays black */
+    html,
+    body {
+      height: auto !important;
+      min-height: 100dvh !important;
+      background: #000000 !important;
+      background-color: #000000 !important;
+    }
+
+    .bracket-page-wrapper {
+      min-height: 100dvh;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(0.35rem, 0.9vw, 0.75rem) clamp(0.2rem, 0.5vw, 0.45rem) 1.5rem;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 20%, #16181d 0%, #090a0c 65%, #000000 100%);
+    }
+
+    .bracket-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: clamp(0.45rem, 1vw, 0.8rem);
+      padding: clamp(0.45rem, 1vw, 0.75rem) clamp(0.65rem, 1.5vw, 1.1rem);
+      border-radius: 12px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#141619, #090a0c) padding-box,
+        linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+      letter-spacing: -0.02em;
+    }
+
+    .bracket-main-title {
+      margin: 0;
+      font-size: clamp(0.95rem, 2vw, 1.4rem);
+      font-weight: 700;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bracket-print-btn {
+      background: linear-gradient(180deg, #1d2127 0%, #0d0f12 100%);
+      color: #fef08a;
+      border: 1.5px solid #ca8a04;
+      border-radius: 6px;
+      padding: clamp(0.25rem, 0.6vw, 0.35rem) clamp(0.55rem, 1.2vw, 0.8rem);
+      font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bracket-print-btn:hover {
+      background: linear-gradient(180deg, #292524 0%, #1c1917 100%);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .bracket-frame {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#141619, #090a0c) padding-box,
+        linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
+      box-shadow:
+        0 0 15px rgba(250, 204, 21, 0.2),
+        0 10px 30px rgba(0, 0, 0, 0.95);
+      padding: clamp(0.25rem, 0.65vw, 0.5rem);
+    }
+
+    /* Round Column Headers */
+    .round-headers {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--bracket-gap);
+      margin-bottom: clamp(0.45rem, 1vw, 0.85rem);
+      text-align: center;
+    }
+
+    .round-headers.bottom-headers {
+      margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+    }
+
+    .round-header-label {
+      font-size: clamp(0.46rem, 0.82vw, 0.76rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: clamp(0.2rem, 0.45vw, 0.35rem) 0.1rem;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 8-Column Mirrored Bracket Grid */
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--bracket-gap);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .round-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: clamp(0.25rem, 0.6vw, 0.6rem);
+      min-width: 0;
+      position: relative;
+    }
+
+    /* Matchup Card */
+    .match-card {
+      position: relative;
+      width: 100%;
+      background: #0b0d0f;
+      border: 1px solid #ca8a04;
+      border-radius: clamp(4px, 0.6vw, 7px);
+      overflow: visible;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+      min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .match-card:hover {
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+
+    .match-meta {
+      background: #14171c;
+      border-bottom: 1px solid rgba(202, 138, 4, 0.45);
+      border-radius: clamp(3px, 0.5vw, 6px) clamp(3px, 0.5vw, 6px) 0 0;
+      padding: clamp(0.1rem, 0.25vw, 0.2rem) clamp(0.16rem, 0.38vw, 0.36rem);
+      font-size: clamp(0.42rem, 0.68vw, 0.66rem);
+      line-height: 1.2;
+      color: #fef08a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-slot {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.12rem, 0.3vw, 0.3rem);
+      padding: clamp(0.14rem, 0.32vw, 0.28rem) clamp(0.16rem, 0.38vw, 0.36rem);
+      font-size: clamp(0.45rem, 0.78vw, 0.76rem);
+      line-height: 1.25;
+      color: #f0f0f0;
+      background: #0b0d0f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 0;
+    }
+
+    .team-slot:last-child {
+      border-bottom: none;
+      border-radius: 0 0 clamp(3px, 0.5vw, 6px) clamp(3px, 0.5vw, 6px);
+    }
+
+    .seed-badge {
+      color: #facc15;
+      font-weight: 700;
+      font-size: clamp(0.42rem, 0.72vw, 0.7rem);
+      min-width: clamp(0.5rem, 0.9vw, 0.9rem);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Finals Section: Semifinals & Championship (Centered Between Top & Bottom 32-Team Halves) */
+    .finals-section {
+      margin-top: clamp(1rem, 2.2vw, 1.75rem);
+      margin-bottom: clamp(1rem, 2.2vw, 1.75rem);
+      padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
+      padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+      border-top: 1px solid rgba(202, 138, 4, 0.35);
+      border-bottom: 1px solid rgba(202, 138, 4, 0.35);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.4rem, 1.5vw, 1.5rem);
+      align-items: start;
+    }
+
+    .finals-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .finals-heading {
+      width: 100%;
+      text-align: center;
+      font-size: clamp(0.55rem, 0.95vw, 0.85rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: clamp(0.35rem, 0.8vw, 0.65rem);
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .finals-stage .match-card {
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .championship-stage .match-card {
+      border-color: #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+    }
+
+    .bracket-page-wrapper .footer-copyright {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    /* Bracket Connector Lines (Left flows right; Right flows left) */
+    .round-col.side-left .match-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(-1 * var(--bracket-gap));
+      width: var(--bracket-gap);
+      height: 1.5px;
+      background: rgba(250, 204, 21, 0.55);
+      pointer-events: none;
+    }
+
+    .round-col.r4-left .match-card::after {
+      display: none;
+    }
+
+    .round-col.side-right .match-card::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(-1 * var(--bracket-gap));
+      width: var(--bracket-gap);
+      height: 1.5px;
+      background: rgba(250, 204, 21, 0.55);
+      pointer-events: none;
+    }
+
+    .round-col.r4-right .match-card::before {
+      display: none;
+    }
+
+    /* Portrait & Small-Screen Tuning (Keeps all 8 columns on screen without horizontal scroll) */
+    @media (max-width: 767.98px) and (orientation: portrait) {
+      :root {
+        --bracket-gap: 0.06rem;
+      }
+
+      .bracket-page-wrapper {
+        padding-left: 0.12rem;
+        padding-right: 0.12rem;
+      }
+
+      .bracket-frame {
+        padding: 0.18rem;
+        border-width: 2px;
+        border-radius: 10px;
+      }
+
+      .round-headers {
+        margin-bottom: 0.35rem;
+      }
+
+      .round-headers.bottom-headers {
+        margin-top: 0.5rem;
+      }
+
+      .round-header-label {
+        font-size: 0.38rem;
+        letter-spacing: 0;
+        padding-bottom: 0.15rem;
+      }
+
+      .round-col {
+        gap: 0.18rem;
+      }
+
+      .match-card {
+        border-width: 1px;
+        border-radius: 3px;
+      }
+
+      .match-meta {
+        padding: 0.06rem 0.1rem;
+        font-size: 0.33rem;
+      }
+
+      .team-slot {
+        padding: 0.08rem 0.1rem;
+        gap: 0.06rem;
+        font-size: 0.36rem;
+        line-height: 1.15;
+      }
+
+      .seed-badge {
+        min-width: 0.38rem;
+        font-size: 0.34rem;
+      }
+
+      .finals-section {
+        gap: 0.25rem;
+        margin-top: 0.65rem;
+        margin-bottom: 0.65rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .finals-heading {
+        font-size: 0.42rem;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    /* Landscape Phones & Tablets */
+    @media (max-width: 1024px) and (orientation: landscape) {
+      :root {
+        --bracket-gap: 0.12rem;
+      }
+
+      .round-header-label {
+        font-size: 0.55rem;
+      }
+
+      .match-meta {
+        font-size: 0.46rem;
+      }
+
+      .team-slot {
+        font-size: 0.54rem;
+        padding: 0.14rem 0.18rem;
+      }
+
+      .seed-badge {
+        font-size: 0.5rem;
+      }
+    }
+
+    @media print {
+      .bracket-print-btn,
+      .footer-copyright {
+        display: none !important;
+      }
+
+      html,
+      body,
+      .bracket-page-wrapper {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .bracket-frame {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+      }
+
+      .match-card,
+      .team-slot,
+      .match-meta {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #666666 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bracket-page-wrapper">
+
+    <!-- Title Bar -->
+    <div class="bracket-header-bar">
+      <h1 class="bracket-main-title">NCAA Volleyball (W) Tournament Bracket</h1>
+      <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
+    </div>
+
+    <!-- Full-Fit Mirrored 64-Team Bracket -->
+    <div class="bracket-frame">
+      <div class="bracket-board">
+
+        <!-- ===================================================================
+             TOP HALF (32 TEAMS): TOP-LEFT & TOP-RIGHT REGIONS
+             =================================================================== -->
+        <div class="round-headers">
+          <div class="round-header-label" title="First Round">First Round</div>
+          <div class="round-header-label" title="Second Round">Second Round</div>
+          <div class="round-header-label" title="Third Round">Third Round</div>
+          <div class="round-header-label" title="Quarterfinals">Quarterfinals</div>
+          <div class="round-header-label" title="Quarterfinals">Quarterfinals</div>
+          <div class="round-header-label" title="Third Round">Third Round</div>
+          <div class="round-header-label" title="Second Round">Second Round</div>
+          <div class="round-header-label" title="First Round">First Round</div>
+        </div>
+
+        <div class="bracket-grid">
+
+          <!-- TOP-LEFT - FIRST ROUND (8 Matches / 16 Teams) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">12/03 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Nebraska (31-0)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Fairleigh Dickinson (16-16)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 4:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">South Dakota State (17-10)</span></div>
+              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">Miami (18-11)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 4:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Texas (15-9)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Pepperdine (23-6)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Towson (18-11)</span></div>
+              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">TCU (21-8)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 9:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Oregon (23-5)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Cal Poly (23-7)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Hawai'i (27-4)</span></div>
+              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Missouri (18-11)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 4:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Western Kentucky (25-6)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Yale (19-5)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Fairfield (26-5)</span></div>
+              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Penn State (23-6)</span></div>
+            </div>
+          </div>
+
+          <!-- TOP-LEFT - SECOND ROUND (4 Matches) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/05 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 8:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/05 - 5:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-LEFT - THIRD ROUND (2 Matches) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-LEFT - QUARTERFINALS (1 Match) -->
+          <div class="round-col side-left r4-left">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-RIGHT - QUARTERFINALS (1 Match) -->
+          <div class="round-col side-right r4-right">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-RIGHT - THIRD ROUND (2 Matches) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-RIGHT - SECOND ROUND (4 Matches) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/05 - 5:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/05 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- TOP-RIGHT - FIRST ROUND (8 Matches / 16 Teams) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">12/03 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Kentucky (23-5)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Furman (18-15)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 3:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Toledo (23-5)</span></div>
+              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">Washington (19-9)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 3:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Baylor (18-10)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Eastern Kentucky (28-2)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">American University (22-5)</span></div>
+              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Purdue (20-9)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Vanderbilt (22-4)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Belmont (17-12)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 4:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Lipscomb (21-5)</span></div>
+              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Indiana (17-11)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 4:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Creighton (21-9)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Ball State (20-8)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">New Hampshire (18-8)</span></div>
+              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Wisconsin (22-8)</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             CENTER: SEMIFINALS & CHAMPIONSHIP SECTION
+             =================================================================== -->
+        <div class="finals-section">
+
+          <!-- Left Semifinal (Top-Left QF Winner vs. Bottom-Left QF Winner) -->
+          <div class="finals-stage">
+            <div class="finals-heading">Semifinals</div>
+            <div class="match-card">
+              <div class="match-meta">12/17 - TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name">Winner Nebraska Quadrant</span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name">Winner Louisville Quadrant</span></div>
+            </div>
+          </div>
+
+          <!-- Championship -->
+          <div class="finals-stage championship-stage">
+            <div class="finals-heading">Championship</div>
+            <div class="match-card">
+              <div class="match-meta">12/20 - 2:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- Right Semifinal (Top-Right QF Winner vs. Bottom-Right QF Winner) -->
+          <div class="finals-stage">
+            <div class="finals-heading">Semifinals</div>
+            <div class="match-card">
+              <div class="match-meta">12/17 - TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name">Winner Kentucky Quadrant</span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name">Winner Pitt Quadrant</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===================================================================
+             BOTTOM HALF (32 TEAMS): BOTTOM-LEFT & BOTTOM-RIGHT REGIONS
+             =================================================================== -->
+        <div class="round-headers bottom-headers">
+          <div class="round-header-label" title="First Round">First Round</div>
+          <div class="round-header-label" title="Second Round">Second Round</div>
+          <div class="round-header-label" title="Third Round">Third Round</div>
+          <div class="round-header-label" title="Quarterfinals">Quarterfinals</div>
+          <div class="round-header-label" title="Quarterfinals">Quarterfinals</div>
+          <div class="round-header-label" title="Third Round">Third Round</div>
+          <div class="round-header-label" title="Second Round">Second Round</div>
+          <div class="round-header-label" title="First Round">First Round</div>
+        </div>
+
+        <div class="bracket-grid">
+
+          <!-- BOTTOM-LEFT - FIRST ROUND (8 Matches / 16 Teams) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">SMU (25-5)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Incarnate Word (19-9)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 4:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Colorado (20-8)</span></div>
+              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Illinois (19-11)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 5:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">UCLA (18-11)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Colorado State (25-3)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">San Diego (19-9)</span></div>
+              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Arizona State (25-4)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Tennessee (22-6)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Winthrop (18-7)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 3:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Wright State (22-6)</span></div>
+              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">North Carolina (20-8)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 3:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">Marquette (20-8)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Bowling Green (21-8)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Southeast Missouri State (24-8)</span></div>
+              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Louisville (28-4)</span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-LEFT - SECOND ROUND (4 Matches) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">12/05 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 7:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 5:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-LEFT - THIRD ROUND (2 Matches) -->
+          <div class="round-col side-left">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-LEFT - QUARTERFINALS (1 Match) -->
+          <div class="round-col side-left r4-left">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-RIGHT - QUARTERFINALS (1 Match) -->
+          <div class="round-col side-right r4-right">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-RIGHT - THIRD ROUND (2 Matches) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-RIGHT - SECOND ROUND (4 Matches) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">12/05 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 8:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/05 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+
+          <!-- BOTTOM-RIGHT - FIRST ROUND (8 Matches / 16 Teams) -->
+          <div class="round-col side-right">
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Florida (23-3)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Florida A&M (22-10)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 3:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Georgia Southern (24-7)</span></div>
+              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Stanford (20-10)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 5:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Texas A&M (16-12)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Loyola Marymount (26-3)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 8:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Utah Tech (27-4)</span></div>
+              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">BYU (25-2)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 6:30PM CST</div>
+              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Kansas (21-7)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Tulsa (23-7)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/04 - 4:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Georgia (19-11)</span></div>
+              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Minnesota (18-9)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 3:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">Michigan State (20-10)</span></div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Dayton (25-8)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">12/03 - 6:00PM CST</div>
+              <div class="team-slot"><span class="seed-badge"></span><span class="team-name">Coppin State (24-9)</span></div>
+              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Pitt (29-1)</span></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
