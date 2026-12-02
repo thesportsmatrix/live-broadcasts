@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/png" href="../images/ncaaFB.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>College Football Playoff (CFP) Bracket</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* =========================================================================
+       RESPONSIVE 12-TEAM CFP BRACKET & GOLD DARK-MODE STYLING
+       ========================================================================= */
+
+    :root {
+      --bracket-gap: clamp(0.45rem, 1.4vw, 1.35rem);
+      --connector-color: rgba(250, 204, 21, 0.55);
+      color-scheme: dark;
+    }
+
+    /* Override styles.css height: 100% so dead space below content stays black */
+    html,
+    body {
+      height: auto !important;
+      min-height: 100dvh !important;
+      background: #000000 !important;
+      background-color: #000000 !important;
+    }
+
+    .bracket-page-wrapper {
+      min-height: 100dvh;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(0.45rem, 1.2vw, 1rem) clamp(0.35rem, 1vw, 0.9rem) 1.5rem;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 20%, #16181d 0%, #090a0c 65%, #000000 100%);
+    }
+
+    .bracket-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: clamp(0.5rem, 1.1vw, 0.9rem);
+      padding: clamp(0.5rem, 1vw, 0.8rem) clamp(0.7rem, 1.5vw, 1.15rem);
+      border-radius: 12px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#141619, #090a0c) padding-box,
+        linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+      letter-spacing: -0.02em;
+    }
+
+    .bracket-main-title {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      font-weight: 700;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bracket-print-btn {
+      background: linear-gradient(180deg, #1d2127 0%, #0d0f12 100%);
+      color: #fef08a;
+      border: 1.5px solid #ca8a04;
+      border-radius: 6px;
+      padding: clamp(0.28rem, 0.6vw, 0.38rem) clamp(0.6rem, 1.2vw, 0.85rem);
+      font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bracket-print-btn:hover {
+      background: linear-gradient(180deg, #292524 0%, #1c1917 100%);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .bracket-frame {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#141619, #090a0c) padding-box,
+        linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
+      box-shadow:
+        0 0 15px rgba(250, 204, 21, 0.2),
+        0 10px 30px rgba(0, 0, 0, 0.95);
+      padding: clamp(0.6rem, 1.5vw, 1.25rem);
+    }
+
+    /* 4-Column Progression Headers */
+    .cfp-headers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--bracket-gap);
+      margin-bottom: clamp(0.65rem, 1.4vw, 1.15rem);
+      text-align: center;
+    }
+
+    .cfp-header-label {
+      font-size: clamp(0.62rem, 1.15vw, 0.95rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: clamp(0.25rem, 0.5vw, 0.4rem);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4-Column Bracket Grid */
+    .cfp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--bracket-gap);
+      align-items: stretch;
+      min-height: clamp(440px, 62vh, 680px);
+    }
+
+    .cfp-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      min-width: 0;
+      position: relative;
+    }
+
+    .cfp-pair {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      flex: 1 1 auto;
+      gap: clamp(0.45rem, 1vw, 0.9rem);
+      padding: clamp(0.2rem, 0.5vw, 0.45rem) 0;
+    }
+
+    /* Bracket Connector Lines (Flows Left -> Right) */
+    .cfp-col:not(.col-champ) .match-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(-0.5 * var(--bracket-gap));
+      width: calc(0.5 * var(--bracket-gap));
+      height: 1.5px;
+      background: var(--connector-color);
+      pointer-events: none;
+    }
+
+    .cfp-pair::after {
+      content: "";
+      position: absolute;
+      top: 25%;
+      bottom: 25%;
+      right: calc(-0.5 * var(--bracket-gap));
+      width: 1.5px;
+      background: var(--connector-color);
+      pointer-events: none;
+    }
+
+    .cfp-pair::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(-1 * var(--bracket-gap));
+      width: calc(0.5 * var(--bracket-gap));
+      height: 1.5px;
+      background: var(--connector-color);
+      pointer-events: none;
+    }
+
+    /* Matchup Card */
+    .match-card {
+      position: relative;
+      width: 100%;
+      background: #0b0d0f;
+      border: 1px solid #ca8a04;
+      border-radius: 7px;
+      overflow: visible;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+      min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .match-card:hover {
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+
+    .match-meta {
+      background: #14171c;
+      border-bottom: 1px solid rgba(202, 138, 4, 0.45);
+      border-radius: 6px 6px 0 0;
+      padding: clamp(0.16rem, 0.35vw, 0.28rem) clamp(0.35rem, 0.7vw, 0.55rem);
+      font-size: clamp(0.56rem, 0.85vw, 0.74rem);
+      line-height: 1.2;
+      color: #fef08a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-slot {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.25rem, 0.5vw, 0.45rem);
+      padding: clamp(0.24rem, 0.48vw, 0.42rem) clamp(0.35rem, 0.7vw, 0.55rem);
+      font-size: clamp(0.64rem, 0.98vw, 0.88rem);
+      line-height: 1.25;
+      color: #f0f0f0;
+      background: #0b0d0f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 0;
+    }
+
+    .team-slot:last-child {
+      border-bottom: none;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .seed-badge {
+      color: #facc15;
+      font-weight: 700;
+      font-size: clamp(0.6rem, 0.9vw, 0.82rem);
+      min-width: 1.15rem;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* National Championship Column & Trophy Callout */
+    .col-champ {
+      justify-content: center;
+      gap: clamp(0.75rem, 1.6vw, 1.35rem);
+    }
+
+    .champ-card {
+      border-color: #facc15;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
+    }
+
+    .champ-callout {
+      text-align: center;
+      padding: clamp(0.45rem, 0.9vw, 0.75rem);
+      border-radius: 10px;
+      border: 1px solid rgba(202, 138, 4, 0.45);
+      background: linear-gradient(180deg, rgba(20, 23, 28, 0.9) 0%, rgba(11, 13, 15, 0.95) 100%);
+    }
+
+    .champ-trophy-icon {
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      color: #facc15;
+    }
+
+    .champ-callout-title {
+      font-size: clamp(0.68rem, 1vw, 0.88rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fef08a;
+      line-height: 1.25;
+    }
+
+    .champ-callout-sub {
+      font-size: clamp(0.56rem, 0.8vw, 0.72rem);
+      color: #d4d4d8;
+      margin-top: 0.15rem;
+    }
+
+    .bracket-page-wrapper .footer-copyright {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    /* Small-Screen Tuning (Keeps all 4 columns visible without horizontal scroll) */
+    @media (max-width: 767.98px) {
+      :root {
+        --bracket-gap: 0.28rem;
+      }
+
+      .bracket-frame {
+        padding: 0.45rem;
+        border-width: 2px;
+        border-radius: 10px;
+      }
+
+      .cfp-header-label {
+        font-size: 0.46rem;
+        letter-spacing: 0.01em;
+      }
+
+      .match-card {
+        border-radius: 4px;
+      }
+
+      .match-meta {
+        padding: 0.1rem 0.2rem;
+        font-size: 0.4rem;
+      }
+
+      .team-slot {
+        padding: 0.14rem 0.2rem;
+        gap: 0.14rem;
+        font-size: 0.45rem;
+      }
+
+      .seed-badge {
+        min-width: 0.75rem;
+        font-size: 0.42rem;
+      }
+
+      .champ-callout {
+        padding: 0.3rem;
+      }
+
+      .champ-callout-title {
+        font-size: 0.46rem;
+      }
+
+      .champ-callout-sub {
+        font-size: 0.4rem;
+      }
+    }
+
+    @media print {
+      .bracket-print-btn,
+      .footer-copyright {
+        display: none !important;
+      }
+
+      html,
+      body,
+      .bracket-page-wrapper {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .bracket-frame {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+      }
+
+      .match-card,
+      .team-slot,
+      .match-meta,
+      .champ-callout {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #666666 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bracket-page-wrapper">
+
+    <!-- Title Bar -->
+    <div class="bracket-header-bar">
+      <h1 class="bracket-main-title">College Football Playoff (CFP) Bracket</h1>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
+        <a href="../index.html" class="bracket-print-btn text-decoration-none">Back to Broadcast Matrix</a>
+      </div>
+    </div>
+
+    <!-- 12-Team Left-to-Right CFP Bracket -->
+    <div class="bracket-frame">
+      <div class="cfp-headers">
+        <div class="cfp-header-label" title="First Round">First Round</div>
+        <div class="cfp-header-label" title="Quarterfinals">Quarterfinals</div>
+        <div class="cfp-header-label" title="Semifinals">Semifinals</div>
+        <div class="cfp-header-label" title="National Championship">National Championship</div>
+      </div>
+
+      <div class="cfp-grid">
+
+        <!-- COLUMN 1: FIRST ROUND (4 Campus Games / 8 Teams) -->
+        <div class="cfp-col col-r1">
+          <div class="cfp-pair">
+            <div class="match-card">
+              <div class="match-meta">TBA - Campus Site</div>
+              <div class="team-slot"><span class="seed-badge">12</span><span class="team-name">Boise State (10-2)</span></div>
+              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Tennessee (10-2)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA - Campus Site</div>
+              <div class="team-slot"><span class="seed-badge">9</span><span class="team-name">Texas Tech (11-1)</span></div>
+              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">BYU (10-2)</span></div>
+            </div>
+          </div>
+
+          <div class="cfp-pair">
+            <div class="match-card">
+              <div class="match-meta">TBA - Campus Site</div>
+              <div class="team-slot"><span class="seed-badge">11</span><span class="team-name">Indiana (10-2)</span></div>
+              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Miami (11-1)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA - Campus Site</div>
+              <div class="team-slot"><span class="seed-badge">10</span><span class="team-name">Iowa (10-2)</span></div>
+              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Wake Forest (11-1)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: QUARTERFINALS (4 Bowl Games; Top 4 Seeds Pre-Slotted) -->
+        <div class="cfp-col col-qf">
+          <div class="cfp-pair">
+            <div class="match-card">
+              <div class="match-meta">TBA - Neutral Site Bowl Game</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Notre Dame (11-1)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA - Neutral Site Bowl Game</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Georgia (11-1)</span></div>
+            </div>
+          </div>
+
+          <div class="cfp-pair">
+            <div class="match-card">
+              <div class="match-meta">TBA - Neutral Site Bowl Game</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Texas (10-2)</span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA - Neutral Site Bowl Game</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Utah (12-0)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: SEMIFINALS (2 Bowl Games) -->
+        <div class="cfp-col col-sf">
+          <div class="cfp-pair">
+            <div class="match-card">
+              <div class="match-meta">TBA - Semifinal Bowl</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+            <div class="match-card">
+              <div class="match-meta">TBA - Semifinal Bowl</div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 4: NATIONAL CHAMPIONSHIP -->
+        <div class="cfp-col col-champ">
+          <div class="match-card champ-card">
+            <div class="match-meta">TBA - CFP National Championship</div>
+            <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+            <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+          </div>
+
+          <div class="champ-callout">
+            <div class="champ-trophy-icon" aria-hidden="true">&#127942;</div>
+            <div class="champ-callout-title">CFP National Championship</div>
+            <div class="champ-callout-sub">12-Team Playoff Bracket</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+
+</html>
