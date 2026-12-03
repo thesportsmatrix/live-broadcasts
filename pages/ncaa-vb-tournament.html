@@ -193,7 +193,7 @@
       align-items: center;
       gap: clamp(0.12rem, 0.3vw, 0.3rem);
       padding: clamp(0.14rem, 0.32vw, 0.28rem) clamp(0.16rem, 0.38vw, 0.36rem);
-      font-size: clamp(0.45rem, 0.78vw, 0.76rem);
+      font-size: clamp(0.5625rem, 0.975vw, 0.95rem);
       line-height: 1.25;
       color: #f0f0f0;
       background: #0b0d0f;
@@ -324,10 +324,20 @@
       .bracket-header-bar {
         padding: 0.5rem 0.65rem;
         border-radius: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
       }
 
       .bracket-main-title {
         font-size: 0.98rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .bracket-header-actions {
+        width: 100%;
+        justify-content: space-between !important;
       }
 
       .bracket-print-btn {
@@ -345,6 +355,7 @@
       .bracket-board {
         display: flex;
         flex-direction: column;
+        gap: 0.6rem;
       }
 
       .top-half-scroll {
@@ -355,18 +366,19 @@
         order: 2;
       }
 
-      /* Each 32-team half scrolls horizontally so ~2 rounds (16 teams) show at once */
+      /* Each 32-team half (8 R1 / 4 R2 games) fits inside a viewport-framed vertical & horizontal swipe container */
       .bracket-half-scroll {
-        overflow-x: auto;
-        overflow-y: visible;
+        max-height: calc(100dvh - 7.5rem);
+        overflow: auto;
         -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x proximity;
+        scroll-snap-type: both proximity;
         touch-action: pan-x pan-y;
         scrollbar-width: thin;
         scrollbar-color: rgba(250, 204, 21, 0.55) #111318;
       }
 
       .bracket-half-scroll::-webkit-scrollbar {
+        width: 6px;
         height: 6px;
       }
 
@@ -393,7 +405,7 @@
       }
 
       .round-headers.bottom-headers {
-        margin-top: 0.65rem;
+        margin-top: 0;
       }
 
       .round-header-label {
@@ -419,7 +431,7 @@
       .team-slot {
         padding: 0.14rem 0.18rem;
         gap: 0.12rem;
-        font-size: 0.5rem;
+        font-size: 0.625rem;
         line-height: 1.2;
       }
 
@@ -428,16 +440,30 @@
         font-size: 0.46rem;
       }
 
-      /* Move Semifinals & Championship to the very bottom on mobile portrait */
+      /* Move Semifinals & Championship to the bottom: Semifinal, Semifinal, Championship */
       .finals-section {
         order: 3;
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
         gap: 0.75rem;
-        margin-top: 0.9rem;
+        margin-top: 0.4rem;
         margin-bottom: 0.25rem;
         padding-top: 0.75rem;
         padding-bottom: 0.5rem;
         border-bottom: none;
+      }
+
+      .finals-stage.semifinal-left {
+        order: 1;
+      }
+
+      .finals-stage.semifinal-right {
+        order: 2;
+      }
+
+      .finals-stage.championship-stage {
+        order: 3;
       }
 
       .finals-heading {
@@ -464,7 +490,7 @@
       }
 
       .team-slot {
-        font-size: 0.54rem;
+        font-size: 0.675rem;
         padding: 0.14rem 0.18rem;
       }
 
@@ -510,7 +536,7 @@
     <!-- Title Bar -->
     <div class="bracket-header-bar">
       <h1 class="bracket-main-title">NCAA Volleyball (W) Tournament Bracket</h1>
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 bracket-header-actions">
         <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
         <a href="../index.html" class="bracket-print-btn text-decoration-none">Back to Broadcast Matrix</a>
       </div>
@@ -732,7 +758,7 @@
         <div class="finals-section">
 
           <!-- Left Semifinal (Top-Left QF Winner vs. Bottom-Left QF Winner) -->
-          <div class="finals-stage">
+          <div class="finals-stage semifinal-left">
             <div class="finals-heading">Semifinal (San Antonio, TX)</div>
             <div class="match-card">
               <div class="match-meta">12/17 - TBA</div>
@@ -752,7 +778,7 @@
           </div>
 
           <!-- Right Semifinal (Top-Right QF Winner vs. Bottom-Right QF Winner) -->
-          <div class="finals-stage">
+          <div class="finals-stage semifinal-right">
             <div class="finals-heading">Semifinal (San Antonio, TX)</div>
             <div class="match-card">
               <div class="match-meta">12/17 - TBA</div>
