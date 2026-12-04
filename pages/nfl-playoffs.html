@@ -45,9 +45,8 @@
 
     .bracket-header-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: stretch;
       gap: 0.5rem;
       margin-bottom: clamp(0.55rem, 1.2vw, 1rem);
       padding: clamp(0.5rem, 1.1vw, 0.85rem) clamp(0.75rem, 1.6vw, 1.25rem);
@@ -62,11 +61,21 @@
 
     .bracket-main-title {
       margin: 0;
+      width: 100%;
+      text-align: center;
       font-size: clamp(1rem, 2.1vw, 1.45rem);
       font-weight: 700;
       background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .bracket-header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
     }
 
     .bracket-print-btn {
@@ -380,18 +389,31 @@
         padding-bottom: 0.55rem;
       }
 
-      .center-finals-col,
-      .center-upper-stack {
-        gap: 0.4rem;
-      }
-
+      /* Conference Championships & Super Bowl slightly higher; Trophy & Champion pushed down further into lower open space */
       .center-finals-col {
+        justify-content: flex-start;
+        gap: 0.3rem;
         padding-top: 0.15rem;
         padding-bottom: 0.15rem;
       }
 
+      .center-upper-stack {
+        margin-top: 3.6rem;
+        gap: 0.35rem;
+      }
+
+      .lombardi-showcase {
+        flex: 0 0 auto;
+        margin-top: 8.4rem;
+        padding: 0.2rem 0;
+      }
+
       .lombardi-trophy-img {
         height: calc(0.8 * clamp(48px, 11dvh, 95px)) !important;
+      }
+
+      .center-champion-group {
+        margin-top: 0.2rem;
       }
 
       .conf-row {
@@ -500,7 +522,7 @@
     <!-- Title Bar -->
     <div class="bracket-header-bar">
       <h1 class="bracket-main-title">2026-27 NFL Playoffs</h1>
-      <div class="d-flex align-items-center gap-2">
+      <div class="bracket-header-actions">
         <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
         <button type="button" class="bracket-print-btn" onclick="history.back()">Back to Broadcast Matrix</button>
       </div>
@@ -607,7 +629,7 @@
             </div>
 
             <!-- Super Bowl Champion -->
-            <div class="center-stage-group">
+            <div class="center-stage-group center-champion-group">
               <div class="stage-sublabel">Super Bowl LXI Champion</div>
               <div class="match-card champion-card" style="max-width: 290px;">
                 <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
