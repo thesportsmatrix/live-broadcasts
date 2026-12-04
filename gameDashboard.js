@@ -1110,7 +1110,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const LEAGUE_COLORS = {  // Add any future exact League overrides here
-    "NCAA Football (Bowl)": "#2B5B84",
+    "NCAA Football (Bowl)": "#a7a4a4",
     "NCAA Football (CFP)": "#D4AF37",
     "NASCAR": "#E4002B",
     "Formula 1": "#fe1d00",
