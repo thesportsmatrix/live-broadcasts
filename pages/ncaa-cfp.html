@@ -46,10 +46,9 @@
 
     .bracket-header-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
       margin-bottom: clamp(0.5rem, 1.1vw, 0.9rem);
       padding: clamp(0.5rem, 1vw, 0.8rem) clamp(0.7rem, 1.5vw, 1.15rem);
       border-radius: 12px;
@@ -63,11 +62,21 @@
 
     .bracket-main-title {
       margin: 0;
+      width: 100%;
+      text-align: center;
       font-size: clamp(1rem, 2vw, 1.45rem);
       font-weight: 700;
       background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .bracket-header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
     }
 
     .bracket-print-btn {
@@ -301,7 +310,7 @@
       padding-top: 1rem;
     }
 
-    /* Small-Screen Tuning (Keeps all 4 columns visible without horizontal scroll) */
+    /* Small-Screen Tuning (Keeps all 4 columns visible without horizontal scroll + ESPN-style staggered QFs) */
     @media (max-width: 767.98px) {
       :root {
         --bracket-gap: 0.28rem;
@@ -316,6 +325,24 @@
       .cfp-header-label {
         font-size: 0.46rem;
         letter-spacing: 0.01em;
+      }
+
+      /* Stagger Quarterfinals half-a-card below each corresponding First Round matchup */
+      .col-r1 {
+        padding-bottom: 1.45rem;
+      }
+
+      .col-qf {
+        padding-top: 1.45rem;
+      }
+
+      /* Center Semifinals & Championship against the staggered Quarterfinals */
+      .col-sf {
+        padding-top: 1.45rem;
+      }
+
+      .col-champ {
+        padding-top: 1.45rem;
       }
 
       .match-card {
@@ -388,8 +415,8 @@
 
     <!-- Title Bar -->
     <div class="bracket-header-bar">
-      <h1 class="bracket-main-title">2026-27 College Football Playoff (CFP) Bracket <i style="font-size: 0.5em;">(projected as of 12/01 Rankings)</i></h1>
-      <div class="d-flex align-items-center gap-2">
+      <h1 class="bracket-main-title">2026-27 College Football Playoff Bracket<br><i style="font-size: 0.5em;">(projected as of 12/01 Rankings)</i></h1>
+      <div class="bracket-header-actions">
         <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
         <button type="button" class="bracket-print-btn" onclick="history.back()">Back to Broadcast Matrix</button>
       </div>
