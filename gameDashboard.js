@@ -1138,7 +1138,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (/\bArmy-Navy\b/.test(matchup)) return '#B22234';
 
-    if (/\bBig Noon Kickoff\b/.test(matchup)) return '#002a54';
+    if (/\bBig Ten Championship Pregame\b/.test(matchup)) return '#002a54';
     if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';
     if (/\bACC Huddle\b/.test(matchup)) return '#017684';
     if (/\bSEC Nation\b/.test(matchup)) return '#1d366c';
