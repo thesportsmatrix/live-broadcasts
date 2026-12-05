@@ -1120,8 +1120,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
     "NCAA Volleyball (W)": "#0f7cc1",
-    "Alpine Ski (M)": "#234162",
-    "Alpine Ski (W)": "#234162"
+    "Alpine Ski (M)": "#89cff0",
+    "Alpine Ski (W)": "#89cff0"
   };
 
   function getHomeTeamColor(matchup, league = "") {
