@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
     "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
     "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
-    "Scripps", "Hudl.com", "Midco/NCHC.tv"
+    "Scripps", "Hudl.com", "Midco/NCHC.tv", "NBCSN Phil+", "MSGSN"
   ];
 
   const SHARED_X_AXIS_VALS = [
@@ -1120,6 +1120,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
     "NCAA Volleyball (W)": "#0f7cc1",
+    "Alpine Ski (M)": "#234162",
+    "Alpine Ski (W)": "#234162"
   };
 
   function getHomeTeamColor(matchup, league = "") {
