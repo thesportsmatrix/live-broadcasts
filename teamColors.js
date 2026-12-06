@@ -21,7 +21,7 @@ const TEAM_COLORS = {
   "Charlotte": "#00502F", "Chattanooga": "#003865", "Chiefs": "#E31837", "Cincinnati": "#000000", "Clarkson": "#004B49", "Clemson": "#F56600", "Clippers": "#C8102E", "Coastal Carolina": "#006F71", 
   "Colgate": "#821019", "Colts": "#002C5F", "Colorado": "#CFB87C", "Colorado College": "#000000", "Colorado State": "#1E4D2B", "Commanders": "#5A1414", "Coppin State": "#003056",
   "Cornell": "#B31B1B", "Cowboys": "#003594", "Coyotes": "#8C2633", "Creighton": "#005CA9", "Cubs": "#0E3386",
-  "Chicago State": "#006666", "Cal State Bakersfield": "#003594", "Columbia": "#7BA4DB", "California Baptist": "#002554",
+  "Chicago State": "#006666", "Cal State Bakersfield": "#003594", "Columbia": "#7BA4DB", "California Baptist": "#002554", "Cal State Northridge": "#ce1126",
 
   // D
   "Dartmouth": "#00693E", "Davidson": "#AC1A2F", "Dayton": "#E4002B", "Delaware": "#00539F", "Delaware State": "#CC0000", "Denver": "#8B2332", "DePaul": "#003DA5", "Devils": "#CE1126", 
