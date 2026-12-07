@@ -249,14 +249,15 @@
     /* Connector Lines Between Rounds */
     .cfp-round-col.col-r1 .match-card::after,
     .cfp-round-col.col-qf .match-card::after {
-      content: "";
+      display: none;
+      /* content: "";
       position: absolute;
       top: 50%;
       right: calc(-1 * var(--bracket-gap));
       width: calc(var(--bracket-gap) * 0.5);
       height: 2px;
       background: rgba(250, 204, 21, 0.6);
-      pointer-events: none;
+      pointer-events: none; */
     }
 
     /* National Championship Section Placed Below Bracket */
@@ -332,8 +333,8 @@
        ========================================================================= */
     @media (max-width: 959px) and (orientation: portrait) {
       :root {
-        --bracket-gap: 0.42rem;
-        --mobile-col-width: calc((100vw - 1.85rem) / 2);
+        --bracket-gap: 0.22rem;
+        --mobile-col-width: calc((100vw - 1.55rem) / 2);
       }
 
       .bracket-page-wrapper {
