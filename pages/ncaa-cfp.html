@@ -2,27 +2,26 @@
 <html lang="en">
 
 <head>
+  <meta http-equiv="refresh" content="900">
   <link rel="icon" type="image/png" href="../images/ncaaFB.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>College Football Playoff (CFP) Bracket</title>
+  <title>College Football Playoff (12-Team) Bracket</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
 
   <style>
     /* =========================================================================
-       RESPONSIVE 12-TEAM CFP BRACKET & GOLD DARK-MODE STYLING
+       12-TEAM CFP BRACKET & GOLD DARK-MODE STYLING
        ========================================================================= */
 
     :root {
       --bracket-gap: clamp(0.45rem, 1.4vw, 1.35rem);
-      --connector-color: rgba(250, 204, 21, 0.55);
       color-scheme: dark;
     }
 
-    /* Override styles.css height: 100% so dead space below content stays black */
     html,
     body {
       height: auto !important;
@@ -36,7 +35,7 @@
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      padding: clamp(0.45rem, 1.2vw, 1rem) clamp(0.35rem, 1vw, 0.9rem) 1.5rem;
+      padding: clamp(0.35rem, 0.9vw, 0.75rem) clamp(0.25rem, 0.7vw, 0.6rem) 1.5rem;
       max-width: 100%;
       width: 100%;
       box-sizing: border-box;
@@ -46,11 +45,12 @@
 
     .bracket-header-bar {
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.55rem;
-      margin-bottom: clamp(0.5rem, 1.1vw, 0.9rem);
-      padding: clamp(0.5rem, 1vw, 0.8rem) clamp(0.7rem, 1.5vw, 1.15rem);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: clamp(0.45rem, 1vw, 0.85rem);
+      padding: clamp(0.45rem, 1vw, 0.75rem) clamp(0.65rem, 1.5vw, 1.1rem);
       border-radius: 12px;
       border: 3px solid transparent;
       background:
@@ -62,21 +62,12 @@
 
     .bracket-main-title {
       margin: 0;
-      width: 100%;
-      text-align: center;
-      font-size: clamp(1rem, 2vw, 1.45rem);
+      font-size: clamp(0.95rem, 2vw, 1.4rem);
       font-weight: 700;
+      text-transform: uppercase;
       background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-
-    .bracket-header-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      width: 100%;
     }
 
     .bracket-print-btn {
@@ -84,8 +75,8 @@
       color: #fef08a;
       border: 1.5px solid #ca8a04;
       border-radius: 6px;
-      padding: clamp(0.28rem, 0.6vw, 0.38rem) clamp(0.6rem, 1.2vw, 0.85rem);
-      font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+      padding: clamp(0.25rem, 0.6vw, 0.35rem) clamp(0.55rem, 1.2vw, 0.8rem);
+      font-size: clamp(0.7rem, 1.1vw, 0.82rem);
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -110,92 +101,75 @@
       box-shadow:
         0 0 15px rgba(250, 204, 21, 0.2),
         0 10px 30px rgba(0, 0, 0, 0.95);
-      padding: clamp(0.6rem, 1.5vw, 1.25rem);
+      padding: clamp(0.35rem, 0.9vw, 0.75rem);
     }
 
-    /* 4-Column Progression Headers */
-    .cfp-headers {
+    .cfp-scroll-container {
+      width: 100%;
+    }
+
+    .cfp-inner {
+      width: 100%;
+    }
+
+    /* 3-Column Progression Grid on Desktop: First Round | Quarterfinals | Semifinals */
+    .cfp-round-headers {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--bracket-gap);
-      margin-bottom: clamp(0.65rem, 1.4vw, 1.15rem);
+      margin-bottom: clamp(0.5rem, 1.1vw, 0.9rem);
       text-align: center;
     }
 
-    .cfp-header-label {
-      font-size: clamp(0.62rem, 1.15vw, 0.95rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-bottom: clamp(0.25rem, 0.5vw, 0.4rem);
+    .cfp-round-header {
+      padding: clamp(0.25rem, 0.5vw, 0.4rem) 0.25rem;
       border-bottom: 2px solid rgba(250, 204, 21, 0.45);
-      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* 4-Column Bracket Grid */
-    .cfp-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--bracket-gap);
-      align-items: stretch;
-      min-height: clamp(440px, 62vh, 680px);
+    .cfp-round-title {
+      font-size: clamp(0.62rem, 1vw, 0.88rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .cfp-col {
+    .cfp-round-sub {
+      display: block;
+      font-size: clamp(0.5rem, 0.75vw, 0.68rem);
+      font-weight: 600;
+      color: #d4d4d8;
+      letter-spacing: 0.03em;
+      margin-top: 0.1rem;
+    }
+
+    .cfp-bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--bracket-gap);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .cfp-round-col {
       display: flex;
       flex-direction: column;
       justify-content: space-around;
+      gap: clamp(0.45rem, 1vw, 0.9rem);
       min-width: 0;
       position: relative;
     }
 
-    .cfp-pair {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      flex: 1 1 auto;
-      gap: clamp(0.45rem, 1vw, 0.9rem);
-      padding: clamp(0.2rem, 0.5vw, 0.45rem) 0;
-    }
-
-    /* Bracket Connector Lines (Flows Left -> Right) */
-    .cfp-col:not(.col-champ) .match-card::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: calc(-0.5 * var(--bracket-gap));
-      width: calc(0.5 * var(--bracket-gap));
-      height: 1.5px;
-      background: var(--connector-color);
-      pointer-events: none;
-    }
-
-    .cfp-pair::after {
-      content: "";
-      position: absolute;
-      top: 25%;
-      bottom: 25%;
-      right: calc(-0.5 * var(--bracket-gap));
-      width: 1.5px;
-      background: var(--connector-color);
-      pointer-events: none;
-    }
-
-    .cfp-pair::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: calc(-1 * var(--bracket-gap));
-      width: calc(0.5 * var(--bracket-gap));
-      height: 1.5px;
-      background: var(--connector-color);
-      pointer-events: none;
+    /* Slightly lower Quarterfinal matchups relative to First Round pairs */
+    .cfp-round-col.col-qf {
+      justify-content: flex-start;
+      padding-top: clamp(1.35rem, 2.7vw, 2.5rem);
+      gap: clamp(1.65rem, 3.4vw, 3.2rem);
     }
 
     /* Matchup Card */
@@ -204,25 +178,25 @@
       width: 100%;
       background: #0b0d0f;
       border: 1px solid #ca8a04;
-      border-radius: 7px;
+      border-radius: clamp(5px, 0.65vw, 8px);
       overflow: visible;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
       min-width: 0;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .match-card:hover {
       border-color: #facc15;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
     }
 
     .match-meta {
       background: #14171c;
       border-bottom: 1px solid rgba(202, 138, 4, 0.45);
-      border-radius: 6px 6px 0 0;
-      padding: clamp(0.16rem, 0.35vw, 0.28rem) clamp(0.35rem, 0.7vw, 0.55rem);
-      font-size: clamp(0.56rem, 0.85vw, 0.74rem);
-      line-height: 1.2;
+      border-radius: clamp(4px, 0.55vw, 7px) clamp(4px, 0.55vw, 7px) 0 0;
+      padding: clamp(0.14rem, 0.3vw, 0.24rem) clamp(0.28rem, 0.55vw, 0.48rem);
+      font-size: clamp(0.55rem, 0.78vw, 0.72rem);
+      line-height: 1.25;
       color: #fef08a;
       white-space: nowrap;
       overflow: hidden;
@@ -232,11 +206,11 @@
     .team-slot {
       display: flex;
       align-items: center;
-      gap: clamp(0.25rem, 0.5vw, 0.45rem);
-      padding: clamp(0.24rem, 0.48vw, 0.42rem) clamp(0.35rem, 0.7vw, 0.55rem);
-      font-size: clamp(0.64rem, 0.98vw, 0.88rem);
-      line-height: 1.25;
-      color: #f0f0f0;
+      gap: clamp(0.22rem, 0.45vw, 0.4rem);
+      padding: clamp(0.22rem, 0.45vw, 0.38rem) clamp(0.28rem, 0.55vw, 0.48rem);
+      font-size: clamp(0.68rem, 1.05vw, 0.95rem);
+      line-height: 1.3;
+      color: #f4f4f5;
       background: #0b0d0f;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       min-width: 0;
@@ -244,15 +218,21 @@
 
     .team-slot:last-child {
       border-bottom: none;
-      border-radius: 0 0 6px 6px;
+      border-radius: 0 0 clamp(4px, 0.55vw, 7px) clamp(4px, 0.55vw, 7px);
     }
 
     .seed-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.25rem;
+      padding: 0.05rem 0.22rem;
+      border-radius: 3px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
       color: #facc15;
       font-weight: 700;
-      font-size: clamp(0.6rem, 0.9vw, 0.82rem);
-      min-width: 1.15rem;
-      text-align: right;
+      font-size: clamp(0.58rem, 0.82vw, 0.75rem);
       flex-shrink: 0;
     }
 
@@ -262,47 +242,83 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 600;
     }
 
-    /* National Championship Column & Trophy Callout */
-    .col-champ {
-      justify-content: center;
-      gap: clamp(0.75rem, 1.6vw, 1.35rem);
+    /* Connector Lines Between Rounds */
+    .cfp-round-col.col-r1 .match-card::after,
+    .cfp-round-col.col-qf .match-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: calc(-1 * var(--bracket-gap));
+      width: calc(var(--bracket-gap) * 0.5);
+      height: 2px;
+      background: rgba(250, 204, 21, 0.6);
+      pointer-events: none;
     }
 
-    .champ-card {
-      border-color: #facc15;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
+    /* National Championship Section Placed Below Bracket */
+    .championship-section {
+      margin-top: clamp(1rem, 2.2vw, 1.75rem);
+      padding-top: clamp(0.85rem, 1.6vw, 1.35rem);
+      padding-bottom: clamp(0.35rem, 0.8vw, 0.65rem);
+      border-top: 1px solid rgba(202, 138, 4, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.75rem, 1.4vw, 1.1rem);
     }
 
-    .champ-callout {
+    .championship-heading {
+      width: 100%;
+      max-width: 420px;
       text-align: center;
-      padding: clamp(0.45rem, 0.9vw, 0.75rem);
-      border-radius: 10px;
-      border: 1px solid rgba(202, 138, 4, 0.45);
-      background: linear-gradient(180deg, rgba(20, 23, 28, 0.9) 0%, rgba(11, 13, 15, 0.95) 100%);
-    }
-
-    .champ-trophy-icon {
-      font-size: clamp(1.35rem, 2.4vw, 2rem);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-      color: #facc15;
-    }
-
-    .champ-callout-title {
-      font-size: clamp(0.68rem, 1vw, 0.88rem);
+      font-size: clamp(0.72rem, 1.15vw, 1rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #fef08a;
-      line-height: 1.25;
+      margin-bottom: 0;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.5);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .champ-callout-sub {
-      font-size: clamp(0.56rem, 0.8vw, 0.72rem);
+    .championship-section .match-card {
+      width: 100%;
+      max-width: 360px;
+      border-color: #facc15;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
+    }
+
+    /* Championship Emblem Banner Card Below Game Card */
+    .cfp-emblem-card {
+      width: 100%;
+      max-width: 360px;
+      padding: clamp(0.85rem, 1.8vw, 1.2rem) clamp(1rem, 2vw, 1.5rem);
+      border-radius: 10px;
+      border: 1.5px solid #ca8a04;
+      background: linear-gradient(180deg, #12151b 0%, #090b0e 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .cfp-emblem-title {
+      margin-top: 0.55rem;
+      font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+    }
+
+    .cfp-emblem-subtitle {
+      margin-top: 0.2rem;
+      font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+      font-weight: 500;
       color: #d4d4d8;
-      margin-top: 0.15rem;
     }
 
     .bracket-page-wrapper .footer-copyright {
@@ -310,71 +326,128 @@
       padding-top: 1rem;
     }
 
-    /* Small-Screen Tuning (Keeps all 4 columns visible without horizontal scroll + ESPN-style staggered QFs) */
-    @media (max-width: 767.98px) {
+    /* =========================================================================
+       MOBILE PORTRAIT: SHOW FIRST 2 ROUNDS (R1 & QF), SWIPE RIGHT FOR R3 (SF)
+       ========================================================================= */
+    @media (max-width: 959px) and (orientation: portrait) {
       :root {
-        --bracket-gap: 0.28rem;
+        --bracket-gap: 0.45rem;
+        --mobile-col-width: calc((100vw - 1.55rem) / 2);
+      }
+
+      .bracket-page-wrapper {
+        padding: 0.35rem 0.25rem 1.25rem;
+      }
+
+      .bracket-header-bar {
+        padding: 0.5rem 0.65rem;
+        border-radius: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+      }
+
+      .bracket-main-title {
+        font-size: 0.96rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .bracket-header-actions {
+        width: 100%;
+        justify-content: space-between !important;
+      }
+
+      .bracket-print-btn {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
       }
 
       .bracket-frame {
-        padding: 0.45rem;
+        padding: 0.3rem;
         border-width: 2px;
         border-radius: 10px;
       }
 
-      .cfp-header-label {
-        font-size: 0.46rem;
-        letter-spacing: 0.01em;
+      /* First two rounds fill the portrait viewport; swiping right reveals Semifinals */
+      .cfp-scroll-container {
+        width: 100%;
+        max-height: calc(100dvh - 13rem);
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        touch-action: pan-x pan-y;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(250, 204, 21, 0.55) #111318;
       }
 
-      /* Stagger Quarterfinals half-a-card below each corresponding First Round matchup */
-      .col-r1 {
-        padding-bottom: 1.45rem;
+      .cfp-scroll-container::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
       }
 
-      .col-qf {
-        padding-top: 1.45rem;
+      .cfp-scroll-container::-webkit-scrollbar-track {
+        background: #111318;
+        border-radius: 999px;
       }
 
-      /* Center Semifinals & Championship against the staggered Quarterfinals */
-      .col-sf {
-        padding-top: 1.45rem;
+      .cfp-scroll-container::-webkit-scrollbar-thumb {
+        background: rgba(250, 204, 21, 0.55);
+        border-radius: 999px;
       }
 
-      .col-champ {
-        padding-top: 1.45rem;
+      /* 3 columns total, each ~50% viewport width so R1 + QF fit on initial view */
+      .cfp-inner {
+        width: calc(var(--mobile-col-width) * 3 + var(--bracket-gap) * 2);
+        max-width: none;
       }
 
-      .match-card {
-        border-radius: 4px;
+      .cfp-round-headers,
+      .cfp-bracket-grid {
+        grid-template-columns: repeat(3, var(--mobile-col-width));
+        gap: var(--bracket-gap);
       }
 
-      .match-meta {
-        padding: 0.1rem 0.2rem;
-        font-size: 0.4rem;
+      .cfp-round-col {
+        gap: 0.4rem;
+        scroll-snap-align: start;
+      }
+
+      .cfp-round-col.col-qf {
+        padding-top: 1.25rem;
+        gap: 1.55rem;
       }
 
       .team-slot {
-        padding: 0.14rem 0.2rem;
-        gap: 0.14rem;
-        font-size: 0.45rem;
+        font-size: 0.76rem;
+        padding: 0.24rem 0.32rem;
       }
 
-      .seed-badge {
-        min-width: 0.75rem;
-        font-size: 0.42rem;
+      .championship-section {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
       }
 
-      .champ-callout {
-        padding: 0.3rem;
+      .championship-section .match-card,
+      .cfp-emblem-card {
+        max-width: 100%;
+      }
+    }
+
+    /* Landscape Phones & Tablets */
+    @media (max-width: 1024px) and (orientation: landscape) {
+      :root {
+        --bracket-gap: 0.35rem;
       }
 
-      .champ-callout-title {
-        font-size: 0.46rem;
+      .cfp-round-col.col-qf {
+        padding-top: 1.1rem;
+        gap: 1.4rem;
       }
 
-      .champ-callout-sub {
-        font-size: 0.4rem;
+      .team-slot {
+        font-size: 0.74rem;
+        padding: 0.18rem 0.28rem;
       }
     }
 
@@ -400,7 +473,7 @@
       .match-card,
       .team-slot,
       .match-meta,
-      .champ-callout {
+      .cfp-emblem-card {
         background: #ffffff !important;
         color: #000000 !important;
         border-color: #666666 !important;
@@ -415,119 +488,127 @@
 
     <!-- Title Bar -->
     <div class="bracket-header-bar">
-      <h1 class="bracket-main-title">2026-27 College Football Playoff Bracket</h1>
-      <div class="bracket-header-actions">
+      <h1 class="bracket-main-title">2026-27 College Football Playoff (CFP)</h1>
+      <div class="d-flex align-items-center gap-2 bracket-header-actions">
         <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
         <button type="button" class="bracket-print-btn" onclick="history.back()">Back to Broadcast Matrix</button>
       </div>
     </div>
 
-    <!-- 12-Team Left-to-Right CFP Bracket -->
+    <!-- Main Bracket Frame -->
     <div class="bracket-frame">
-      <div class="cfp-headers">
-        <div class="cfp-header-label" title="First Round">First Round</div>
-        <div class="cfp-header-label" title="Quarterfinals">Quarterfinals</div>
-        <div class="cfp-header-label" title="Semifinals">Semifinals</div>
-        <div class="cfp-header-label" title="National Championship">National Championship</div>
+      <div class="cfp-scroll-container">
+        <div class="cfp-inner">
+
+          <!-- Round Column Headers -->
+          <div class="cfp-round-headers">
+            <div class="cfp-round-header">
+              <div class="cfp-round-title">First Round</div>
+              <span class="cfp-round-sub">Dec. 18-19</span>
+            </div>
+            <div class="cfp-round-header">
+              <div class="cfp-round-title">Quarterfinals</div>
+              <span class="cfp-round-sub">Dec. 30 &amp; Jan. 1</span>
+            </div>
+            <div class="cfp-round-header">
+              <div class="cfp-round-title">Semifinals</div>
+              <span class="cfp-round-sub">Jan. 14-15</span>
+            </div>
+          </div>
+
+          <!-- 3-Stage Bracket Grid (First Round -> Quarterfinals -> Semifinals) -->
+          <div class="cfp-bracket-grid">
+
+            <!-- FIRST ROUND (4 Matchups / Seeds 5–12) -->
+            <div class="cfp-round-col col-r1">
+              <div class="match-card">
+                <div class="match-meta">12/19 - 2:30PM CST - DKR-Texas Memorial Stadium</div>
+                <div class="team-slot"><span class="seed-badge">12</span><span class="team-name">Boise State (11-2)</span></div>
+                <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Texas (10-3)</span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">12/18 - 7:00PM CST - LaVell Edwards Stadium (Provo, UT)</div>
+                <div class="team-slot"><span class="seed-badge">9</span><span class="team-name">Indiana (11-2)</span></div>
+                <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">BYU (10-2)</span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">12/19 - 11:00AM CST - Neyland Stadium (Knoxville, TN)</div>
+                <div class="team-slot"><span class="seed-badge">11</span><span class="team-name">Iowa (10-2)</span></div>
+                <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Tennessee (10-2)</span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">12/19 - 6:30PM CST - Hard Rock Stadium (Miami Gardens, FL)</div>
+                <div class="team-slot"><span class="seed-badge">10</span><span class="team-name">Texas Tech (11-2)</span></div>
+                <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Miami (11-2)</span></div>
+              </div>
+            </div>
+
+            <!-- QUARTERFINALS (4 Matchups / Top 4 Seeds + R1 Winners) -->
+            <div class="cfp-round-col col-qf">
+              <div class="match-card">
+                <div class="match-meta">01/01 - 7:00PM CST - Rose Bowl (Pasadena, CA)</div>
+                <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Wake Forest (12-1)</span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">01/01 - 3:00PM CST - Peach Bowl (Atlanta, GA)</div>
+                <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Georgia (12-1)</span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">01/01 - 11:00AM CST - Cotton Bowl (Arlington, TX)</div>
+                <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Notre Dame (11-1)</span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">12/30 - 6:30PM CST - Fiesta Bowl (Glendale, AZ)</div>
+                <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Utah (13-0)</span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+            </div>
+
+            <!-- SEMIFINALS (2 Matchups) -->
+            <div class="cfp-round-col col-sf">
+              <div class="match-card">
+                <div class="match-meta">01/14 - 6:30PM CST - Orange Bowl (Miami Gardens, FL)</div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+
+              <div class="match-card">
+                <div class="match-meta">01/15 - 6:30PM CST - Sugar Bowl (New Orleans, LA)</div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </div>
 
-      <div class="cfp-grid">
-
-        <!-- COLUMN 1: FIRST ROUND (4 Campus Games / 8 Teams) -->
-        <div class="cfp-col col-r1">
-          <div class="cfp-pair">
-            <div class="match-card">
-              <div class="match-meta">12/19 2:30PM CST - DKR-Texas Memorial Stadium (Austin, TX)</div>
-              <div class="team-slot"><span class="seed-badge">12</span><span class="team-name">Boise State (11-2)</span></div>
-              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">Texas (10-3)</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">12/18 7:00PM CST - LaVell Edwards Stadium (Provo, UT)</div>
-              <div class="team-slot"><span class="seed-badge">9</span><span class="team-name">Indiana (11-2)</span></div>
-              <div class="team-slot"><span class="seed-badge">8</span><span class="team-name">BYU (10-2)</span></div>
-            </div>
-          </div>
-
-          <div class="cfp-pair">
-            <div class="match-card">
-              <div class="match-meta">12/19 11:00AM CST - Neyland Stadium (Knoxville, TN)</div>
-              <div class="team-slot"><span class="seed-badge">11</span><span class="team-name">Iowa (10-2)</span></div>
-              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">Tennessee (10-2)</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">12/19 6:30PM CST - Hard Rock Stadium (Miami Gardens, FL)</div>
-              <div class="team-slot"><span class="seed-badge">10</span><span class="team-name">Texas Tech (11-2)</span></div>
-              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">Miami (11-2)</span></div>
-            </div>
-          </div>
+      <!-- NATIONAL CHAMPIONSHIP PLACED AT THE BOTTOM -->
+      <div class="championship-section">
+        <div class="championship-heading">National Championship • Jan. 25</div>
+        <div class="match-card">
+          <div class="match-meta">01/25 - 6:30PM CST (Las Vegas, NV)</div>
+          <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
+          <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
         </div>
 
-        <!-- COLUMN 2: QUARTERFINALS (4 Bowl Games; Top 4 Seeds Pre-Slotted) -->
-        <div class="cfp-col col-qf">
-          <div class="cfp-pair">
-            <div class="match-card">
-              <div class="match-meta">01/01 7:00PM CST - Rose Bowl (Pasadena, CA)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">Wake Forest (12-1)</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">01/01 3:00PM CST - Peach Bowl (Atlanta, GA)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">Georgia (12-1)</span></div>
-            </div>
-          </div>
-
-          <div class="cfp-pair">
-            <div class="match-card">
-              <div class="match-meta">01/01 11:00AM CST - Cotton Bowl (Dallas, TX)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">Notre Dame (11-1)</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">12/30 6:30PM CST - Fiesta Bowl (Glendale, AZ)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">Utah (13-0)</span></div>
-            </div>
-          </div>
+        <div class="cfp-emblem-card">
+          <img src="../images/ncaaCFP.png" alt="" style="width: 20%; max-width: 100%; height: auto; display: block; margin: 0 auto;">
+          <div class="cfp-emblem-title">CFP National Championship</div>
+          <div class="cfp-emblem-subtitle">12-Team Playoff Bracket</div>
         </div>
-
-        <!-- COLUMN 3: SEMIFINALS (2 Bowl Games) -->
-        <div class="cfp-col col-sf">
-          <div class="cfp-pair">
-            <div class="match-card">
-              <div class="match-meta">01/14 6:30PM CST - Orange Bowl (Miami Gardens, FL)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">01/15 6:30PM CST - Sugar Bowl (New Orleans, LA)</div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 4: NATIONAL CHAMPIONSHIP -->
-        <div class="cfp-col col-champ">
-          <div class="match-card champ-card">
-            <div class="match-meta">01/25 - 6:30PM CST (Las Vegas, NV)</div>
-            <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-            <div class="team-slot"><span class="seed-badge"></span><span class="team-name"></span></div>
-          </div>
-
-          <div class="champ-callout">
-          <div class="champ-trophy-icon" aria-hidden="true">
-            <img src="../images/ncaaCFP.png" alt="" style="width: 20%; max-width: 100%; height: auto; display: block; margin: 0 auto;">
-          </div>
-          <div class="champ-callout-title">CFP National Championship</div>
-          <div class="champ-callout-sub">12-Team Playoff Bracket</div>
-        </div>
-
-        </div>
-
       </div>
+
     </div>
-
   </div>
 </body>
 
