@@ -13,21 +13,26 @@
 
   <style>
     /* =========================================================================
-       RESPONSIVE FULL-WIDTH NFL BRACKET & GOLD DARK-MODE STYLING
+       RESPONSIVE 7-COLUMN POSTER-STYLE NFL BRACKET & METALLIC GOLD DARK THEME
        ========================================================================= */
 
     :root {
-      --bracket-gap: clamp(0.22rem, 0.65vw, 0.85rem);
+      --gold-bright: #fef08a;
+      --gold-primary: #facc15;
+      --gold-mid: #ca8a04;
+      --gold-dark: #78350f;
+      --box-bg: #0b0d10;
+      --col-gap: clamp(0.45rem, 1.35vw, 1.55rem);
       color-scheme: dark;
     }
 
-    /* Override styles.css height: 100% so dead space below content stays black */
     html,
     body {
       height: auto !important;
       min-height: 100dvh !important;
       background: #000000 !important;
       background-color: #000000 !important;
+      color: #f3f4f6;
     }
 
     .bracket-page-wrapper {
@@ -35,42 +40,43 @@
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      padding: clamp(0.45rem, 1.1vw, 0.95rem) clamp(0.3rem, 0.75vw, 0.75rem) 1.75rem;
-      max-width: 100%;
+      padding: clamp(0.45rem, 1vw, 0.9rem) clamp(0.35rem, 0.8vw, 0.8rem) 1.5rem;
       width: 100%;
+      max-width: 100%;
       box-sizing: border-box;
       overflow-x: hidden;
-      background: radial-gradient(circle at 50% 20%, #16181d 0%, #090a0c 65%, #000000 100%);
+      background: radial-gradient(circle at 50% 25%, #17191e 0%, #090a0d 65%, #000000 100%);
     }
 
-    .bracket-header-bar {
+    /* Gold-Framed Title Bar with Print & Back Actions */
+    .bracket-title-bar {
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.5rem;
-      margin-bottom: clamp(0.55rem, 1.2vw, 1rem);
-      padding: clamp(0.5rem, 1.1vw, 0.85rem) clamp(0.75rem, 1.6vw, 1.25rem);
+      gap: 0.45rem;
+      margin-bottom: clamp(0.5rem, 1vw, 0.85rem);
+      padding: clamp(0.5rem, 1vw, 0.8rem) clamp(0.7rem, 1.4vw, 1.15rem);
       border-radius: 12px;
       border: 3px solid transparent;
       background:
         linear-gradient(#141619, #090a0c) padding-box,
         linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
-      letter-spacing: -0.02em;
     }
 
-    .bracket-main-title {
+    .bracket-title-heading {
       margin: 0;
       width: 100%;
       text-align: center;
       font-size: clamp(1rem, 2.1vw, 1.45rem);
       font-weight: 700;
+      letter-spacing: -0.02em;
       background: linear-gradient(180deg, #fffbeb 0%, #fef08a 50%, #facc15 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .bracket-header-actions {
+    .bracket-utility-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -80,11 +86,11 @@
 
     .bracket-print-btn {
       background: linear-gradient(180deg, #1d2127 0%, #0d0f12 100%);
-      color: #fef08a;
-      border: 1.5px solid #ca8a04;
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-mid);
       border-radius: 6px;
-      padding: clamp(0.28rem, 0.65vw, 0.4rem) clamp(0.6rem, 1.2vw, 0.85rem);
-      font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+      padding: clamp(0.28rem, 0.6vw, 0.4rem) clamp(0.6rem, 1.15vw, 0.85rem);
+      font-size: clamp(0.7rem, 1.05vw, 0.82rem);
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -97,397 +103,401 @@
       color: #ffffff;
     }
 
-    .bracket-frame {
+    /* Main Gold-Framed Poster Container */
+    .bracket-poster-frame {
       flex: 1 0 auto;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       width: 100%;
-      max-width: 100%;
       box-sizing: border-box;
       border-radius: 14px;
       border: 3px solid transparent;
       background:
-        linear-gradient(#141619, #090a0c) padding-box,
+        radial-gradient(circle at 50% 42%, #191b20 0%, #0c0d10 60%, #07080a 100%) padding-box,
         linear-gradient(135deg, #fffbeb 0%, #fef08a 20%, #facc15 42%, #78350f 68%, #eab308 85%, #451a03 100%) border-box;
       box-shadow:
-        0 0 15px rgba(250, 204, 21, 0.2),
-        0 10px 30px rgba(0, 0, 0, 0.95);
-      padding: clamp(0.45rem, 1vw, 0.9rem);
+        0 0 18px rgba(250, 204, 21, 0.18),
+        0 12px 32px rgba(0, 0, 0, 0.95);
+      padding: clamp(0.65rem, 1.4vw, 1.35rem) clamp(0.5rem, 1.25vw, 1.25rem);
     }
 
-    .bracket-board {
+    /* =========================================================================
+       7-COLUMN MIRRORED BRACKET TREE (NFC LEFT | SUPER BOWL CENTER | AFC RIGHT)
+       Col 1: NFC WC (5v4, #1 Bye, 6v3, 7v2)
+       Col 2: NFC Div (Top Matchup + Bottom Matchup)
+       Col 3: NFC Champ (Matchup)
+       Col 4: Center Super Bowl LXI + Lombardi Trophy
+       Col 5: AFC Champ (Matchup)
+       Col 6: AFC Div (Top Matchup + Bottom Matchup)
+       Col 7: AFC WC (5v4, #1 Bye, 6v3, 7v2)
+       ========================================================================= */
+    .bracket-tree-grid {
       flex: 1 0 auto;
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.25fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+      gap: var(--col-gap);
+      align-items: stretch;
+      margin: clamp(0.3rem, 0.8vw, 0.85rem) 0 clamp(0.6rem, 1.3vw, 1.25rem);
+      min-height: clamp(460px, 68dvh, 760px);
+    }
+
+    .tree-col {
       display: flex;
       flex-direction: column;
-      min-height: clamp(460px, 74dvh, 780px);
+      justify-content: space-between;
+      min-width: 0;
+      position: relative;
     }
 
-    /* Full-Width 5-Segment Round Headers Matching 1fr | 1fr | 2fr | 1fr | 1fr */
-    .round-headers {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--bracket-gap);
-      margin-bottom: clamp(0.7rem, 1.5vw, 1.35rem);
-      text-align: center;
-      width: 100%;
-    }
-
-    .round-header-label {
-      font-size: clamp(0.5rem, 0.9vw, 0.82rem);
-      font-weight: 700;
+    .round-tag {
+      font-size: clamp(0.46rem, 0.82vw, 0.76rem);
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: clamp(0.28rem, 0.55vw, 0.45rem) 0.2rem;
-      border-bottom: 2px solid rgba(250, 204, 21, 0.5);
-      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      text-align: center;
+      margin-bottom: clamp(0.2rem, 0.45vw, 0.4rem);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* 6-Column Mirrored NFL Bracket Grid (Center Finals Spans Columns 3 & 4 = 2fr) */
-    .nfl-bracket-grid {
-      flex: 1 0 auto;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: var(--bracket-gap);
-      align-items: stretch;
+    /* Individual Gold-Bordered Team Slot Box */
+    .team-box {
+      position: relative;
       width: 100%;
-    }
-
-    .round-col {
+      min-height: clamp(36px, 6.2dvh, 64px);
+      background: linear-gradient(180deg, #13161b 0%, #090a0d 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: clamp(4px, 0.55vw, 7px);
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(0.55rem, 1vw, 0.9rem) clamp(0.25rem, 0.5vw, 0.5rem) clamp(0.25rem, 0.45vw, 0.45rem);
+      box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.85);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-box:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.28);
+    }
+
+    /* Top-Left Corner Seed Badge */
+    .corner-seed {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 0.05rem clamp(0.25rem, 0.45vw, 0.42rem);
+      font-size: clamp(0.46rem, 0.78vw, 0.72rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--gold-bright);
+      background: rgba(202, 138, 4, 0.22);
+      border-right: 1px solid rgba(202, 138, 4, 0.55);
+      border-bottom: 1px solid rgba(202, 138, 4, 0.55);
+      border-radius: clamp(3px, 0.45vw, 5px) 0 4px 0;
+    }
+
+    .slot-placeholder {
+      font-size: clamp(0.5rem, 0.88vw, 0.84rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #e5e7eb;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .slot-meta {
+      font-size: clamp(0.4rem, 0.66vw, 0.62rem);
+      color: #9ca3af;
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Matchup Pair Wrapper + "VS" Divider */
+    .matchup-pair-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.18rem, 0.35vw, 0.35rem);
+    }
+
+    .vs-divider {
+      text-align: center;
+      font-size: clamp(0.44rem, 0.75vw, 0.68rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold-primary);
+      line-height: 1;
+      margin: 0.05rem 0;
+    }
+
+    /* Column Vertical Alignment */
+    .wc-col {
       justify-content: space-between;
-      gap: clamp(0.85rem, 2vw, 2rem);
-      padding-top: clamp(0.25rem, 0.7vw, 0.75rem);
-      padding-bottom: clamp(0.25rem, 0.7vw, 0.75rem);
-      min-width: 0;
+      padding: 0.25rem 0;
+    }
+
+    .bye-node {
       position: relative;
     }
 
-    /* Pull Divisional cards slightly inward toward the vertical center of the bracket */
-    .round-col.divisional-col {
+    .div-col {
+      justify-content: space-around;
+      padding: clamp(0.75rem, 2.2dvh, 2rem) 0;
+    }
+
+    .div-node {
+      position: relative;
+    }
+
+    .champ-col {
       justify-content: center;
-      gap: clamp(2.25rem, 6.5vw, 6.5rem);
-      padding-top: clamp(1rem, 3vw, 3.25rem);
-      padding-bottom: clamp(1rem, 3vw, 3.25rem);
     }
 
-    /* Center Column: Conference Championships + Super Bowl grouped on top, Lombardi Trophy, Champion at bottom */
-    .center-finals-col {
-      grid-column: span 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      gap: clamp(0.75rem, 1.5vw, 1.4rem);
-      padding: clamp(0.25rem, 0.7vw, 0.75rem) clamp(0.1rem, 0.35vw, 0.35rem);
-      min-width: 0;
+    .champ-node {
+      position: relative;
     }
 
-    .center-upper-stack {
-      width: 100%;
+    /* =========================================================================
+       CENTER COLUMN: SUPER BOWL LXI SHIELD & VINCE LOMBARDI TROPHY
+       ========================================================================= */
+    .center-sb-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(0.75rem, 1.5vw, 1.35rem);
+      justify-content: center;
+      gap: clamp(0.4rem, 0.9vw, 0.85rem);
+      padding: 0.25rem 0;
     }
 
-    .conf-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(0.3rem, 0.75vw, 0.85rem);
+    .sb-prompt-label {
+      font-size: clamp(0.46rem, 0.8vw, 0.74rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d1d5db;
+      text-align: center;
+      line-height: 1.2;
     }
 
-    .center-stage-group {
+    .sb-prompt-title {
+      font-size: clamp(0.62rem, 1.25vw, 1.1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 55%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .super-bowl-crest {
       width: 100%;
+      max-width: 185px;
+      background: linear-gradient(180deg, #181b21 0%, #090a0d 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 10px 10px 42% 42% / 10px 10px 28% 28%;
+      padding: clamp(0.45rem, 0.9vw, 0.85rem) clamp(0.35rem, 0.7vw, 0.65rem) clamp(0.65rem, 1.2vw, 1.1rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.25rem, 0.55vw, 0.5rem);
+      box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.25),
+        inset 0 0 14px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .lombardi-trophy-img {
+      height: clamp(68px, 16dvh, 165px);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.35));
+      user-select: none;
+    }
+
+    .sb-matchup-placeholder {
+      width: 100%;
+      border-top: 1px solid rgba(250, 204, 21, 0.35);
+      padding-top: 0.3rem;
+      font-size: clamp(0.46rem, 0.78vw, 0.74rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .sb-date-meta {
+      font-size: clamp(0.4rem, 0.65vw, 0.62rem);
+      color: #9ca3af;
+    }
+
+    .champion-badge-box {
+      width: 100%;
+      max-width: 185px;
+      background: #0b0d10;
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 6px;
+      padding: clamp(0.24rem, 0.45vw, 0.4rem) 0.4rem;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.2);
+    }
+
+    .champion-badge-title {
+      font-size: clamp(0.42rem, 0.68vw, 0.64rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-primary);
+    }
+
+    .champion-badge-value {
+      font-size: clamp(0.48rem, 0.82vw, 0.78rem);
+      font-weight: 700;
+      color: #f9fafb;
+    }
+
+    /* =========================================================================
+       BOTTOM BYE TEAMS BAR
+       ========================================================================= */
+    .bye-teams-footer {
+      border-top: 1.5px solid rgba(202, 138, 4, 0.35);
+      padding-top: clamp(0.45rem, 0.9vw, 0.8rem);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: clamp(0.3rem, 0.6vw, 0.55rem);
     }
 
-    .lombardi-showcase {
-      flex: 1 1 auto;
+    .bye-teams-heading {
+      font-size: clamp(0.56rem, 1.05vw, 0.92rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .bye-teams-row {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.5rem, 2vw, 2rem);
+    }
+
+    .bye-pill {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: clamp(0.25rem, 0.6vw, 0.6rem) 0;
-    }
-
-    .lombardi-trophy-img {
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.25));
-      user-select: none;
-    }
-
-    .stage-sublabel {
-      font-size: clamp(0.48rem, 0.82vw, 0.76rem);
+      gap: 0.45rem;
+      padding: clamp(0.26rem, 0.5vw, 0.42rem) 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(202, 138, 4, 0.5);
+      background: rgba(17, 19, 24, 0.85);
+      font-size: clamp(0.5rem, 0.88vw, 0.82rem);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #fef08a;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
+      color: #f3f4f6;
     }
 
-    /* Matchup Card */
-    .match-card {
-      position: relative;
-      width: 100%;
-      background: #0b0d0f;
-      border: 1px solid #ca8a04;
-      border-radius: clamp(4px, 0.6vw, 7px);
-      overflow: visible;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
-      min-width: 0;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .bye-seed-tag {
+      color: var(--gold-primary);
+      font-weight: 800;
     }
 
-    .match-card:hover {
-      border-color: #facc15;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
-    }
-
-    .match-meta {
-      background: #14171c;
-      border-bottom: 1px solid rgba(202, 138, 4, 0.45);
-      border-radius: clamp(3px, 0.5vw, 6px) clamp(3px, 0.5vw, 6px) 0 0;
-      padding: clamp(0.16rem, 0.36vw, 0.32rem) clamp(0.25rem, 0.5vw, 0.5rem);
-      font-size: clamp(0.46rem, 0.76vw, 0.72rem);
-      line-height: 1.25;
-      color: #fef08a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .team-slot {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.2rem, 0.42vw, 0.42rem);
-      padding: clamp(0.24rem, 0.5vw, 0.48rem) clamp(0.25rem, 0.5vw, 0.5rem);
-      font-size: clamp(0.5rem, 0.86vw, 0.82rem);
-      line-height: 1.3;
-      color: #f0f0f0;
-      background: #0b0d0f;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      min-width: 0;
-    }
-
-    .team-slot:last-child {
-      border-bottom: none;
-      border-radius: 0 0 clamp(3px, 0.5vw, 6px) clamp(3px, 0.5vw, 6px);
-    }
-
-    .seed-badge {
-      color: #facc15;
-      font-weight: 700;
-      font-size: clamp(0.48rem, 0.8vw, 0.76rem);
-      min-width: clamp(0.6rem, 1vw, 1rem);
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .team-name {
-      flex: 1 1 auto;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .super-bowl-card,
-    .champion-card {
-      border-color: #facc15;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
-    }
-
-    .bracket-page-wrapper .footer-copyright {
-      margin-top: auto;
-      padding-top: 1rem;
-    }
-
-    /* Bracket Connector Lines (Left flows right; Right flows left) */
-    .round-col.side-left .match-card::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: calc(-1 * var(--bracket-gap));
-      width: var(--bracket-gap);
-      height: 1.5px;
-      background: rgba(250, 204, 21, 0.55);
-      pointer-events: none;
-    }
-
-    .round-col.side-right .match-card::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: calc(-1 * var(--bracket-gap));
-      width: var(--bracket-gap);
-      height: 1.5px;
-      background: rgba(250, 204, 21, 0.55);
-      pointer-events: none;
-    }
-
-    /* Portrait & Small-Screen Tuning (Keeps all 6 columns on screen without horizontal scroll) */
+    /* =========================================================================
+       PORTRAIT MOBILE TUNING (Keeps full 7-column poster readable without scroll)
+       ========================================================================= */
     @media (max-width: 767.98px) and (orientation: portrait) {
       :root {
-        --bracket-gap: 0.09rem;
+        --col-gap: 0.22rem;
       }
 
       .bracket-page-wrapper {
-        padding-left: 0.16rem;
-        padding-right: 0.16rem;
+        padding-left: 0.18rem;
+        padding-right: 0.18rem;
       }
 
-      .bracket-frame {
-        padding: 0.24rem;
+      .bracket-poster-frame {
+        padding: 0.45rem 0.25rem;
         border-width: 2px;
         border-radius: 10px;
       }
 
-      .bracket-board {
-        min-height: clamp(380px, 65dvh, 560px);
+      .bracket-tree-grid {
+        min-height: clamp(410px, 64dvh, 580px);
       }
 
-      .round-headers {
-        margin-bottom: 0.5rem;
-      }
-
-      .round-header-label {
-        font-size: 0.4rem;
-        letter-spacing: 0;
-        padding-bottom: 0.18rem;
-      }
-
-      .stage-sublabel {
+      .round-tag {
         font-size: 0.36rem;
         letter-spacing: 0;
       }
 
-      .round-col {
-        gap: 0.45rem;
-        padding-top: 0.15rem;
-        padding-bottom: 0.15rem;
-      }
-
-      .round-col.divisional-col {
-        gap: 1.1rem;
-        padding-top: 0.55rem;
-        padding-bottom: 0.55rem;
-      }
-
-      /* Conference Championships & Super Bowl slightly higher; Trophy & Champion pushed down further into lower open space */
-      .center-finals-col {
-        justify-content: flex-start;
-        gap: 0.3rem;
-        padding-top: 0.15rem;
-        padding-bottom: 0.15rem;
-      }
-
-      .center-upper-stack {
-        margin-top: 3.6rem;
-        gap: 0.35rem;
-      }
-
-      .lombardi-showcase {
-        flex: 0 0 auto;
-        margin-top: 8.4rem;
-        padding: 0.2rem 0;
-      }
-
-      .lombardi-trophy-img {
-        height: calc(0.8 * clamp(48px, 11dvh, 95px)) !important;
-      }
-
-      .center-champion-group {
-        margin-top: 0.2rem;
-      }
-
-      .conf-row {
-        gap: 0.12rem;
-      }
-
-      .match-card {
+      .team-box {
+        min-height: 32px;
+        padding: 0.45rem 0.12rem 0.16rem;
         border-width: 1px;
-        border-radius: 3px;
       }
 
-      .match-meta {
-        padding: 0.1rem 0.14rem;
+      .corner-seed {
         font-size: 0.36rem;
+        padding: 0 0.16rem;
       }
 
-      .team-slot {
-        padding: 0.14rem 0.14rem;
-        gap: 0.08rem;
-        font-size: 0.39rem;
-        line-height: 1.2;
+      .slot-placeholder {
+        font-size: 0.38rem;
       }
 
-      .seed-badge {
-        min-width: 0.44rem;
-        font-size: 0.37rem;
-      }
-    }
-
-    /* Landscape Phones & Tablets */
-    @media (max-width: 1024px) and (orientation: landscape) {
-      :root {
-        --bracket-gap: 0.16rem;
+      .slot-meta {
+        display: none;
       }
 
-      .bracket-board {
-        min-height: clamp(360px, 72dvh, 620px);
+      .vs-divider {
+        font-size: 0.35rem;
       }
 
-      .round-header-label {
-        font-size: 0.58rem;
-      }
-
-      .stage-sublabel {
-        font-size: 0.52rem;
-      }
-
-      .round-col.divisional-col {
-        gap: 1.6rem;
-        padding-top: 0.85rem;
-        padding-bottom: 0.85rem;
+      .super-bowl-crest {
+        padding: 0.35rem 0.2rem 0.5rem;
+        border-width: 1.5px;
       }
 
       .lombardi-trophy-img {
-        height: calc(0.8 * clamp(65px, 15dvh, 130px)) !important;
+        height: clamp(52px, 11dvh, 95px);
       }
 
-      .match-meta {
-        font-size: 0.5rem;
+      .sb-prompt-label {
+        font-size: 0.34rem;
       }
 
-      .team-slot {
-        font-size: 0.58rem;
-        padding: 0.18rem 0.24rem;
-      }
-
-      .seed-badge {
-        font-size: 0.54rem;
+      .sb-prompt-title {
+        font-size: 0.46rem;
       }
     }
 
+    /* =========================================================================
+       PRINT STYLES
+       ========================================================================= */
     @media print {
-      .bracket-print-btn,
-      .footer-copyright {
+      .bracket-title-bar {
         display: none !important;
       }
 
@@ -498,19 +508,20 @@
         color: #000000 !important;
       }
 
-      .bracket-frame {
-        border: 1px solid #000 !important;
-        background: #fff !important;
+      .bracket-poster-frame,
+      .team-box,
+      .super-bowl-crest,
+      .champion-badge-box,
+      .bye-pill {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #444444 !important;
         box-shadow: none !important;
       }
 
-      .match-card,
-      .team-slot,
-      .match-meta {
-        background: #ffffff !important;
+      .sb-prompt-title {
+        -webkit-text-fill-color: #000000 !important;
         color: #000000 !important;
-        border-color: #666666 !important;
-        box-shadow: none !important;
       }
     }
   </style>
@@ -519,165 +530,301 @@
 <body>
   <div class="bracket-page-wrapper">
 
-    <!-- Title Bar -->
-    <div class="bracket-header-bar">
-      <h1 class="bracket-main-title">2026-27 NFL Playoffs</h1>
-      <div class="bracket-header-actions">
+    <!-- Gold-Framed Title Bar with Print & Back Buttons -->
+    <div class="bracket-title-bar">
+      <h1 class="bracket-title-heading">2026-27 NFL Playoffs</h1>
+      <div class="bracket-utility-bar">
         <button type="button" class="bracket-print-btn" onclick="window.print()">Print Bracket</button>
         <button type="button" class="bracket-print-btn" onclick="history.back()">Back to Broadcast Matrix</button>
       </div>
     </div>
 
-    <!-- Full-Fit Mirrored 14-Team NFL Bracket -->
-    <div class="bracket-frame">
-      <div class="bracket-board">
+    <!-- Poster Frame -->
+    <div class="bracket-poster-frame">
 
-        <!-- Full-Width Column Headers (Left: AFC -> Center: Conf / SB / Champ <- Right: NFC) -->
-        <div class="round-headers">
-          <div class="round-header-label" title="AFC Wild Card">AFC Wild Card</div>
-          <div class="round-header-label" title="AFC Divisional">AFC Divisional</div>
-          <div class="round-header-label" title="Conference Championships">Conference Championships</div>
-          <div class="round-header-label" title="NFC Divisional">NFC Divisional</div>
-          <div class="round-header-label" title="NFC Wild Card">NFC Wild Card</div>
+      <!-- 7-Column Mirrored Playoff Tree (NFC Left | Super Bowl Center | AFC Right) -->
+      <main class="bracket-tree-grid">
+
+        <!-- ===============================================================
+             COL 1: NFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
+             =============================================================== -->
+        <section class="tree-col wc-col side-left">
+          <div>
+            <div class="round-tag">NFC Wild Card</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">5</span>
+                <span class="slot-placeholder">NFC #5 Seed</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">4</span>
+                <span class="slot-placeholder">NFC #4 Seed</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bye-node">
+            <div class="team-box">
+              <span class="corner-seed">1</span>
+              <span class="slot-placeholder">NFC #1 Seed</span>
+              <span class="slot-meta">First-Round Bye</span>
+            </div>
+          </div>
+
+          <div class="matchup-pair-group">
+            <div class="team-box">
+              <span class="corner-seed">6</span>
+              <span class="slot-placeholder">NFC #6 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-box">
+              <span class="corner-seed">3</span>
+              <span class="slot-placeholder">NFC #3 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+          </div>
+
+          <div class="matchup-pair-group">
+            <div class="team-box">
+              <span class="corner-seed">7</span>
+              <span class="slot-placeholder">NFC #7 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-box">
+              <span class="corner-seed">2</span>
+              <span class="slot-placeholder">NFC #2 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 2: NFC DIVISIONAL (2 MATCHUPS)
+             =============================================================== -->
+        <section class="tree-col div-col side-left">
+          <div class="div-node">
+            <div class="round-tag">NFC Divisional</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Div A1</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Div A2</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="div-node">
+            <div class="round-tag">NFC Divisional</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Div B1</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Div B2</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 3: NFC CHAMPIONSHIP
+             =============================================================== -->
+        <section class="tree-col champ-col side-left">
+          <div class="champ-node">
+            <div class="round-tag">NFC Championship</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Conf 1</span>
+                <span class="slot-meta">01/31 - 2:00PM CST</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">NFC Conf 2</span>
+                <span class="slot-meta">01/31 - 2:00PM CST</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 4: CENTER SUPER BOWL LXI CREST & VINCE LOMBARDI TROPHY
+             =============================================================== -->
+        <section class="center-sb-col">
+          <div>
+            <div class="sb-prompt-label">Inglewood, CA</div>
+            <div class="sb-prompt-title">Super Bowl LXI</div>
+          </div>
+
+          <div class="super-bowl-crest">
+            <img
+              src="../images/lombardi.png"
+              alt="Vince Lombardi Trophy"
+              class="lombardi-trophy-img"
+            >
+            <div class="sb-matchup-placeholder">NFC vs. AFC</div>
+            <div class="sb-date-meta">02/14 - 5:30PM CST</div>
+          </div>
+
+          <div class="champion-badge-box">
+            <div class="champion-badge-title">Super Bowl LXI Champion</div>
+            <div class="champion-badge-value">TBD</div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 5: AFC CHAMPIONSHIP
+             =============================================================== -->
+        <section class="tree-col champ-col side-right">
+          <div class="champ-node">
+            <div class="round-tag">AFC Championship</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Conf 1</span>
+                <span class="slot-meta">01/31 - 5:30PM CST</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Conf 2</span>
+                <span class="slot-meta">01/31 - 5:30PM CST</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 6: AFC DIVISIONAL (2 MATCHUPS)
+             =============================================================== -->
+        <section class="tree-col div-col side-right">
+          <div class="div-node">
+            <div class="round-tag">AFC Divisional</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Div A1</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Div A2</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="div-node">
+            <div class="round-tag">AFC Divisional</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Div B1</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">#</span>
+                <span class="slot-placeholder">AFC Div B2</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             COL 7: AFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
+             =============================================================== -->
+        <section class="tree-col wc-col side-right">
+          <div>
+            <div class="round-tag">AFC Wild Card</div>
+            <div class="matchup-pair-group">
+              <div class="team-box">
+                <span class="corner-seed">5</span>
+                <span class="slot-placeholder">AFC #5 Seed</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+              <div class="vs-divider">VS</div>
+              <div class="team-box">
+                <span class="corner-seed">4</span>
+                <span class="slot-placeholder">AFC #4 Seed</span>
+                <span class="slot-meta">TBA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bye-node">
+            <div class="team-box">
+              <span class="corner-seed">1</span>
+              <span class="slot-placeholder">AFC #1 Seed</span>
+              <span class="slot-meta">First-Round Bye</span>
+            </div>
+          </div>
+
+          <div class="matchup-pair-group">
+            <div class="team-box">
+              <span class="corner-seed">6</span>
+              <span class="slot-placeholder">AFC #6 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-box">
+              <span class="corner-seed">3</span>
+              <span class="slot-placeholder">AFC #3 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+          </div>
+
+          <div class="matchup-pair-group">
+            <div class="team-box">
+              <span class="corner-seed">7</span>
+              <span class="slot-placeholder">AFC #7 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-box">
+              <span class="corner-seed">2</span>
+              <span class="slot-placeholder">AFC #2 Seed</span>
+              <span class="slot-meta">TBA</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Bye Teams Strip -->
+      <footer class="bye-teams-footer">
+        <div class="bye-teams-heading">Bye Teams</div>
+        <div class="bye-teams-row">
+          <div class="bye-pill">
+            <span class="bye-seed-tag">1</span>
+            <span>NFC Top Seed</span>
+          </div>
+          <div class="bye-pill">
+            <span class="bye-seed-tag">1</span>
+            <span>AFC Top Seed</span>
+          </div>
         </div>
+      </footer>
 
-        <div class="nfl-bracket-grid">
-
-          <!-- =================================================================
-               AFC WILD CARD (Left Column - 3 Games: 7@2, 6@3, 5@4)
-               ================================================================= -->
-          <div class="round-col side-left">
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">AFC #7 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">AFC #2 Seed</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">AFC #6 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">AFC #3 Seed</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">AFC #5 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">AFC #4 Seed</span></div>
-            </div>
-          </div>
-
-          <!-- =================================================================
-               AFC DIVISIONAL (2nd Column - 2 Games)
-               ================================================================= -->
-          <div class="round-col side-left divisional-col">
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">AFC #1 Seed</span></div>
-            </div>
-          </div>
-
-          <!-- =================================================================
-               CENTER COLUMN: AFC & NFC CHAMPIONSHIPS, SUPER BOWL, LOMBARDI TROPHY & CHAMPION
-               ================================================================= -->
-          <div class="center-finals-col">
-
-            <!-- Upper Stack: Conference Championships + Super Bowl -->
-            <div class="center-upper-stack">
-              <div class="conf-row">
-                <div class="center-stage-group">
-                  <div class="stage-sublabel">AFC Championship</div>
-                  <div class="match-card">
-                    <div class="match-meta">01/31 - 5:30PM CST</div>
-                    <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                    <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                  </div>
-                </div>
-
-                <div class="center-stage-group">
-                  <div class="stage-sublabel">NFC Championship</div>
-                  <div class="match-card">
-                    <div class="match-meta">01/31 - 2:00PM CST</div>
-                    <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                    <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Super Bowl -->
-              <div class="center-stage-group">
-                <div class="stage-sublabel">Super Bowl LXI (Inglewood, CA)</div>
-                <div class="match-card super-bowl-card" style="max-width: 290px;">
-                  <div class="match-meta">02/14 - 5:30PM CST</div>
-                  <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                  <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Vince Lombardi Trophy -->
-            <div class="lombardi-showcase">
-              <img
-                src="../images/lombardi.png"
-                alt="Vince Lombardi Trophy"
-                class="lombardi-trophy-img"
-                style="height: calc(0.75 * clamp(85px, 19dvh, 210px));"
-              >
-            </div>
-
-            <!-- Super Bowl Champion -->
-            <div class="center-stage-group center-champion-group">
-              <div class="stage-sublabel">Super Bowl LXI Champion</div>
-              <div class="match-card champion-card" style="max-width: 290px;">
-                <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- =================================================================
-               NFC DIVISIONAL (5th Column - 2 Games)
-               ================================================================= -->
-          <div class="round-col side-right divisional-col">
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">#</span><span class="team-name"></span></div>
-              <div class="team-slot"><span class="seed-badge">1</span><span class="team-name">NFC #1 Seed</span></div>
-            </div>
-          </div>
-
-          <!-- =================================================================
-               NFC WILD CARD (Right Column - 3 Games: 7@2, 6@3, 5@4)
-               ================================================================= -->
-          <div class="round-col side-right">
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">7</span><span class="team-name">NFC #7 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">2</span><span class="team-name">NFC #2 Seed</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">6</span><span class="team-name">NFC #6 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">3</span><span class="team-name">NFC #3 Seed</span></div>
-            </div>
-            <div class="match-card">
-              <div class="match-meta">TBA</div>
-              <div class="team-slot"><span class="seed-badge">5</span><span class="team-name">NFC #5 Seed</span></div>
-              <div class="team-slot"><span class="seed-badge">4</span><span class="team-name">NFC #4 Seed</span></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
     </div>
   </div>
 </body>
