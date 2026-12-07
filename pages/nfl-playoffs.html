@@ -122,6 +122,14 @@
       padding: clamp(0.65rem, 1.4vw, 1.35rem) clamp(0.5rem, 1.25vw, 1.25rem);
     }
 
+    /* Horizontal Scroll Wrapper for Mobile Portrait */
+    .bracket-scroll-viewport {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
     /* =========================================================================
        7-COLUMN MIRRORED BRACKET TREE (NFC LEFT | SUPER BOWL CENTER | AFC RIGHT)
        Col 1: NFC WC (5v4, #1 Bye, 6v3, 7v2)
@@ -425,71 +433,180 @@
     }
 
     /* =========================================================================
-       PORTRAIT MOBILE TUNING (Keeps full 7-column poster readable without scroll)
+       PORTRAIT MOBILE: 2 ROUNDS VISIBLE + FULL VERTICAL FIT IN VIEWPORT
        ========================================================================= */
     @media (max-width: 767.98px) and (orientation: portrait) {
       :root {
-        --col-gap: 0.22rem;
+        --col-gap: 0.5rem;
       }
 
       .bracket-page-wrapper {
-        padding-left: 0.18rem;
-        padding-right: 0.18rem;
+        min-height: 100dvh !important;
+        padding: 0.3rem 0.3rem 0.35rem;
+      }
+
+      .bracket-title-bar {
+        gap: 0.25rem;
+        margin-bottom: 0.3rem;
+        padding: 0.35rem 0.5rem;
+        border-radius: 9px;
+      }
+
+      .bracket-title-heading {
+        font-size: 0.98rem;
+      }
+
+      .bracket-print-btn {
+        padding: 0.2rem 0.5rem;
+        font-size: 0.68rem;
       }
 
       .bracket-poster-frame {
-        padding: 0.45rem 0.25rem;
+        padding: 0.35rem 0.4rem 0.4rem;
         border-width: 2px;
         border-radius: 10px;
       }
 
+      .bracket-scroll-viewport {
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        padding-bottom: 0.25rem;
+        margin-bottom: 0.2rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--gold-mid) #0b0d10;
+      }
+
+      .bracket-scroll-viewport::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .bracket-scroll-viewport::-webkit-scrollbar-track {
+        background: #0b0d10;
+        border-radius: 999px;
+      }
+
+      .bracket-scroll-viewport::-webkit-scrollbar-thumb {
+        background: var(--gold-mid);
+        border-radius: 999px;
+      }
+
+      /* Each column takes half the viewport width so 2 rounds show at once */
       .bracket-tree-grid {
-        min-height: clamp(410px, 64dvh, 580px);
+        grid-template-columns: repeat(7, calc((100% - var(--col-gap)) / 2));
+        min-height: clamp(415px, 60dvh, 455px);
+        margin: 0.05rem 0 0.15rem;
+      }
+
+      .wc-col {
+        padding: 0.05rem 0;
+      }
+
+      .div-col {
+        padding: 0.25rem 0;
+      }
+
+      .tree-col,
+      .center-sb-col {
+        scroll-snap-align: start;
       }
 
       .round-tag {
-        font-size: 0.36rem;
-        letter-spacing: 0;
+        font-size: 0.64rem;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.2rem;
+      }
+
+      .matchup-pair-group {
+        gap: 0.12rem;
       }
 
       .team-box {
-        min-height: 32px;
-        padding: 0.45rem 0.12rem 0.16rem;
-        border-width: 1px;
+        min-height: 39px;
+        padding: 0.55rem 0.3rem 0.22rem;
+        border-width: 1.25px;
+        border-radius: 5px;
       }
 
       .corner-seed {
-        font-size: 0.36rem;
-        padding: 0 0.16rem;
+        font-size: 0.6rem;
+        padding: 0.02rem 0.3rem;
       }
 
       .slot-placeholder {
-        font-size: 0.38rem;
+        font-size: 0.74rem;
       }
 
       .slot-meta {
-        display: none;
+        display: block;
+        font-size: 0.54rem;
+        margin-top: 0.05rem;
+        line-height: 1.1;
       }
 
       .vs-divider {
-        font-size: 0.35rem;
+        font-size: 0.58rem;
+        margin: 0.04rem 0;
       }
 
       .super-bowl-crest {
-        padding: 0.35rem 0.2rem 0.5rem;
-        border-width: 1.5px;
+        max-width: 155px;
+        padding: 0.5rem 0.45rem 0.65rem;
+        border-width: 1.75px;
+        gap: 0.2rem;
       }
 
       .lombardi-trophy-img {
-        height: clamp(52px, 11dvh, 95px);
+        height: 92px;
       }
 
       .sb-prompt-label {
-        font-size: 0.34rem;
+        font-size: 0.64rem;
       }
 
       .sb-prompt-title {
-        font-size: 0.46rem;
+        font-size: 0.9rem;
+      }
+
+      .sb-matchup-placeholder {
+        font-size: 0.66rem;
+        padding-top: 0.2rem;
+      }
+
+      .sb-date-meta {
+        font-size: 0.56rem;
+      }
+
+      .champion-badge-box {
+        max-width: 155px;
+        padding: 0.25rem 0.35rem;
+      }
+
+      .champion-badge-title {
+        font-size: 0.56rem;
+      }
+
+      .champion-badge-value {
+        font-size: 0.7rem;
+      }
+
+      .bye-teams-footer {
+        padding-top: 0.3rem;
+        gap: 0.22rem;
+      }
+
+      .bye-teams-heading {
+        font-size: 0.7rem;
+      }
+
+      .bye-teams-row {
+        gap: 0.45rem;
+      }
+
+      .bye-pill {
+        font-size: 0.68rem;
+        padding: 0.25rem 0.4rem;
       }
     }
 
@@ -499,6 +616,10 @@
     @media print {
       .bracket-title-bar {
         display: none !important;
+      }
+
+      .bracket-scroll-viewport {
+        overflow: visible !important;
       }
 
       html,
@@ -542,273 +663,277 @@
     <!-- Poster Frame -->
     <div class="bracket-poster-frame">
 
-      <!-- 7-Column Mirrored Playoff Tree (NFC Left | Super Bowl Center | AFC Right) -->
-      <main class="bracket-tree-grid">
+      <!-- Horizontal Scroll Viewport on Mobile Portrait -->
+      <div class="bracket-scroll-viewport">
 
-        <!-- ===============================================================
-             COL 1: NFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
-             =============================================================== -->
-        <section class="tree-col wc-col side-left">
-          <div>
-            <div class="round-tag">NFC Wild Card</div>
+        <!-- 7-Column Mirrored Playoff Tree (NFC Left | Super Bowl Center | AFC Right) -->
+        <main class="bracket-tree-grid">
+
+          <!-- ===============================================================
+               COL 1: NFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
+               =============================================================== -->
+          <section class="tree-col wc-col side-left">
+            <div>
+              <div class="round-tag">NFC Wild Card</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">5</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">4</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bye-node">
+              <div class="team-box">
+                <span class="corner-seed">1</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta">First-Round Bye</span>
+              </div>
+            </div>
+
             <div class="matchup-pair-group">
               <div class="team-box">
-                <span class="corner-seed">5</span>
-                <span class="slot-placeholder">NFC #5 Seed</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">6</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
               <div class="vs-divider">VS</div>
               <div class="team-box">
-                <span class="corner-seed">4</span>
-                <span class="slot-placeholder">NFC #4 Seed</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">3</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
             </div>
-          </div>
 
-          <div class="bye-node">
-            <div class="team-box">
-              <span class="corner-seed">1</span>
-              <span class="slot-placeholder">NFC #1 Seed</span>
-              <span class="slot-meta">First-Round Bye</span>
-            </div>
-          </div>
-
-          <div class="matchup-pair-group">
-            <div class="team-box">
-              <span class="corner-seed">6</span>
-              <span class="slot-placeholder">NFC #6 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-            <div class="vs-divider">VS</div>
-            <div class="team-box">
-              <span class="corner-seed">3</span>
-              <span class="slot-placeholder">NFC #3 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-          </div>
-
-          <div class="matchup-pair-group">
-            <div class="team-box">
-              <span class="corner-seed">7</span>
-              <span class="slot-placeholder">NFC #7 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-            <div class="vs-divider">VS</div>
-            <div class="team-box">
-              <span class="corner-seed">2</span>
-              <span class="slot-placeholder">NFC #2 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             COL 2: NFC DIVISIONAL (2 MATCHUPS)
-             =============================================================== -->
-        <section class="tree-col div-col side-left">
-          <div class="div-node">
-            <div class="round-tag">NFC Divisional</div>
             <div class="matchup-pair-group">
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Div A1</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">7</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
               <div class="vs-divider">VS</div>
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Div A2</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">2</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div class="div-node">
-            <div class="round-tag">NFC Divisional</div>
+          <!-- ===============================================================
+               COL 2: NFC DIVISIONAL (2 MATCHUPS)
+               =============================================================== -->
+          <section class="tree-col div-col side-left">
+            <div class="div-node">
+              <div class="round-tag">NFC Divisional</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="div-node">
+              <div class="round-tag">NFC Divisional</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               COL 3: NFC CHAMPIONSHIP
+               =============================================================== -->
+          <section class="tree-col champ-col side-left">
+            <div class="champ-node">
+              <div class="round-tag">NFC Championship</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta">01/31 - 2:00PM CST</span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta">01/31 - 2:00PM CST</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               COL 4: CENTER SUPER BOWL LXI CREST & VINCE LOMBARDI TROPHY
+               =============================================================== -->
+          <section class="center-sb-col">
+            <div>
+              <div class="sb-prompt-label">Inglewood, CA</div>
+              <div class="sb-prompt-title">Super Bowl LXI</div>
+            </div>
+
+            <div class="super-bowl-crest">
+              <img
+                src="../images/lombardi.png"
+                alt="Vince Lombardi Trophy"
+                class="lombardi-trophy-img"
+              >
+              <div class="sb-matchup-placeholder">NFC vs AFC</div>
+              <div class="sb-date-meta">02/14 - 5:30PM CST</div>
+            </div>
+
+            <div class="champion-badge-box">
+              <div class="champion-badge-title">Super Bowl LXI Champion</div>
+              <div class="champion-badge-value">TBD</div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               COL 5: AFC CHAMPIONSHIP
+               =============================================================== -->
+          <section class="tree-col champ-col side-right">
+            <div class="champ-node">
+              <div class="round-tag">AFC Championship</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta">01/31 - 5:30PM CST</span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta">01/31 - 5:30PM CST</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               COL 6: AFC DIVISIONAL (2 MATCHUPS)
+               =============================================================== -->
+          <section class="tree-col div-col side-right">
+            <div class="div-node">
+              <div class="round-tag">AFC Divisional</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="div-node">
+              <div class="round-tag">AFC Divisional</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">#</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               COL 7: AFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
+               =============================================================== -->
+          <section class="tree-col wc-col side-right">
+            <div>
+              <div class="round-tag">AFC Wild Card</div>
+              <div class="matchup-pair-group">
+                <div class="team-box">
+                  <span class="corner-seed">5</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-box">
+                  <span class="corner-seed">4</span>
+                  <span class="slot-placeholder"></span>
+                  <span class="slot-meta"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bye-node">
+              <div class="team-box">
+                <span class="corner-seed">1</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta">First-Round Bye</span>
+              </div>
+            </div>
+
             <div class="matchup-pair-group">
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Div B1</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">6</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
               <div class="vs-divider">VS</div>
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Div B2</span>
-                <span class="slot-meta">TBA</span>
+                <span class="corner-seed">3</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
             </div>
-          </div>
-        </section>
 
-        <!-- ===============================================================
-             COL 3: NFC CHAMPIONSHIP
-             =============================================================== -->
-        <section class="tree-col champ-col side-left">
-          <div class="champ-node">
-            <div class="round-tag">NFC Championship</div>
             <div class="matchup-pair-group">
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Conf 1</span>
-                <span class="slot-meta">01/31 - 2:00PM CST</span>
+                <span class="corner-seed">7</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
               <div class="vs-divider">VS</div>
               <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">NFC Conf 2</span>
-                <span class="slot-meta">01/31 - 2:00PM CST</span>
+                <span class="corner-seed">2</span>
+                <span class="slot-placeholder"></span>
+                <span class="slot-meta"></span>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- ===============================================================
-             COL 4: CENTER SUPER BOWL LXI CREST & VINCE LOMBARDI TROPHY
-             =============================================================== -->
-        <section class="center-sb-col">
-          <div>
-            <div class="sb-prompt-label">Inglewood, CA</div>
-            <div class="sb-prompt-title">Super Bowl LXI</div>
-          </div>
-
-          <div class="super-bowl-crest">
-            <img
-              src="../images/lombardi.png"
-              alt="Vince Lombardi Trophy"
-              class="lombardi-trophy-img"
-            >
-            <div class="sb-matchup-placeholder">NFC vs. AFC</div>
-            <div class="sb-date-meta">02/14 - 5:30PM CST</div>
-          </div>
-
-          <div class="champion-badge-box">
-            <div class="champion-badge-title">Super Bowl LXI Champion</div>
-            <div class="champion-badge-value">TBD</div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             COL 5: AFC CHAMPIONSHIP
-             =============================================================== -->
-        <section class="tree-col champ-col side-right">
-          <div class="champ-node">
-            <div class="round-tag">AFC Championship</div>
-            <div class="matchup-pair-group">
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Conf 1</span>
-                <span class="slot-meta">01/31 - 5:30PM CST</span>
-              </div>
-              <div class="vs-divider">VS</div>
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Conf 2</span>
-                <span class="slot-meta">01/31 - 5:30PM CST</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             COL 6: AFC DIVISIONAL (2 MATCHUPS)
-             =============================================================== -->
-        <section class="tree-col div-col side-right">
-          <div class="div-node">
-            <div class="round-tag">AFC Divisional</div>
-            <div class="matchup-pair-group">
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Div A1</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-              <div class="vs-divider">VS</div>
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Div A2</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="div-node">
-            <div class="round-tag">AFC Divisional</div>
-            <div class="matchup-pair-group">
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Div B1</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-              <div class="vs-divider">VS</div>
-              <div class="team-box">
-                <span class="corner-seed">#</span>
-                <span class="slot-placeholder">AFC Div B2</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===============================================================
-             COL 7: AFC WILD CARD (5v4, #1 BYE, 6v3, 7v2)
-             =============================================================== -->
-        <section class="tree-col wc-col side-right">
-          <div>
-            <div class="round-tag">AFC Wild Card</div>
-            <div class="matchup-pair-group">
-              <div class="team-box">
-                <span class="corner-seed">5</span>
-                <span class="slot-placeholder">AFC #5 Seed</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-              <div class="vs-divider">VS</div>
-              <div class="team-box">
-                <span class="corner-seed">4</span>
-                <span class="slot-placeholder">AFC #4 Seed</span>
-                <span class="slot-meta">TBA</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bye-node">
-            <div class="team-box">
-              <span class="corner-seed">1</span>
-              <span class="slot-placeholder">AFC #1 Seed</span>
-              <span class="slot-meta">First-Round Bye</span>
-            </div>
-          </div>
-
-          <div class="matchup-pair-group">
-            <div class="team-box">
-              <span class="corner-seed">6</span>
-              <span class="slot-placeholder">AFC #6 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-            <div class="vs-divider">VS</div>
-            <div class="team-box">
-              <span class="corner-seed">3</span>
-              <span class="slot-placeholder">AFC #3 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-          </div>
-
-          <div class="matchup-pair-group">
-            <div class="team-box">
-              <span class="corner-seed">7</span>
-              <span class="slot-placeholder">AFC #7 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-            <div class="vs-divider">VS</div>
-            <div class="team-box">
-              <span class="corner-seed">2</span>
-              <span class="slot-placeholder">AFC #2 Seed</span>
-              <span class="slot-meta">TBA</span>
-            </div>
-          </div>
-        </section>
-
-      </main>
+        </main>
+      </div>
 
       <!-- Bottom Bye Teams Strip -->
       <footer class="bye-teams-footer">
