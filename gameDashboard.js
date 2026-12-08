@@ -1448,7 +1448,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ticksuffix: '',
         autorange: 'reversed',
         ticks: 'outside',
-        ticklen: 8,
+        ticklen: 0,
         tickcolor: 'rgba(0,0,0,0)',
         tickmode: 'array',
         tickvals: yTicks,
