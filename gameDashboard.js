@@ -1132,20 +1132,21 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
-    if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
+    // if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
 
-    if (/\bvs\b/.test(matchup)) return '#C28C19';
+    // if (/\bvs\b/.test(matchup)) return '#C28C19';
 
     if (/\bArmy-Navy\b/.test(matchup)) return '#B22234';
 
     if (/\bHeisman\b/.test(matchup)) return '#d18d56';
 
-    if (/\bBig Ten Championship Pregame\b/.test(matchup)) return '#002a54';
+    // if (/\bBig Ten Championship Pregame\b/.test(matchup)) return '#002a54';
+    if (/\bHome Depot College Football Awards\b/.test(matchup)) return '#f16722';
     if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';
-    if (/\bACC Huddle\b/.test(matchup)) return '#017684';
-    if (/\bSEC Nation\b/.test(matchup)) return '#1d366c';
-    if (/\bB1G Tailgate\b/.test(matchup)) return '#0f87c9';
-    if (/\bCFP Rankings\b/.test(matchup)) return '#C28C19';
+    // if (/\bACC Huddle\b/.test(matchup)) return '#017684';
+    // if (/\bSEC Nation\b/.test(matchup)) return '#1d366c';
+    // if (/\bB1G Tailgate\b/.test(matchup)) return '#0f87c9';
+    // if (/\bCFP Rankings\b/.test(matchup)) return '#C28C19';
 
 
     if (/\bNCAA Tournament Selection Show\b/.test(matchup)) return '#0f7cc1';
