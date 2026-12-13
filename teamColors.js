@@ -146,7 +146,7 @@ const TEAM_COLORS = {
   "TPC San Antonio": "#e81d25", "TPC Craig Ranch": "#e81d25", "PGA Frisco": "#d31d29", "Colonial GC": "#26327b", "Innisbrook Copperhead": "#B87333", "Dunes G&BC": "#f3e58a",
   "Muirfield Village GC": "#a1a3a3", "TPC Toronto": "#e81d25", "TPC River Highlands": "#e81d25", "TPC Deere Run": "#e81d25", "The Renaissance Club": "#09133c", "Hurstbourne CC": "#b18b2e",
   "St. Andrews Old Course": "#250918", "Corales GC": "#8abc40", "TPC Twin Cities": "#e81d25", "Silverado Resort": "#3252a5", "Sedgefield CC": "#d2bb2a", "TPC Southwind": "#e81d25",
-  "Liberty National GC": "#498271", "East Lake GC": "#bb8f2d", "Adare Manor": "#9bcfce",
+  "Liberty National GC": "#498271", "East Lake GC": "#bb8f2d", "Adare Manor": "#9bcfce", "The Ritz-Carlton Golf Club": "#fd8023",
   
   // Host Tennis
   "Melbourne Park": "#1E8FD5", "Roland Garros": "#BB5522", "Wimbledon": "#046A38", "BJK National Tennis Center": "#FFD400",
