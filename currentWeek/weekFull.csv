@@ -13,8 +13,8 @@
 "Sun, Dec 13",NFL,Texans at Commanders,CBS,Y,12:00 PM,3:25 PM,AFC South,NFC East
 "Sun, Dec 13",NFL,Falcons at Browns,CBS,Y,12:00 PM,3:25 PM,NFC South,AFC North
 "Sun, Dec 13",NFL,Bears at Dolphins,CBS,Y,12:00 PM,3:25 PM,NFC North,AFC East
-"Sun, Dec 13",NFL,Saints at Panthers,CBS,Y,12:00 PM,3:25 PM,NFC South,NFC South
 "Sun, Dec 13",NFL,Broncos at NY Jets,CBS,Y,12:00 PM,3:25 PM,AFC West,AFC East
+"Sun, Dec 13",NFL,Saints at Panthers,CBS,Y,12:00 PM,3:25 PM,NFC South,NFC South
 "Sun, Dec 13",NCAA Basketball (W),#7 LSU at Houston,ESPN,Y,12:00 PM,2:00 PM,SEC,Big XII
 "Sun, Dec 13",NCAA Basketball (W),Chicago State at Iowa State,ESPN+,N,12:00 PM,2:00 PM,NEC,Big XII
 "Sun, Dec 13",NCAA Basketball (W),St. Thomas-Minnesota at Detroit Mercy,ESPN+,N,12:00 PM,2:00 PM,Summit League,Horizon League
@@ -58,8 +58,8 @@
 "Sun, Dec 13",NCAA Basketball (W),Northern Arizona at Arizona,ESPN+,N,3:00 PM,5:00 PM,Big Sky,Big XII
 "Sun, Dec 13",NCAA Basketball (M),Alabama State at Auburn,SECN+,N,3:00 PM,5:00 PM,SWAC,SEC
 "Sun, Dec 13",NFL,Chargers at Raiders,CBS,Y,3:05 PM,6:30 PM,NFC West,AFC West
-"Sun, Dec 13",NFL,NY Giants at Seahawks,FOX,Y,3:25 PM,6:50 PM,NFC East,NFC West
 "Sun, Dec 13",NFL,Rams at 49ers,FOX,Y,3:25 PM,6:50 PM,AFC West,NFC West
+"Sun, Dec 13",NFL,NY Giants at Seahawks,FOX,Y,3:25 PM,6:50 PM,NFC East,NFC West
 "Sun, Dec 13",NCAA Basketball (W),Campbell at #23 Virginia Tech,ACCNX,Y,4:00 PM,6:00 PM,CAA,ACC
 "Sun, Dec 13",NCAA Basketball (W),Youngstown State at #4 USC,B1G+,Y,4:00 PM,6:00 PM,Horizon League,Big Ten
 "Sun, Dec 13",NBA,Pistons at Pacers,DAZN IND,Y,4:00 PM,6:30 PM,Eastern Conference,Eastern Conference
@@ -119,9 +119,9 @@
 "Tue, Dec 15",NCAA Basketball (W),Robert Morris at #22 West Virginia,ESPN+,Y,6:00 PM,8:00 PM,Horizon League,Big XII
 "Tue, Dec 15",NCAA Basketball (W),St. Thomas-Minnesota at Bowling Green,ESPN+,N,6:00 PM,8:00 PM,Summit League,MAC
 "Tue, Dec 15",NHL,Lightning at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
+"Tue, Dec 15",NHL,NY Rangers at Devils,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Dec 15",NHL,Hurricanes at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Dec 15",NHL,Flames at Sabres,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Atlantic)
-"Tue, Dec 15",NHL,NY Rangers at Devils,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Dec 15",NCAA Basketball (M),North Carolina at NC State,ESPN2,N,6:00 PM,8:00 PM,ACC,ACC
 "Tue, Dec 15",NCAA Basketball (W),#20 Ole Miss at Norfolk State,MEAC Net,Y,6:00 PM,8:00 PM,SEC,MEAC
 "Tue, Dec 15",NCAA Basketball (W),Alabama A&M at Tennessee,SECN,N,6:00 PM,8:00 PM,SWAC,SEC
@@ -174,12 +174,12 @@
 "Wed, Dec 16",NBA,Cavaliers at Magic,DAZN CLE,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Wed, Dec 16",NBA,Warriors at Pacers,DAZN IND,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Wed, Dec 16",NBA,Wizards at Celtics,ESPN,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
-"Wed, Dec 16",NCAA Basketball (M),South Carolina Upstate at Butler,ESPN+,N,6:00 PM,8:00 PM,Big South,Big East
-"Wed, Dec 16",NCAA Basketball (M),Ohio at Ball State,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
-"Wed, Dec 16",NCAA Basketball (M),Oakland at Toledo,ESPN+,N,6:00 PM,8:00 PM,Horizon League,MAC
-"Wed, Dec 16",NCAA Basketball (M),Northern Arizona at West Virginia,ESPN+,N,6:00 PM,8:00 PM,Big Sky,Big XII
-"Wed, Dec 16",NCAA Basketball (M),Florida International at UCF,ESPN+,N,6:00 PM,8:00 PM,Conference USA,Big XII
 "Wed, Dec 16",NCAA Basketball (M),Miami (OH) at Bowling Green,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Wed, Dec 16",NCAA Basketball (M),Florida International at UCF,ESPN+,N,6:00 PM,8:00 PM,Conference USA,Big XII
+"Wed, Dec 16",NCAA Basketball (M),Northern Arizona at West Virginia,ESPN+,N,6:00 PM,8:00 PM,Big Sky,Big XII
+"Wed, Dec 16",NCAA Basketball (M),Oakland at Toledo,ESPN+,N,6:00 PM,8:00 PM,Horizon League,MAC
+"Wed, Dec 16",NCAA Basketball (M),Ohio at Ball State,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Wed, Dec 16",NCAA Basketball (M),South Carolina Upstate at Butler,ESPN+,N,6:00 PM,8:00 PM,Big South,Big East
 "Wed, Dec 16",NCAA Basketball (M),Alabama at South Florida,ESPN2,N,6:00 PM,8:00 PM,SEC,AAC
 "Wed, Dec 16",NCAA Basketball (W),#15 Duke at #10 UCLA,ion,Y,6:00 PM,8:00 PM,ACC,Big Ten
 "Wed, Dec 16",NCAA Basketball (W),Creighton at #6 UConn,NBCSN,Y,6:00 PM,8:00 PM,Big East,Big East
@@ -207,8 +207,8 @@
 "Wed, Dec 16",NBA,Bucks at Rockets,Bucks App,Y,7:30 PM,10:00 PM,Eastern Conference,Western Conference
 "Wed, Dec 16",NCAA Basketball (M),LIU at #18 Louisville,ACCN,Y,8:00 PM,10:00 PM,NEC,ACC
 "Wed, Dec 16",NCAA Basketball (M),Portland at Utah,ESPN+,N,8:00 PM,10:00 PM,West Coast,Big XII
-"Wed, Dec 16",NHL,Islanders at Avalanche,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Metropolitan),Western (Central)
 "Wed, Dec 16",NHL,Canucks at Ducks,ESPN+,Y,8:00 PM,10:30 PM,Western (Pacific),Western (Pacific)
+"Wed, Dec 16",NHL,Islanders at Avalanche,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Metropolitan),Western (Central)
 "Wed, Dec 16",NCAA Basketball (M),Memphis at #3 Texas,ESPN2,Y,8:00 PM,10:00 PM,AAC,SEC
 "Wed, Dec 16",NBA,Lakers at Timberwolves,ESPN,Y,8:30 PM,11:00 PM,Western Conference,Western Conference
 "Wed, Dec 16",NCAA Basketball (W),#4 USC at Miami,ion,Y,8:30 PM,10:30 PM,Big Ten,ACC
@@ -220,15 +220,15 @@
 "Thu, Dec 17",NCAA Basketball (W),Jackson State at Auburn,SECN+,N,4:00 PM,6:00 PM,SWAC,SEC
 "Thu, Dec 17",NCAA Basketball (W),Georgia Tech at North Carolina,ACCN,N,5:00 PM,7:00 PM,ACC,ACC
 "Thu, Dec 17",NCAA Basketball (W),NC State at Florida State,ACCNX,N,5:00 PM,7:00 PM,ACC,ACC
-"Thu, Dec 17",NCAA Basketball (W),Norfolk State at Florida,SECN+,N,5:00 PM,7:00 PM,MEAC,SEC
 "Thu, Dec 17",NCAA Basketball (W),Southern at #21 Oklahoma,SECN+,Y,5:00 PM,7:00 PM,SWAC,SEC
+"Thu, Dec 17",NCAA Basketball (W),Norfolk State at Florida,SECN+,N,5:00 PM,7:00 PM,MEAC,SEC
 "Thu, Dec 17",NCAA Basketball (W),Mercyhurst at Pitt,ACCNX,N,6:00 PM,8:00 PM,NEC,ACC
 "Thu, Dec 17",NCAA Basketball (W),Northern Kentucky at #5 Louisville,ACCNX,Y,6:00 PM,8:00 PM,Horizon League,ACC
 "Thu, Dec 17",NBA,Trail Blazers at Pacers,BlazerVision,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Thu, Dec 17",NCAA Basketball (M),Mount St. Mary's at #24 Nebraska,BTN,Y,6:00 PM,8:00 PM,MAAC,Big Ten
+"Thu, Dec 17",NHL,LA Kings at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
 "Thu, Dec 17",NHL,Blues at Bruins,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
 "Thu, Dec 17",NHL,Flames at Lightning,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Atlantic)
-"Thu, Dec 17",NHL,LA Kings at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
 "Thu, Dec 17",NHL,Kraken at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
 "Thu, Dec 17",NHL,Red Wings at Capitals,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Thu, Dec 17",NBA,Mavericks at 76ers,NBA TV,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
@@ -249,6 +249,7 @@
 "Fri, Dec 18",NCAA Basketball (W),UMBC at #16 Maryland,B1G+,Y,10:00 AM,12:00 PM,America East,Big Ten
 "Fri, Dec 18",NCAA Football (Bowl),UConn vs Florida Atlantic (CURE Auto Insurance Boca Raton Bowl),ESPN,N,10:00 AM,1:30 PM,Independents,AAC
 "Fri, Dec 18",NCAA Basketball (W),George Washington at Northwestern,B1G+,N,11:00 AM,1:00 PM,Atlantic 10,Big Ten
+"Fri, Dec 18",LPGA/PGA Tour (Exh.),PNC Championship at The Ritz-Carlton Golf Club,Golf Chnl,Y,11:00 AM,1:30 PM,LPGA/PGA Tour,LPGA/PGA Tour
 "Fri, Dec 18",NHL,Blackhawks at Senators,ESPN+,Y,12:00 PM,2:30 PM,Western (Central),Eastern (Atlantic)
 "Fri, Dec 18",NCAA Football (Bowl),Cincinnati vs #13 Alabama (Union Home Mortgage Gasparilla Bowl),ESPN,Y,1:30 PM,5:00 PM,Big XII,SEC
 "Fri, Dec 18",NCAA Basketball (M),Southern Indiana at #10 Vanderbilt,SECN+,Y,4:00 PM,6:00 PM,Ohio Valley,SEC
@@ -258,8 +259,8 @@
 "Fri, Dec 18",NCAA Basketball (M),Grand Canyon at #9 Florida,ESPNU,Y,5:00 PM,7:00 PM,Mountain West,SEC
 "Fri, Dec 18",NCAA Basketball (M),Georgia State at #23 Pitt,ACCNX,Y,6:00 PM,8:00 PM,Sun Belt,ACC
 "Fri, Dec 18",NCAA Basketball (W),Western Illinois at #19 Illinois,B1G+,Y,6:00 PM,8:00 PM,Ohio Valley,Big Ten
-"Fri, Dec 18",NCAA Basketball (M),Great Lakes Christian at Western Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Fri, Dec 18",NCAA Basketball (M),South Dakota State at Eastern Kentucky,ESPN+,N,6:00 PM,8:00 PM,Summit League,UAC
+"Fri, Dec 18",NCAA Basketball (M),Great Lakes Christian at Western Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Fri, Dec 18",NHL,Predators at NY Rangers,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
 "Fri, Dec 18",NHL,Red Wings at Flyers,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Fri, Dec 18",NHL,Kraken at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
@@ -298,6 +299,7 @@
 "Sat, Dec 19",NCAA Basketball (W),Oakland at Western Michigan,ESPN+,N,12:00 PM,2:00 PM,Horizon League,MAC
 "Sat, Dec 19",NCAA Basketball (W),Purdue at Dayton,ESPN+,N,12:00 PM,2:00 PM,Big Ten,Atlantic 10
 "Sat, Dec 19",NCAA Basketball (M),South Carolina at Maryland,FS1,N,12:00 PM,2:00 PM,SEC,Big Ten
+"Sat, Dec 19",LPGA/PGA Tour (Exh.),PNC Championship at The Ritz-Carlton Golf Club,NBC,Y,12:00 PM,5:00 PM,LPGA/PGA Tour,LPGA/PGA Tour
 "Sat, Dec 19",NHL,Flames at FL Panthers,Scripps,Y,12:00 PM,2:30 PM,Western (Pacific),Eastern (Atlantic)
 "Sat, Dec 19",NCAA Basketball (M),Stonehill at UMass,TBA,N,12:00 PM,2:00 PM,NEC,MAC
 "Sat, Dec 19",NCAA Basketball (M),Eastern Michigan at #18 Louisville,CW,Y,12:30 PM,2:30 PM,MAC,ACC
