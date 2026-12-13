@@ -48,7 +48,7 @@ const TEAM_COLORS = {
   
   // I
   "Idaho": "#B3A369", "Idaho State": "#F47920", "Illinois": "#E84A27", "Illinois State": "#CE1126", "Incarnate Word": "#CB333B", "Indiana": "#990000", "Indiana State": "#00437A", 
-  "Iowa": "#000000", "Iowa State": "#C8102E", "Islanders": "#00539B", 
+  "Iowa": "#000000", "Iowa State": "#C8102E", "Islanders": "#00539B", "IU Indianapolis": "#a51e36",
   
   // J
   "Jackson State": "#002147", "Jacksonville State": "#CC0000", "Jaguars": "#006778", "James Madison": "#450084", "Jazz": "#002B5C", "Jets": "#041E42", "NY Jets": "#125740",
