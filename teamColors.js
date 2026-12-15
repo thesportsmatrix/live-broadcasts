@@ -26,7 +26,7 @@ const TEAM_COLORS = {
   // D
   "Dartmouth": "#00693E", "Davidson": "#AC1A2F", "Dayton": "#E4002B", "Delaware": "#00539F", "Delaware State": "#CC0000", "Denver": "#8B2332", "DePaul": "#003DA5", "Devils": "#CE1126", 
   "Diamondbacks": "#A71930", "Dodgers": "#005A9C", "Dolphins": "#008E97", "Drake": "#003087", "Dream": "#C8102E", "Ducks": "#F47A38", "Duke": "#003087", "Detroit Mercy": "#A6093D",
-  "Duquesne": "#041e42",
+  "Duquesne": "#041e42", "Drexel": "#07294d",
   
   // E
   "Eagles": "#004C54", "East Carolina": "#582C83", "East Tennessee State": "#002855", "East Texas A&M": "#002F6C", "Eastern Illinois": "#003594", "Eastern Kentucky": "#4C151B", 
