@@ -77,7 +77,7 @@ def combine_excel_workbooks(parent_dir, excel_subfolder=None):
         print("\n[Error] Pandas is not installed in the active Python environment.")
         return
 
-    # Read and collect dataframes from each workbook
+    # Read and collect DataFrames from each workbook
     dataframes = []
 
     for file in all_files:
@@ -89,14 +89,14 @@ def combine_excel_workbooks(parent_dir, excel_subfolder=None):
         except Exception as e:
             print(f"Error reading {file.name}: {e}")
 
-    # Combine all dataframes and export to Excel
+    # Combine all DataFrames and export to Excel
     if dataframes:
         try:
             combined_df = pd.concat(dataframes, ignore_index=True)
 
             output_path = excel_dir / output_filename
 
-            # Export plain, unformatted cells for Power Query
+            # Export plain, unformatted cells for local Power Query transformations and daily data upload prep
             combined_df.to_excel(output_path, index=False)
 
             print("\n" + "=" * 70)
@@ -230,8 +230,8 @@ def run_sports_api_scripts(
     print("\n--- Waiting 5 seconds before opening LiveSports_API_ETL_Pipeline.xlsx... ---")
     time.sleep(5)
 
-    # folder_path is 'Python API', so parent.parent would be two levels up, 
-    # but parent is 'Live Sports Viewing Schedule' where the file lives.
+    # Folder_path is 'Python API', so parent.parent would be two levels up, 
+    # But parent is 'Live Sports Viewing Schedule' where the file lives.
     power_query_file = folder_path.parent / "LiveSports_API_ETL_Pipeline.xlsx"
 
     print(f"Opening: {power_query_file}")
@@ -256,13 +256,6 @@ def run_sports_api_scripts(
 
 
 if __name__ == "__main__":
-
-    # Optional: Specify an absolute path to your sports API scripts folder
-    # TARGET_DIR = r"C:\Users\matth\Desktop\Live Sports Viewing Schedule\Python API"
-
-    # Optional: Specify the Excel subfolder name if automatic detection
-    # is not appropriate.
-    # EXCEL_SUBFOLDER = "Your Excel Subfolder"
 
     run_sports_api_scripts(
         min_pause=8,
