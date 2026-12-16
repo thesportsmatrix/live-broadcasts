@@ -1,0 +1,28 @@
+Matchup Formula
+
+=IFS(
+    [@League]="NCAA Football",
+    IFERROR("#" & INDEX(POLLS!$B:$B, MATCH([@Visitor], POLLS!$A:$A, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$B:$B, MATCH([@Home], POLLS!$A:$A, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Hockey (M)",
+    IFERROR("#" & INDEX(POLLS!$E:$E, MATCH([@Visitor], POLLS!$D:$D, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$E:$E, MATCH([@Home], POLLS!$D:$D, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Hockey (W)",
+    IFERROR("#" & INDEX(POLLS!$H:$H, MATCH([@Visitor], POLLS!$G:$G, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$H:$H, MATCH([@Home], POLLS!$G:$G, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Volleyball (W)",
+    IFERROR("#" & INDEX(POLLS!$K:$K, MATCH([@Visitor], POLLS!$J:$J, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$K:$K, MATCH([@Home], POLLS!$J:$J, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Basketball (M)",
+    IFERROR("#" & INDEX(POLLS!$N:$N, MATCH([@Visitor], POLLS!$M:$M, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$N:$N, MATCH([@Home], POLLS!$M:$M, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Basketball (W)",
+    IFERROR("#" & INDEX(POLLS!$Q:$Q, MATCH([@Visitor], POLLS!$P:$P, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$Q:$Q, MATCH([@Home], POLLS!$P:$P, 0)) & " " & [@Home], [@Home]),
+
+
+    TRUE,
+    [@Visitor] & " at " & [@Home]
+)
+
+
+
