@@ -1,0 +1,36 @@
+Power Query Transformation Step
+
+= Table.FromRecords(
+    Table.TransformRows(#"Replace with ESPN+", each 
+        let
+            currRow = _,
+            isNHL = (currRow[League] = "NHL"),
+            isNFL = (currRow[League] = "NFL"),
+            
+            v = if isNHL then
+                    if currRow[Visitor] = "Rangers" then "NY Rangers"
+                    else if currRow[Visitor] = "Panthers" then "FL Panthers"
+                    else if currRow[Visitor] = "Kings" then "LA Kings"
+                    else currRow[Visitor]
+                else if isNFL then
+                    if currRow[Visitor] = "Jets" then "NY Jets"
+                    else if currRow[Visitor] = "Giants" then "NY Giants"
+                    else if currRow[Visitor] = "Cardinals" then "AZ Cardinals"
+                    else currRow[Visitor]
+                else currRow[Visitor],
+                
+            h = if isNHL then
+                    if currRow[Home] = "Rangers" then "NY Rangers"
+                    else if currRow[Home] = "Panthers" then "FL Panthers"
+                    else if currRow[Home] = "Kings" then "LA Kings"
+                    else currRow[Home]
+                else if isNFL then
+                    if currRow[Home] = "Jets" then "NY Jets"
+                    else if currRow[Home] = "Giants" then "NY Giants"
+                    else if currRow[Home] = "Cardinals" then "AZ Cardinals"
+                    else currRow[Home]
+                else currRow[Home]
+        in
+            currRow & [Visitor = v, Home = h]
+    )
+)
