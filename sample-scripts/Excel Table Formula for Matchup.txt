@@ -19,10 +19,12 @@ Matchup Formula
     [@League]="NCAA Basketball (W)",
     IFERROR("#" & INDEX(POLLS!$Q:$Q, MATCH([@Visitor], POLLS!$P:$P, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$Q:$Q, MATCH([@Home], POLLS!$P:$P, 0)) & " " & [@Home], [@Home]),
 
+    [@League]="NCAA Baseball",
+    IFERROR("#" & INDEX(POLLS!$T:$T, MATCH([@Visitor], POLLS!$S:$S, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$T:$T, MATCH([@Home], POLLS!$S:$S, 0)) & " " & [@Home], [@Home]),
+
+    [@League]="NCAA Softball",
+    IFERROR("#" & INDEX(POLLS!$W:$W, MATCH([@Visitor], POLLS!$V:$V, 0)) & " " & [@Visitor], [@Visitor]) & " at " & IFERROR("#" & INDEX(POLLS!$W:$W, MATCH([@Home], POLLS!$V:$V, 0)) & " " & [@Home], [@Home]),
 
     TRUE,
     [@Visitor] & " at " & [@Home]
 )
-
-
-
