@@ -121,9 +121,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!isOpen) {
         menuEl.classList.add("show");
         btnEl.setAttribute("aria-expanded", "true");
-        if (searchInputEl) {
-          setTimeout(() => searchInputEl.focus(), 10);
-        }
+        // if (searchInputEl) {
+        //   setTimeout(() => searchInputEl.focus(), 10);
+        // }
       }
     });
 
