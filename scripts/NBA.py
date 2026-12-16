@@ -3,6 +3,8 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from datetime import datetime, timedelta, timezone
 
+# Actual endpoint URL and references hidden for privacy
+
 # Establish the Central Time Zone rules
 try:
     from zoneinfo import ZoneInfo
@@ -11,7 +13,7 @@ except (ImportError, Exception):
     import pytz
     central_tz = pytz.timezone("America/Chicago")
 
-def fetch_espn_week_data():
+def fetch_sportssite_week_data():
     all_events = []
     # Determine today's date in Central Time (or system local time)
     base_date = datetime.now(central_tz).date()
@@ -21,7 +23,7 @@ def fetch_espn_week_data():
         target_date = base_date + timedelta(days=i)
         today = target_date.strftime("%Y%m%d")
         
-        url = f"https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?seasontype=2&limit=499&dates={today}"
+        url = f"https://site/endpoint/dates={today}" # Actual endpoint site URL protected for privacy
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         }
@@ -64,7 +66,7 @@ def process_and_export_to_excel(json_data, filename="allSportsDataPulls/NBA.xlsx
     ]
     ws.append(headers)
     
-    # Apply standard professional styling to headers
+    # Apply styling to headers
     header_fill = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
     header_font = Font(color="FFFFFF", bold=True)
     for col_num in range(1, len(headers) + 1):
@@ -159,8 +161,8 @@ def process_and_export_to_excel(json_data, filename="allSportsDataPulls/NBA.xlsx
     print(f"Success! Exported {len(events)} broadcast schedules across 7 days to '{filename}'.")
 
 if __name__ == "__main__":
-    print("Fetching live 7-day data from ESPN NBA API...")
-    data = fetch_espn_week_data()
+    print("Fetching live 7-day data from sportssite NBA API...")
+    data = fetch_sportssite_week_data()
     
     if data:
         process_and_export_to_excel(data)
