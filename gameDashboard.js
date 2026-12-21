@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
     "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
     "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
-    "Scripps", "Hudl.com", "Midco/NCHC.tv", "NBCSN Phil+", "MSGSN", "CARNHL"
+    "Scripps", "Hudl.com", "Midco/NCHC.tv", "NBCSN Phil+", "MSGSN", "CARNHL", "WSN"
   ];
 
   const SHARED_X_AXIS_VALS = [
@@ -1112,6 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const LEAGUE_COLORS = {  // Add any future exact League overrides here
     "NCAA Football (Bowl)": "#a7a4a4",
     "NCAA Football (CFP)": "#D4AF37",
+    "NCAA Football (FCS)": "#0f7cc1",
     "NASCAR": "#E4002B",
     "Formula 1": "#fe1d00",
     "UFC": "#d20a0a",
@@ -1119,7 +1120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "WTGL": "#ec2c3f",
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
-    "NCAA Volleyball (W)": "#0f7cc1",
+    // "NCAA Volleyball (W)": "#0f7cc1",
     "Alpine Ski (M)": "#89cff0",
     "Alpine Ski (W)": "#89cff0"
   };
@@ -1132,17 +1133,20 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
+    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';  // presented by Home Depot color
+
     // if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
 
     // if (/\bvs\b/.test(matchup)) return '#C28C19';
 
-    if (/\bArmy-Navy\b/.test(matchup)) return '#B22234';
+    // if (/\bArmy-Navy\b/.test(matchup)) return '#B22234';
 
-    if (/\bHeisman\b/.test(matchup)) return '#d18d56';
+    // if (/\bHeisman\b/.test(matchup)) return '#d18d56';
 
     // if (/\bBig Ten Championship Pregame\b/.test(matchup)) return '#002a54';
-    if (/\bHome Depot College Football Awards\b/.test(matchup)) return '#f16722';
-    if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';
+    // if (/\bHome Depot College Football Awards\b/.test(matchup)) return '#f16722';
+    if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';  // presented by Home Depot color
+    // if (/\bCollege GameDay\b/.test(matchup)) return '#ed0e21';  // presented by State Farm color
     // if (/\bACC Huddle\b/.test(matchup)) return '#017684';
     // if (/\bSEC Nation\b/.test(matchup)) return '#1d366c';
     // if (/\bB1G Tailgate\b/.test(matchup)) return '#0f87c9';
