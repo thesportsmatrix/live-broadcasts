@@ -65,7 +65,7 @@ const TEAM_COLORS = {
   // M
   "Magic": "#0077C0", "Maine": "#003263", "Mammoth": "#000000", "Maple Leafs": "#00205B", "Marist": "#C8102E", "Mariners": "#0C2C56", "Marlins": "#00A3E0", "Marquette": "#003366",
   "Marshall": "#00B359", "Maryland": "#E21A23", "Maryville": "#C8102E", "Mavericks": "#00538C", "McNeese": "#004B87", "Memphis": "#003087", "Mercer": "#F26522", "Mercyhurst": "#00594E", 
-  "Mercury": "#211747", "Merrimack": "#00205B", "Mets": "#002D72", "Miami": "#F47321", "Miami (OH)": "#C41230", "Michigan": "#00274C", "Michigan State": "#18453B", "Michigan Tech": "#FFCD00",
+  "Mercury": "#211747", "Merrimack": "#00205B", "Mets": "#002D72", "Miami": "#F47321", "Miami (OH)": "#C41230", "Michigan": "#00274C", "Michigan State": "#18453B", "Michigan Tech": "#000000",
   "Middle Tennessee": "#0066CC", "Minnesota": "#7A003C", "Minnesota Duluth": "#4A121A", "Minnesota State": "#4B2E83", "Mississippi State": "#660000", "Missouri": "#000000", 
   "Missouri State": "#5E0009", "Montana": "#660000", "Montana State": "#00205B", "Morehead State": "#002F6C", "Morgan State": "#FF6600", "Murray State": "#002147", "Mystics": "#C8102E",
   "Milwaukee": "#000000", "Maryland Eastern Shore": "#651D32", "Mount St. Mary's": "#002855",
