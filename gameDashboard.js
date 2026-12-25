@@ -1112,6 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const LEAGUE_COLORS = {  // Add any future exact League overrides here
     "NCAA Football (Bowl)": "#a7a4a4",
     "NCAA Football (CFP)": "#D4AF37",
+    "NCAA Football (Pregame)": "#D4AF37",
     "NCAA Football (FCS)": "#0f7cc1",
     "NASCAR": "#E4002B",
     "Formula 1": "#fe1d00",
@@ -1122,7 +1123,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "PGA Tour (Exh.)": "#006747",
     // "NCAA Volleyball (W)": "#0f7cc1",
     "Alpine Ski (M)": "#89cff0",
-    "Alpine Ski (W)": "#89cff0"
+    "Alpine Ski (W)": "#89cff0",
+    // "Horse Racing": "#2a8948"  // if grass track hex color is preferred
   };
 
   function getHomeTeamColor(matchup, league = "") {
@@ -1133,7 +1135,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
-    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';  // presented by Home Depot color
+    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';
 
     // if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
 
@@ -1145,7 +1147,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // if (/\bBig Ten Championship Pregame\b/.test(matchup)) return '#002a54';
     // if (/\bHome Depot College Football Awards\b/.test(matchup)) return '#f16722';
-    if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';  // presented by Home Depot color
+    // if (/\bCollege GameDay\b/.test(matchup)) return '#f16722';  // presented by Home Depot color
     // if (/\bCollege GameDay\b/.test(matchup)) return '#ed0e21';  // presented by State Farm color
     // if (/\bACC Huddle\b/.test(matchup)) return '#017684';
     // if (/\bSEC Nation\b/.test(matchup)) return '#1d366c';
