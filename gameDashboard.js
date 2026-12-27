@@ -1136,7 +1136,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
-    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';
+    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#c2b280';  // Tapeta track color for winter months
+    // if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';  // dirt track color
 
     // if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
 
