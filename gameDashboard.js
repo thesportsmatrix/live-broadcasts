@@ -1121,6 +1121,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "WTGL": "#ec2c3f",
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
+    "WWE": "#000000",
     // "NCAA Volleyball (W)": "#0f7cc1",
     "Alpine Ski (M)": "#89cff0",
     "Alpine Ski (W)": "#89cff0",
