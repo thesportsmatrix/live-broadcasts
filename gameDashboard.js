@@ -1122,6 +1122,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "NHRA": "#ef3a43",
     "PGA Tour (Exh.)": "#006747",
     "WWE": "#000000",
+    "Boxing (M)": "#e83030",
+    "Boxing (W)": "#1c5d99",
     // "NCAA Volleyball (W)": "#0f7cc1",
     "Alpine Ski (M)": "#89cff0",
     "Alpine Ski (W)": "#89cff0",
