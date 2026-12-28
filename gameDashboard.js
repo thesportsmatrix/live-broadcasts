@@ -1125,9 +1125,11 @@ document.addEventListener("DOMContentLoaded", function () {
     "Boxing (M)": "#e83030",
     "Boxing (W)": "#1c5d99",
     // "NCAA Volleyball (W)": "#0f7cc1",
+    "PWHL": "#33058d",
     "Alpine Ski (M)": "#89cff0",
     "Alpine Ski (W)": "#89cff0",
-    // "Horse Racing": "#2a8948"  // if grass track hex color is preferred
+    // "Horse Racing": "#2a8948"  // if turfgrass track hex color is preferred
+    // "Horse Racing": "#c2b280", // if Tapeta track hex color is preferred in winter months
   };
 
   function getHomeTeamColor(matchup, league = "") {
@@ -1138,7 +1140,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return LEAGUE_COLORS[cleanLeague];
     }
 
-    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#c2b280';  // Tapeta track color for winter months
+    if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#c2b280';  // Tapeta track color
     // if (/\bAmerica's Day at the Races\b/.test(matchup)) return '#9b7653';  // dirt track color
 
     // if (/\bMAC Championship\b/.test(matchup)) return '#00a160';
