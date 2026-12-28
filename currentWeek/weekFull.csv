@@ -17,9 +17,9 @@
 "Mon, Dec 28",NCAA Basketball (W),#7 Notre Dame at Pitt,ACCNX,Y,6:00 PM,8:00 PM,ACC,ACC
 "Mon, Dec 28",NCAA Basketball (W),Bethune-Cookman at Miami,ACCNX,N,6:00 PM,8:00 PM,SWAC,ACC
 "Mon, Dec 28",NHL,Red Wings at Sabres,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Atlantic)
-"Mon, Dec 28",NHL,Oilers at Capitals,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
-"Mon, Dec 28",NHL,Predators at FL Panthers,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
 "Mon, Dec 28",NHL,Lightning at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
+"Mon, Dec 28",NHL,Predators at FL Panthers,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
+"Mon, Dec 28",NHL,Oilers at Capitals,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Eastern (Metropolitan)
 "Mon, Dec 28",NCAA Basketball (M),Gardner-Webb at #25 Kentucky,SECN,Y,6:00 PM,8:00 PM,Big South,SEC
 "Mon, Dec 28",NCAA Basketball (M),Jackson State at #19 Ole Miss,SECN+,Y,6:00 PM,8:00 PM,SWAC,SEC
 "Mon, Dec 28",NCAA Basketball (W),South Alabama at Auburn,SECN+,N,6:00 PM,8:00 PM,Sun Belt,SEC
@@ -47,8 +47,8 @@
 "Tue, Dec 29",NCAA Basketball (W),IU Wesleyan at Central Michigan,ESPN+,N,12:00 PM,2:00 PM,MAC,MAC
 "Tue, Dec 29",NCAA Basketball (W),#8 Iowa at #19 Illinois,NBCSN,Y,12:00 PM,2:00 PM,Big Ten,Big Ten
 "Tue, Dec 29",NCAA Football (Bowl),East Carolina vs South Carolina (JLab Birmingham Bowl),ESPN,N,1:00 PM,4:30 PM,American,SEC
-"Tue, Dec 29",NCAA Basketball (M),Texas A&M-Corpus Christi at #3 Houston,ESPN+,Y,1:00 PM,3:00 PM,Southland,Big XII
 "Tue, Dec 29",NCAA Basketball (M),Houston Christian at Oklahoma State,ESPN+,N,1:00 PM,3:00 PM,Southland,Big XII
+"Tue, Dec 29",NCAA Basketball (M),Texas A&M-Corpus Christi at #3 Houston,ESPN+,Y,1:00 PM,3:00 PM,Southland,Big XII
 "Tue, Dec 29",NCAA Basketball (M),Bryant & Stratton (OH) at Ohio,ESPN+,N,2:00 PM,4:00 PM,MAC,MAC
 "Tue, Dec 29",NCAA Basketball (W),#4 USC at Wisconsin,Peacock,Y,2:00 PM,4:00 PM,Big Ten,Big Ten
 "Tue, Dec 29",NCAA Basketball (M),Michigan Dearborn at Central Michigan,ESPN+,N,2:30 PM,4:30 PM,MAC,MAC
@@ -74,11 +74,11 @@
 "Tue, Dec 29",NCAA Basketball (M),Mississippi Valley State at Baylor,ESPN+,N,6:00 PM,8:00 PM,SWAC,Big XII
 "Tue, Dec 29",NCAA Basketball (M),Union Commonwealth (KY) at Miami (OH),ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Tue, Dec 29",NCAA Basketball (W),Saginaw Valley State at Toledo,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
-"Tue, Dec 29",NHL,Blue Jackets at Canadiens,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
 "Tue, Dec 29",NHL,Red Wings at NY Rangers,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Tue, Dec 29",NHL,Hurricanes at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Dec 29",NHL,Predators at Lightning,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
 "Tue, Dec 29",NHL,Stars at Senators,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
+"Tue, Dec 29",NHL,Blue Jackets at Canadiens,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
 "Tue, Dec 29",NBA,Magic at Hornets,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 29",NBA,Bulls at Hawks,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 29",NCAA Basketball (M),North Florida at Georgia,SECN+,N,6:00 PM,8:00 PM,Atlantic Sun,SEC
@@ -102,8 +102,8 @@
 "Tue, Dec 29",NBA,Heat at Mavericks,NBC,Y,7:00 PM,9:30 PM,Eastern Conference,Western Conference
 "Tue, Dec 29",NCAA Basketball (M),Chicago State at Northwestern,NBCSN,N,7:00 PM,9:00 PM,NEC,Big Ten
 "Tue, Dec 29",NCAA Basketball (M),Alcorn State at #8 Vanderbilt,SECN,Y,7:00 PM,9:00 PM,SWAC,SEC
-"Tue, Dec 29",NCAA Basketball (M),Prairie View A&M at #23 Texas A&M,SECN+,Y,7:00 PM,9:00 PM,SWAC,SEC
 "Tue, Dec 29",NCAA Basketball (M),UT Rio Grande Valley at Arkansas,SECN+,N,7:00 PM,9:00 PM,Southland,SEC
+"Tue, Dec 29",NCAA Basketball (M),Prairie View A&M at #23 Texas A&M,SECN+,Y,7:00 PM,9:00 PM,SWAC,SEC
 "Tue, Dec 29",NCAA Basketball (M),East Texas A&M at #2 Texas,SECN+,Y,7:00 PM,9:00 PM,Southland,SEC
 "Tue, Dec 29",NCAA Basketball (M),South Dakota at Iowa,BTN,N,7:30 PM,9:30 PM,Summit League,Big Ten
 "Tue, Dec 29",NCAA Basketball (M),Morgan State at Auburn,SECN+,N,7:30 PM,9:30 PM,MEAC,SEC
@@ -350,14 +350,15 @@
 "Sat, Jan 02",NCAA Hockey (M),RIT at New Hampshire,ESPN+,N,6:00 PM,8:30 PM,AHA,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),#5 Dartmouth at Yale,ESPN+,Y,6:00 PM,8:30 PM,ECAC,ECAC
+"Sat, Jan 02",PWHL,New York Sirens at Vancouver Goldeneyes,ion,Y,6:00 PM,9:00 PM,PWHL,PWHL
 "Sat, Jan 02",NHL,Senators at Capitals,MNMT,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Sabres at Lightning,MSGB,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Sat, Jan 02",NBA,Heat at Pelicans,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Western Conference
 "Sat, Jan 02",NHL,Maple Leafs at Sharks,NBCSBA,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Western (Pacific)
 "Sat, Jan 02",NHL,Predators at Hurricanes,Scripps,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
 "Sat, Jan 02",NCAA Hockey (M),St. Lawrence at Robert Morris,TBA,N,6:00 PM,8:30 PM,ECAC,AHA
-"Sat, Jan 02",NCAA Hockey (M),Alaska at St. Cloud State,TBA,N,6:00 PM,8:30 PM,Independents,NCHC
 "Sat, Jan 02",NCAA Hockey (M),Penn State at Niagara,TBA,N,6:00 PM,8:30 PM,Big Ten,AHA
+"Sat, Jan 02",NCAA Hockey (M),Alaska at St. Cloud State,TBA,N,6:00 PM,8:30 PM,Independents,NCHC
 "Sat, Jan 02",NHL,Flames at Jets,TBA,Y,6:00 PM,8:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NCAA Hockey (M),Lake Superior State at Air Force,TBA,N,6:05 PM,8:35 PM,CCHA,AHA
 "Sat, Jan 02",NCAA Hockey (M),Clarkson at #9 North Dakota,TBA,Y,6:07 PM,8:37 PM,ECAC,NCHC
