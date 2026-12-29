@@ -32,16 +32,16 @@
 "Tue, Dec 29",NCAA Basketball (M),Mississippi Valley State at Baylor,ESPN+,N,6:00 PM,8:00 PM,SWAC,Big XII
 "Tue, Dec 29",NCAA Basketball (W),Saginaw Valley State at Toledo,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Tue, Dec 29",NHL,Red Wings at NY Rangers,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
-"Tue, Dec 29",NHL,Blue Jackets at Canadiens,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
 "Tue, Dec 29",NHL,Stars at Senators,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
+"Tue, Dec 29",NHL,Blue Jackets at Canadiens,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
 "Tue, Dec 29",NHL,Hurricanes at Penguins,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Dec 29",NHL,Predators at Lightning,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
-"Tue, Dec 29",NBA,Bulls at Hawks,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 29",NBA,Magic at Hornets,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
+"Tue, Dec 29",NBA,Bulls at Hawks,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Dec 29",NCAA Basketball (M),Norfolk State at #24 Tennessee,SECN+,Y,6:00 PM,8:00 PM,MEAC,SEC
 "Tue, Dec 29",NCAA Basketball (M),North Florida at Georgia,SECN+,N,6:00 PM,8:00 PM,Atlantic Sun,SEC
-"Tue, Dec 29",NCAA Hockey (M),Lindenwood at #11 Michigan State,TBA,Y,6:00 PM,8:30 PM,Independents,Big Ten
 "Tue, Dec 29",NCAA Hockey (M),LIU at Ferris State,TBA,N,6:00 PM,8:30 PM,Independents,CCHA
+"Tue, Dec 29",NCAA Hockey (M),Lindenwood at #11 Michigan State,TBA,Y,6:00 PM,8:30 PM,Independents,Big Ten
 "Tue, Dec 29",NCAA Basketball (M),Fairleigh Dickinson at Villanova,truTV,N,6:00 PM,8:00 PM,NEC,Big East
 "Tue, Dec 29",NCAA Basketball (M),NC State at #18 Miami,ACCN,Y,7:00 PM,9:00 PM,ACC,ACC
 "Tue, Dec 29",NCAA Basketball (M),UTSA at Minnesota,B1G+,N,7:00 PM,9:00 PM,American,Big Ten
@@ -96,13 +96,13 @@
 "Wed, Dec 30",NCAA Basketball (W),Dordt at North Dakota State,Midco/Summit,N,5:00 PM,7:00 PM,Summit League,Summit League
 "Wed, Dec 30",NCAA Basketball (M),Akron at UMass,TBA,N,5:00 PM,7:00 PM,MAC,MAC
 "Wed, Dec 30",NCAA Basketball (W),UCF at Cincinnati,ESPN+,N,5:30 PM,7:30 PM,Big XII,Big XII
+"Wed, Dec 30",NCAA Football (Pregame),College Football Playoff Pregame,TNT,Y,5:30 PM,6:30 PM,ACC,Big XII
 "Wed, Dec 30",NCAA Basketball (W),Texas Tech at Baylor,ESPN+,N,6:00 PM,8:00 PM,Big XII,Big XII
 "Wed, Dec 30",NCAA Basketball (W),Kansas at #23 West Virginia,ESPN+,Y,6:00 PM,8:00 PM,Big XII,Big XII
 "Wed, Dec 30",NCAA Basketball (W),Arizona at Oklahoma State,ESPN+,N,6:00 PM,8:00 PM,Big XII,Big XII
 "Wed, Dec 30",NHL,Sabres at FL Panthers,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Wed, Dec 30",NCAA Basketball (W),Buena Vista at North Dakota,Midco/Summit,N,6:00 PM,8:00 PM,Summit League,Summit League
 "Wed, Dec 30",NBA,Pelicans at Pistons,Pelicans.com,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
-"Wed, Dec 30",NCAA Football (Pregame),TNT Sports Pregame,TNT,Y,6:00 PM,6:30 PM,ACC,Big XII
 "Wed, Dec 30",NCAA Basketball (M),#6 Duke at Georgia Tech,ESPN,Y,6:30 PM,8:30 PM,ACC,ACC
 "Wed, Dec 30",NCAA Basketball (W),#10 TCU at Iowa State,ESPN+,Y,6:30 PM,8:30 PM,Big XII,Big XII
 "Wed, Dec 30",NHL,Oilers at Bruins,ESPN+,Y,6:30 PM,9:00 PM,Western (Pacific),Eastern (Atlantic)
@@ -132,9 +132,9 @@
 "Thu, Dec 31",NCAA Basketball (W),#18 Virginia Tech at Pitt,ACCNX,Y,1:00 PM,3:00 PM,ACC,ACC
 "Thu, Dec 31",NCAA Football (Bowl),SMU vs #15 UCLA (Old El Paso Sun Bowl),CBS,Y,1:00 PM,4:30 PM,ACC,Big Ten
 "Thu, Dec 31",NHL,Canadiens at Lightning,ESPN+,Y,1:00 PM,3:30 PM,Eastern (Atlantic),Eastern (Atlantic)
+"Thu, Dec 31",NHL,Capitals at Blue Jackets,ESPN+,Y,1:00 PM,3:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Thu, Dec 31",NHL,Penguins at Senators,ESPN+,Y,1:00 PM,3:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
 "Thu, Dec 31",NHL,Hurricanes at Red Wings,ESPN+,Y,1:00 PM,3:30 PM,Eastern (Metropolitan),Eastern (Atlantic)
-"Thu, Dec 31",NHL,Capitals at Blue Jackets,ESPN+,Y,1:00 PM,3:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Thu, Dec 31",NCAA Basketball (M),Concordia (NE) at North Dakota State,Midco/Summit,N,1:00 PM,3:00 PM,Summit League,Summit League
 "Thu, Dec 31",NCAA Basketball (W),#3 Texas at Georgia,SECN+,Y,1:00 PM,3:00 PM,SEC,SEC
 "Thu, Dec 31",NBA,Bucks at Hawks,Bucks App,Y,2:00 PM,4:30 PM,Eastern Conference,Eastern Conference
@@ -172,7 +172,7 @@
 "Thu, Dec 31",NCAA Basketball (W),Arkansas at #13 Vanderbilt,SECN,Y,8:00 PM,10:00 PM,SEC,SEC
 "Thu, Dec 31",NCAA Hockey (M),#18 Colorado College at Alaska Anchorage,TBA,Y,9:00 PM,11:30 PM,NCHC,Independents
 "Fri, Jan 01",NCAA Football (Pregame),College GameDay (Peach Bowl),ESPN,Y,8:00 AM,11:00 AM,Big XII,SEC
-"Fri, Jan 01",NCAA Football (Pregame),TNT Sports Pregame,TNT,Y,10:00 AM,11:00 AM,Big Ten,Independents
+"Fri, Jan 01",NCAA Football (Pregame),College Football Playoff Pregame,TNT,Y,10:00 AM,11:00 AM,Big Ten,Independents
 "Fri, Jan 01",NCAA Basketball (W),#2 Michigan at Purdue,BTN,Y,11:00 AM,1:00 PM,Big Ten,Big Ten
 "Fri, Jan 01",NCAA Hockey (W),St. Thomas-Minnesota at Providence,ESPN+,N,11:00 AM,1:15 PM,WCHA,Hockey East
 "Fri, Jan 01",Horse Racing,America's Day at the Races,FS1,Y,11:00 AM,5:00 PM,Horse Racing,Horse Racing
@@ -185,7 +185,6 @@
 "Fri, Jan 01",NCAA Hockey (W),#14 Brown at Sacred Heart,ESPN+,Y,2:00 PM,4:15 PM,ECAC,NEWHA
 "Fri, Jan 01",NHL,Bruins at Blackhawks,ESPN+,Y,2:00 PM,4:30 PM,Eastern (Atlantic),Western (Central)
 "Fri, Jan 01",NCAA Hockey (W),Union at Syracuse,TBA,N,2:00 PM,4:15 PM,ECAC,AHA
-"Fri, Jan 01",NCAA Football (Pregame),Peach Bowl Pregame,ABC,Y,2:30 PM,3:00 PM,Big XII,SEC
 "Fri, Jan 01",NCAA Football (CFP),#8 BYU vs #1 Georgia (CFP Quarterfinal Peach Bowl),ABC,Y,3:00 PM,6:30 PM,Big XII,SEC
 "Fri, Jan 01",NCAA Basketball (W),Oregon at Penn State,BTN,N,3:00 PM,5:00 PM,Big Ten,Big Ten
 "Fri, Jan 01",NHL,Flyers at Sharks,ESPN+,Y,3:00 PM,5:30 PM,Eastern (Metropolitan),Western (Pacific)
@@ -199,9 +198,8 @@
 "Fri, Jan 01",NHL,Wild at Penguins,MINNHL,Y,5:00 PM,7:30 PM,Western (Central),Eastern (Metropolitan)
 "Fri, Jan 01",NCAA Hockey (M),Stonehill at Notre Dame,TBA,N,5:00 PM,7:30 PM,Independents,Big Ten
 "Fri, Jan 01",NCAA Hockey (W),#15 Colgate at #13 Mercyhurst,TBA,Y,5:00 PM,7:15 PM,ECAC,AHA
-"Fri, Jan 01",NCAA Football (Pregame),Rose Bowl Game Pregame,ESPN,Y,6:00 PM,7:00 PM,SEC,ACC
-"Fri, Jan 01",NCAA Hockey (M),UMass Lowell at Princeton,ESPN+,N,6:00 PM,8:30 PM,Hockey East,ECAC
 "Fri, Jan 01",NCAA Hockey (M),#5 Dartmouth at Brown,ESPN+,Y,6:00 PM,8:30 PM,ECAC,ECAC
+"Fri, Jan 01",NCAA Hockey (M),UMass Lowell at Princeton,ESPN+,N,6:00 PM,8:30 PM,Hockey East,ECAC
 "Fri, Jan 01",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
 "Fri, Jan 01",NCAA Hockey (M),Harvard at Yale,ESPN+,N,6:00 PM,8:30 PM,ECAC,ECAC
 "Fri, Jan 01",NCAA Hockey (M),#18 Colorado College at Alaska Anchorage,TBA,Y,6:00 PM,8:30 PM,NCHC,Independents
@@ -215,6 +213,7 @@
 "Fri, Jan 01",NCAA Hockey (M),Clarkson at #9 North Dakota,TBA,Y,7:07 PM,9:37 PM,ECAC,NCHC
 "Fri, Jan 01",NBA,Mavericks at Rockets,NBA TV,Y,7:30 PM,10:00 PM,Western Conference,Western Conference
 "Fri, Jan 01",NBA,Celtics at Jazz,NBA LP,Y,8:30 PM,11:00 PM,Eastern Conference,Western Conference
+"Sat, Jan 02",Horse Racing,America's Day at the Races,FS1/FS2,Y,10:30 AM,5:00 PM,Horse Racing,Horse Racing
 "Sat, Jan 02",NCAA Football (Bowl),#14 Oklahoma vs #25 Wisconsin (Ethos Citrus Bowl),ABC,Y,11:00 AM,2:30 PM,SEC,Big Ten
 "Sat, Jan 02",NCAA Basketball (M),Rutgers at Purdue,BTN,N,11:00 AM,1:00 PM,Big Ten,Big Ten
 "Sat, Jan 02",NCAA Basketball (M),Georgia Tech at Syracuse,CW,N,11:00 AM,1:00 PM,ACC,ACC
@@ -223,7 +222,6 @@
 "Sat, Jan 02",NCAA Basketball (M),Kansas State at Baylor,ESPN2,N,11:00 AM,1:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Basketball (M),#16 Texas Tech at Cincinnati,FOX,Y,11:00 AM,1:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Basketball (M),Seton Hall at Xavier,FS1,N,11:00 AM,1:00 PM,Big East,Big East
-"Sat, Jan 02",Horse Racing,America's Day at the Races,FS1/FS2,Y,11:00 AM,5:00 PM,Horse Racing,Horse Racing
 "Sat, Jan 02",NCAA Basketball (M),Ohio State at Iowa,NBCSN,N,11:00 AM,1:00 PM,Big Ten,Big Ten
 "Sat, Jan 02",NCAA Basketball (M),#25 Kentucky at Oklahoma,TBA,Y,11:00 AM,1:00 PM,SEC,SEC
 "Sat, Jan 02",NCAA Basketball (M),Clemson at NC State,ACCN,N,12:00 PM,2:00 PM,ACC,ACC
@@ -306,10 +304,10 @@
 "Sat, Jan 02",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),#5 Dartmouth at Yale,ESPN+,Y,6:00 PM,8:30 PM,ECAC,ECAC
 "Sat, Jan 02",NCAA Hockey (M),RIT at New Hampshire,ESPN+,N,6:00 PM,8:30 PM,AHA,Hockey East
-"Sat, Jan 02",NHL,Flames at Jets,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Western (Central)
-"Sat, Jan 02",NHL,Bruins at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Predators at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Maple Leafs at Sharks,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Western (Pacific)
+"Sat, Jan 02",NHL,Flames at Jets,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Western (Central)
+"Sat, Jan 02",NHL,Bruins at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Senators at Capitals,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Blues at Wild,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Western (Central)
 "Sat, Jan 02",NHL,Sabres at Lightning,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Atlantic)
@@ -337,9 +335,9 @@
 "Sat, Jan 02",NCAA Basketball (M),Auburn at #23 Texas A&M,SECN,Y,7:30 PM,9:30 PM,SEC,SEC
 "Sat, Jan 02",NHL,Devils at LA Kings,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sat, Jan 02",NBA,Kings at Suns,NBA LP,Y,8:00 PM,10:30 PM,Western Conference,Western Conference
+"Sat, Jan 02",NHL,Canucks at Mammoth,ESPN+,Y,9:00 PM,11:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NHL,Islanders at Kraken,ESPN+,Y,9:00 PM,11:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sat, Jan 02",NHL,Avalanche at Golden Knights,ESPN+,Y,9:00 PM,11:30 PM,Western (Central),Western (Pacific)
-"Sat, Jan 02",NHL,Canucks at Mammoth,ESPN+,Y,9:00 PM,11:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NCAA Basketball (M),BYU at Arizona State,ESPN2,N,9:00 PM,11:00 PM,Big XII,Big XII
 "Sat, Jan 02",NBA,Celtics at Trail Blazers,NBA TV,Y,9:00 PM,11:30 PM,Eastern Conference,Western Conference
 "Sun, Jan 03",NCAA Basketball (W),Georgia Tech at Virginia,ACCN,N,11:00 AM,1:00 PM,ACC,ACC
