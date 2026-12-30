@@ -3,9 +3,13 @@ document.addEventListener("DOMContentLoaded", function () {
   // ===========================================================================
   // 1. SIDEBAR TOGGLE & RESPONSIVE RESIZE HANDLING
   // ===========================================================================
+  
+  // Cache references to the filter toggle button and sidebar wrapper elements
   const toggleBtn = document.getElementById("toggleFilterBtn");
   const sidebar = document.getElementById("sidebarWrapper");
 
+  
+  // Collapse the sidebar on narrow viewports, flash the toggle button briefly, and resize charts after toggling
   if (toggleBtn && sidebar) {
     if (window.innerWidth < 1200) {
       sidebar.classList.add("collapsed");
@@ -41,17 +45,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // 2. CONSTANTS & DOM ELEMENT CACHE
   // ===========================================================================
 
-  const DIGITAL_NETWORKS = [
-    "ESPN+", "FloHockey", "NCHC.tv", "B1G+", "CCHA TV", "Peacock",
-    "YouTube", "Midco Sports", "USAHockeyTV.com", "[OffAir]", "TBA", "hudl", "NEC FR",
-    "CACC Net", "FloSports", "Prime Video", "ACCNX", "SECN+", "America East", "FloCollege", "MEAC Net", "N/A", "MW+", "-- TBA --", "",
-    "XAVIER+", "NBA LP", "MNMT", "Apple TV", "Patriot League TV", "SLN", "BlazerVision",
-    "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
-    "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
-    "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
-    "Scripps", "Hudl.com", "Midco/NCHC.tv", "NBCSN Phil+", "MSGSN", "CARNHL", "WSN", "MINNHL", "Blues App", "Mammoth+", "CBJNHL"
-  ];
+  // Digital/Streaming networks and team home colors are loaded from digitalNetworks.js and teamColors.js prior to gameDashboard.js
 
+  // Define chart timeline values and their respective labels
   const SHARED_X_AXIS_VALS = [
     0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660,
     720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380,
@@ -63,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '12:00 AM', '1:00 AM', '2:00 AM'
   ];
 
+  // Cache DOM references for filter controls, searchable dropdown menus, and the main search input
   const DOM = {
     dateFilter: document.getElementById("dateFilter"),
     leagueFilter: document.getElementById("leagueFilter"),
@@ -84,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput: document.getElementById("searchInput")
   };
 
+  // Initialize filter modification flags, axis range override, and default multi-facet filter state
   let userHasModifiedFilters = false;
   let currentUserXRange = null;
 
@@ -106,9 +104,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // EXCEL-STYLE DROPDOWN OPEN / CLOSE / OUTSIDE-CLICK HANDLERS
   // ===========================================================================
 
+  // Initialize an Excel-style dropdown and exit early if required DOM elements are missing
   function setupExcelDropdown(dropdownEl, btnEl, menuEl, searchInputEl, clearBtnEl) {
     if (!dropdownEl || !btnEl || !menuEl) return;
 
+    // Toggle this dropdown menu while closing any other open dropdowns and updating aria-expanded state
     btnEl.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = menuEl.classList.contains("show");
@@ -127,10 +127,12 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
+    // Prevent clicks inside the dropdown menu from bubbling up to document-level close handlers
     menuEl.addEventListener("click", (e) => {
       e.stopPropagation();
     });
 
+    // Toggle the clear button visibility on input and reset, re-dispatch, and refocus on click
     if (searchInputEl && clearBtnEl) {
       searchInputEl.addEventListener("input", () => {
         clearBtnEl.classList.toggle("d-none", searchInputEl.value.length === 0);
@@ -144,8 +146,10 @@ document.addEventListener("DOMContentLoaded", function () {
         searchInputEl.focus();
       });
     }
+
   }
 
+  // Wire up the searchable Excel-style dropdowns for the network and matchup filters
   setupExcelDropdown(
     DOM.networkDropdown,
     DOM.networkDropdownBtn,
@@ -162,6 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
     DOM.matchupSearchClear
   );
 
+  // Close all open Excel-style dropdown menus and reset aria-expanded on outside clicks
   document.addEventListener("click", () => {
     document.querySelectorAll(".excel-dropdown-menu.show").forEach(menu => {
       menu.classList.remove("show");
@@ -173,6 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 3. OPTIMIZED TIMEZONE CONVERSION & ROBUST SEASON YEAR MAPPING
   // ===========================================================================
 
+  // Create a 24-hour Intl.DateTimeFormat formatter for numeric date and time parts in America/Chicago CST
   const chicagoFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Chicago',
     year: 'numeric',
@@ -186,6 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const offsetCache = {};
 
+  // Convert a Central Time date and 12-hour time string to epoch milliseconds using a cached DST offset
   function centralDateTimeToEpoch(dateStr, timeStr, defaultYear) {
     if (!dateStr || !timeStr) return 0;
 
@@ -229,6 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return utcGuess - offsetMs;
   }
 
+  // Convert a 12-hour time string (e.g. "11:00 AM") into minutes since midnight
   function timeToMinutes(t) {
     if (!t) return 0;
     const [time, ampm] = t.split(' ');
@@ -243,6 +251,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 4. DATA LOADING & INITIALIZATION WITH CROSS-YEAR RESOLUTION
   // ===========================================================================
 
+  // Load the daily and forward week's schedule CSV, strip UTF-8 BOM headers, and capture the current year for date inference
   d3.csv("currentWeek/weekFull.csv", raw => {
     const clean = {};
     Object.keys(raw).forEach(key => {
@@ -251,12 +260,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     return clean;
   }).then(rawRows => {
+
     const baseSystemYear = new Date().getFullYear();
 
     // Pre-pass to map sequential multi-year schedules accurately across Dec/Jan boundaries
     let rollingYear = baseSystemYear;
     let lastMonth = -1;
 
+    // Infer each row's schedule year and increment across Dec-to-Jan rollovers
     const processedRowsWithYears = rawRows.map(d => {
       let cleanStr = d.Date?.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s*/i, '') || "";
       if (!/\b20\d{2}\b/.test(cleanStr)) {
@@ -273,6 +284,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return { row: d, inferredYear: rollingYear };
     });
 
+    // Convert Central game times to local epochs/minutes, handle overnight rollovers, and normalize fields into gameData
     window.gameData = processedRowsWithYears.map(({ row: d, inferredYear }) => {
       const startEpoch = centralDateTimeToEpoch(d.Date, d.Start_Time, inferredYear);
       const endEpoch = centralDateTimeToEpoch(d.Date, d.End_Time, inferredYear);
@@ -329,6 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
     refreshAllSlicersExcept(null);
     applyFilters();
 
+    // Trigger a delayed resize event and resize visible Plotly charts after initial render
     setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
       const barChart = document.getElementById("barChart");
@@ -339,12 +352,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }, 100);
 
+    // Reset manual zoom, refresh dependent slicers, and re-render charts when the selected date changes
     DOM.dateFilter?.addEventListener("change", () => {
       currentUserXRange = null;
       refreshAllSlicersExcept("date");
       applyFilters();
     });
 
+    // Mark filters as modified, update the Top 25 state, refresh dependent slicers, and re-render charts when toggled
     DOM.rankedFilter?.addEventListener("change", () => {
       userHasModifiedFilters = true;
       filterState.top25Only = DOM.rankedFilter.checked;
@@ -352,16 +367,19 @@ document.addEventListener("DOMContentLoaded", function () {
       applyFilters();
     });
 
+    // Refresh the network slicer options using active non-network filters as the search query changes
     DOM.networkSearchInput?.addEventListener("input", () => {
       const subset = getFilteredDataExcept("network");
       updateNetworkSlicer(subset);
     });
 
+    // Refresh the matchup slicer options using active non-matchup filters as the search query changes
     DOM.matchupSearchInput?.addEventListener("input", () => {
       const subset = getFilteredDataExcept("matchup");
       updateMatchupSlicer(subset);
     });
 
+    // Jump to the first matching date on search input (or reset to the default date), then refresh slicers and charts
     DOM.searchInput?.addEventListener("input", () => {
       userHasModifiedFilters = true;
       currentUserXRange = null;
@@ -395,6 +413,7 @@ document.addEventListener("DOMContentLoaded", function () {
       refreshAllSlicersExcept(null);
       applyFilters();
     });
+
   });
 
   // ===========================================================================
@@ -405,6 +424,7 @@ document.addEventListener("DOMContentLoaded", function () {
     filterState.date = DOM.dateFilter ? DOM.dateFilter.value : null;
     filterState.top25Only = DOM.rankedFilter ? DOM.rankedFilter.checked : false;
 
+    // Sync the league filter state from the DOM while preserving any previously selected leagues not currently rendered
     const leagueAllEl = document.getElementById("league_all");
     if (leagueAllEl) {
       filterState.isLeagueAll = leagueAllEl.checked;
@@ -422,6 +442,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    // Sync the time filter state from the DOM while preserving any previously selected times not currently rendered
     const timeAllEl = document.getElementById("time_all");
     if (timeAllEl) {
       filterState.isTimeAll = timeAllEl.checked;
@@ -439,6 +460,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    // Sync the conference filter state from the DOM while preserving any previously selected conferences not currently rendered
     const confAllEl = document.getElementById("conf_all");
     if (confAllEl) {
       filterState.isConfAll = confAllEl.checked;
@@ -456,6 +478,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    // Sync the network filter state from the DOM while preserving any previously selected networks not currently rendered
     const networkAllEl = document.getElementById("network_all");
     if (networkAllEl) {
       filterState.isNetworkAll = networkAllEl.checked;
@@ -473,6 +496,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    // Sync the matchup filter state from the DOM while preserving any previously selected matchups not currently rendered
     const matchupAllEl = document.getElementById("matchup_all");
     if (matchupAllEl) {
       filterState.isMatchupAll = matchupAllEl.checked;
@@ -489,23 +513,28 @@ document.addEventListener("DOMContentLoaded", function () {
         filterState.matchups = [];
       }
     }
+
   }
 
+  // Sync filter state from the DOM and return the current active selections object
   function getActiveSelections() {
     syncStateFromDOM();
     return filterState;
   }
 
+  // Filter gameData by active selections and search text while bypassing one or more excluded facets
   function getFilteredDataExcept(excludedFilter = null) {
     const state = getActiveSelections();
     const searchQuery = DOM.searchInput ? DOM.searchInput.value.trim().toLowerCase() : "";
 
+    // Check whether a filter name is excluded from the current subset query
     const isExcluded = (name) => {
       if (!excludedFilter) return false;
       if (Array.isArray(excludedFilter)) return excludedFilter.includes(name);
       return excludedFilter === name;
     };
 
+    // Apply date, search, league, Top 25, start-time, conference, network, and matchup filters to gameData
     return window.gameData.filter(d => {
       if (!isExcluded("date") && state.date && d.Date !== state.date) {
         return false;
@@ -564,8 +593,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       return true;
     });
+
   }
 
+  // Scope gameData to the active date, search text, and league selections used to evaluate current ranking availability
   function getRankedScopeData() {
     const state = getActiveSelections();
     const searchQuery = DOM.searchInput ? DOM.searchInput.value.trim().toLowerCase() : "";
@@ -593,6 +624,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Enable or disable the Top 25 toggle based on whether ranked games exist in the current scope
   function updateRankedToggleState(isInit = false) {
     if (!DOM.rankedFilter) return;
 
@@ -614,6 +646,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Render a checkbox filter slicer with a Select All toggle, wire state sync callbacks, and preserve scroll position
   function renderCheckboxSlicer(containerEl, allId, itemClass, allLabel, items, selectedItems, isAllChecked, onChangeCallback) {
     if (!containerEl) return;
 
