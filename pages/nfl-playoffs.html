@@ -122,6 +122,11 @@
       padding: clamp(0.65rem, 1.4vw, 1.35rem) clamp(0.5rem, 1.25vw, 1.25rem);
     }
 
+    /* Hidden on Desktop/Landscape; Shown on Mobile Portrait */
+    .mobile-bracket-hint {
+      display: none;
+    }
+
     /* Horizontal Scroll Wrapper for Mobile Portrait */
     .bracket-scroll-viewport {
       flex: 1 0 auto;
@@ -467,6 +472,18 @@
         border-radius: 10px;
       }
 
+      .mobile-bracket-hint {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.54rem;
+        font-weight: 600;
+        color: var(--gold-bright);
+        padding: 0.02rem 0.12rem 0.16rem;
+        letter-spacing: 0.02em;
+      }
+
       .bracket-scroll-viewport {
         overflow-x: auto;
         overflow-y: visible;
@@ -614,7 +631,8 @@
        PRINT STYLES
        ========================================================================= */
     @media print {
-      .bracket-title-bar {
+      .bracket-title-bar,
+      .mobile-bracket-hint {
         display: none !important;
       }
 
@@ -662,6 +680,10 @@
 
     <!-- Poster Frame -->
     <div class="bracket-poster-frame">
+
+      <div class="mobile-bracket-hint" aria-hidden="true">
+        <span>Swipe ↔ NFC Rounds ↔ Super Bowl ↔ AFC Rounds</span>
+      </div>
 
       <!-- Horizontal Scroll Viewport on Mobile Portrait -->
       <div class="bracket-scroll-viewport">
@@ -952,6 +974,43 @@
 
     </div>
   </div>
+
+  <script>
+    (function () {
+      // 0: NFC WC | 1: NFC Div | 2: NFC Champ | 3: Super Bowl | 4: AFC Champ | 5: AFC Div | 6: AFC WC
+      const DEFAULT_ROUND_INDEX = 0;
+
+      const viewport = document.querySelector('.bracket-scroll-viewport');
+      const grid = document.querySelector('.bracket-tree-grid');
+      if (!viewport || !grid) return;
+
+      const columns = Array.from(grid.children);
+      if (!columns.length) return;
+
+      const mobilePortrait = window.matchMedia('(max-width: 959px) and (orientation: portrait)');
+
+      function applyDefaultBracketScroll(roundIndex = DEFAULT_ROUND_INDEX) {
+        if (!mobilePortrait.matches) {
+          viewport.scrollLeft = 0;
+          return;
+        }
+
+        const clampedIndex = Math.max(0, Math.min(roundIndex, columns.length - 1));
+        const colWidth = columns[0].getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 0;
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        const targetLeft = Math.min((colWidth + gap) * clampedIndex, maxScroll);
+
+        viewport.scrollTo({ left: targetLeft, behavior: 'auto' });
+      }
+
+      window.setBracketDefaultRound = applyDefaultBracketScroll;
+
+      window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => applyDefaultBracketScroll()));
+      window.addEventListener('load', () => applyDefaultBracketScroll(), { once: true });
+      mobilePortrait.addEventListener('change', () => requestAnimationFrame(() => applyDefaultBracketScroll()));
+    })();
+  </script>
 </body>
 
 </html>
