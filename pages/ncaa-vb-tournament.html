@@ -281,36 +281,6 @@
       padding-top: 1rem;
     }
 
-    /* .round-col.side-left .match-card::after {  /* bracket connector dashes
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: calc(-1 * var(--bracket-gap));
-      width: var(--bracket-gap);
-      height: 1.5px;
-      background: rgba(250, 204, 21, 0.55);
-      pointer-events: none;
-    } */
-
-    /* .round-col.r4-left .match-card::after {
-      display: none;
-    } */
-
-    /* .round-col.side-right .match-card::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: calc(-1 * var(--bracket-gap));
-      width: var(--bracket-gap);
-      height: 1.5px;
-      background: rgba(250, 204, 21, 0.55);
-      pointer-events: none;
-    } */
-
-    /* .round-col.r4-right .match-card::before {
-      display: none;
-    } */
-
     /* =========================================================================
        MOBILE PORTRAIT: HORIZONTAL-ONLY BRACKET PANNING + NATIVE PAGE VERTICAL SCROLL
        ========================================================================= */
@@ -769,19 +739,79 @@
 
   <script>
     (function () {
+      // Round offset per quadrant (0 = R1, 1 = R2, 2 = R3, 3 = QF)
+      // Left quadrants scroll left-to-right (cols 0..3); right quadrants anchor from the far-right R1 col (col 7)
+      const DEFAULT_QUADRANT_OFFSETS = {
+        topLeft: 3,
+        topRight: 3,
+        bottomLeft: 3,
+        bottomRight: 3,
+      };
+
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
 
-      function resetBracketViews() {
-        window.scrollTo(0, 0);
-        document.querySelectorAll('.bracket-half-scroll').forEach((el) => {
-          el.scrollLeft = 0;
+      const mobilePortrait = window.matchMedia('(max-width: 959px) and (orientation: portrait)');
+      let currentOffsets = { ...DEFAULT_QUADRANT_OFFSETS };
+
+      function getStepWidth(grid) {
+        const firstCol = grid.querySelector('.round-col');
+        if (!firstCol) return 0;
+        const colWidth = firstCol.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 0;
+        return colWidth + gap;
+      }
+
+      function applyHalfScroll(scrollEl, leftOffset, rightOffset) {
+        if (!scrollEl) return;
+        const grid = scrollEl.querySelector('.bracket-grid');
+        if (!grid) return;
+
+        if (!mobilePortrait.matches) {
+          scrollEl.scrollLeft = 0;
+          return;
+        }
+
+        const step = getStepWidth(grid);
+        const maxScroll = Math.max(0, scrollEl.scrollWidth - scrollEl.clientWidth);
+        if (!step || maxScroll === 0) {
+          scrollEl.scrollLeft = 0;
+          return;
+        }
+
+        const clampedLeft = Math.max(0, Math.min(leftOffset, 3));
+        const clampedRight = Math.max(0, Math.min(rightOffset, 3));
+
+        // Prefer right-quadrant framing when requested, otherwise use left-quadrant framing
+        const target = clampedRight > 0
+          ? maxScroll - step * clampedRight
+          : step * clampedLeft;
+
+        scrollEl.scrollTo({
+          left: Math.max(0, Math.min(target, maxScroll)),
+          behavior: 'auto',
         });
       }
 
-      window.addEventListener('DOMContentLoaded', resetBracketViews);
-      window.addEventListener('pageshow', resetBracketViews);
+      function applyBracketQuadrantViews(overrides = {}) {
+        currentOffsets = { ...currentOffsets, ...overrides };
+        window.scrollTo(0, 0);
+
+        const topScroll = document.querySelector('.top-half-scroll');
+        const bottomScroll = document.querySelector('.bottom-half-scroll');
+
+        applyHalfScroll(topScroll, currentOffsets.topLeft, currentOffsets.topRight);
+        applyHalfScroll(bottomScroll, currentOffsets.bottomLeft, currentOffsets.bottomRight);
+      }
+
+      window.setBracketQuadrantOffsets = function (offsets) {
+        requestAnimationFrame(() => applyBracketQuadrantViews(offsets));
+      };
+
+      window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => applyBracketQuadrantViews()));
+      window.addEventListener('pageshow', () => requestAnimationFrame(() => applyBracketQuadrantViews()));
+      mobilePortrait.addEventListener('change', () => requestAnimationFrame(() => applyBracketQuadrantViews()));
     })();
   </script>
 </body>
