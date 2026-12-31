@@ -1,12 +1,84 @@
 // Digital and streaming networks routed to the lower timeline chart
 
 const DIGITAL_NETWORKS = [
-  "ESPN+", "FloHockey", "NCHC.tv", "B1G+", "CCHA TV", "Peacock",
-  "YouTube", "Midco Sports", "USAHockeyTV.com", "[OffAir]", "TBA", "hudl", "NEC FR",
-  "CACC Net", "FloSports", "Prime Video", "ACCNX", "SECN+", "America East", "FloCollege", "MEAC Net", "N/A", "MW+", "-- TBA --", "",
-  "XAVIER+", "NBA LP", "MNMT", "Apple TV", "Patriot League TV", "SLN", "BlazerVision",
-  "DAZN MIN", "Thunder App", "Pelicans.com", "DAZN MEM", "ClipperVision", "DAZN (YES)",
-  "Bucks App", "Summit", "Suns Live", "MavsTV", "DAZN SAS", "MEAC Network", "DAZN CLE", "Jazz+", "Midco/Summit", "DAZN IND", "NEC Front Row",
-  "Paramount+", "PTB Live", "ESPN Unlmtd", "BDG Sports", "GNAC Net", "NCHC.tv/Midco", "BallerTV", "Netflix", "Spiideo", "FloHoops", "MNMT2",
-  "Scripps", "Hudl.com", "Midco/NCHC.tv", "NBCSN Phil+", "MSGSN", "CARNHL", "WSN", "MINNHL", "Blues App", "Mammoth+", "CBJNHL"
+
+  // 0-9 or other
+  "",
+  "-- TBA --",
+  "[OffAir]",
+
+  // A
+  "ACCNX", "America East", "Apple TV",
+
+  // B
+  "B1G+", "BallerTV", "BDG Sports", "BlazerVision", "Blues App", "Bucks App",
+
+  // C
+  "CACC Net", "CARNHL", "CBJNHL", "CCHA TV", "ClipperVision",
+
+  // D
+  "DAZN (YES)", "DAZN CLE", "DAZN IND", "DAZN MEM", "DAZN MIN", "DAZN SAS",
+
+  // E
+  "ESPN Unlmtd", "ESPN+",
+
+  // F
+  "FloCollege", "FloHockey", "FloHoops", "FloSports",
+
+  // G
+  "GNAC Net",
+
+  // H
+  "hudl", "Hudl.com",
+
+  // I
+
+
+  // J
+  "Jazz+",
+
+  // L
+
+
+  // M
+  "Mammoth+", "MavsTV", "MEAC Net", "MEAC Network", "Midco Sports", "Midco/NCHC.tv", "Midco/Summit", "MINNHL", "MNMT", "MNMT2", "MSGSN", "MW+",
+
+  // N
+  "N/A", "NBA LP", "NBCSN Phil+", "NCHC.tv", "NCHC.tv/Midco", "NEC FR", "NEC Front Row", "Netflix",
+
+  // O
+
+
+  // P
+  "Paramount+", "Patriot League TV", "Peacock", "Pelicans.com", "Prime Video", "PTB Live",
+
+  // Q
+
+
+  // R
+
+
+  // S
+  "Scripps", "SECN+", "SLN", "Spiideo", "Summit", "Suns Live",
+
+  // T
+  "TBA", "Thunder App",
+
+  // U
+  "USAHockeyTV.com",
+
+  // V
+
+
+  // W
+  "WSN",
+
+  // X
+  "XAVIER+",
+
+  // Y
+  "YouTube",
+
+  // Z
+
 ];
