@@ -693,6 +693,33 @@
 
     </div>
   </div>
+
+  <!-- Advance default view deeper into the tournament bracket once earlier rounds have completed -->
+  <script>
+    (function () {
+      const container = document.querySelector('.cfp-scroll-container');
+      const grid = document.querySelector('.cfp-bracket-grid');
+      const firstCol = document.querySelector('.cfp-round-col');
+      if (!container || !grid || !firstCol) return;
+
+      const mobilePortrait = window.matchMedia('(max-width: 959px) and (orientation: portrait)');
+
+      function scrollToQuarterfinals() {
+        if (!mobilePortrait.matches) {
+          container.scrollLeft = 0;
+          return;
+        }
+        const colWidth = firstCol.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 0;
+        container.scrollTo({ left: colWidth + gap, behavior: 'auto' });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(scrollToQuarterfinals));
+      window.addEventListener('load', scrollToQuarterfinals, { once: true });
+      mobilePortrait.addEventListener('change', () => requestAnimationFrame(scrollToQuarterfinals));
+    })();
+  </script>
+  
 </body>
 
 </html>
