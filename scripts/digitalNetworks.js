@@ -62,7 +62,7 @@ const DIGITAL_NETWORKS = [
   "Scripps", "SECN+", "SLN", "Spiideo", "Summit", "Suns Live",
 
   // T
-  "TBA", "Thunder App",
+  "TBA", "Thunder App", "Tennis Chnl",
 
   // U
   "USAHockeyTV.com",
