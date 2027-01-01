@@ -13,24 +13,24 @@
 "Fri, Jan 01",NCAA Hockey (W),#14 Brown at Sacred Heart,ESPN+,Y,2:00 PM,4:15 PM,ECAC,NEWHA
 "Fri, Jan 01",NHL,Bruins at Blackhawks,ESPN+,Y,2:00 PM,4:30 PM,Eastern (Atlantic),Western (Central)
 "Fri, Jan 01",NCAA Hockey (W),Union at Syracuse,TBA,N,2:00 PM,4:15 PM,ECAC,AHA
-"Fri, Jan 01",English Premier League,Everton at Leeds United,USA,N,2:00 PM,4:00 PM,English Premier League,English Premier League
+"Fri, Jan 01",English Premier League,Everton at Leeds United,USA,Y,2:00 PM,4:00 PM,English Premier League,English Premier League
 "Fri, Jan 01",NCAA Football (CFP),#8 BYU vs #1 Georgia (CFP Quarterfinal Peach Bowl),ABC,Y,3:00 PM,6:30 PM,Big XII,SEC
 "Fri, Jan 01",NCAA Basketball (W),Oregon at Penn State,BTN,N,3:00 PM,5:00 PM,Big Ten,Big Ten
 "Fri, Jan 01",NHL,Flyers at Sharks,ESPN+,Y,3:00 PM,5:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Fri, Jan 01",NHL,Devils at Ducks,ESPN+,Y,3:00 PM,5:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Fri, Jan 01",NCAA Basketball (M),Westminster (UT) at #17 Utah State,YouTube,Y,3:00 PM,5:00 PM,Pac-12,Pac-12
-"Fri, Jan 01",NCAA Hockey (M),Bentley at Union,ESPN+,N,4:00 PM,6:30 PM,AHA,ECAC
 "Fri, Jan 01",NCAA Hockey (M),St. Thomas-Minnesota at #1 Providence,ESPN+,Y,4:00 PM,6:30 PM,NCHC,Hockey East
+"Fri, Jan 01",NCAA Hockey (M),Bentley at Union,ESPN+,N,4:00 PM,6:30 PM,AHA,ECAC
 "Fri, Jan 01",NBA,Spurs at Wizards,NBA TV,Y,4:00 PM,6:30 PM,Western Conference,Eastern Conference
-"Fri, Jan 01",NCAA Hockey (W),Maine at Dartmouth,ESPN+,N,5:00 PM,7:15 PM,Hockey East,ECAC
 "Fri, Jan 01",NCAA Hockey (W),RIT at New Hampshire,ESPN+,N,5:00 PM,7:15 PM,AHA,Hockey East
+"Fri, Jan 01",NCAA Hockey (W),Maine at Dartmouth,ESPN+,N,5:00 PM,7:15 PM,Hockey East,ECAC
 "Fri, Jan 01",NHL,Wild at Penguins,MINNHL,Y,5:00 PM,7:30 PM,Western (Central),Eastern (Metropolitan)
 "Fri, Jan 01",NCAA Hockey (M),Stonehill at Notre Dame,TBA,N,5:00 PM,7:30 PM,Independents,Big Ten
 "Fri, Jan 01",NCAA Hockey (W),#15 Colgate at #13 Mercyhurst,TBA,Y,5:00 PM,7:15 PM,ECAC,AHA
+"Fri, Jan 01",NCAA Hockey (M),UMass Lowell at Princeton,ESPN+,N,6:00 PM,8:30 PM,Hockey East,ECAC
+"Fri, Jan 01",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
 "Fri, Jan 01",NCAA Hockey (M),#5 Dartmouth at Brown,ESPN+,Y,6:00 PM,8:30 PM,ECAC,ECAC
 "Fri, Jan 01",NCAA Hockey (M),Harvard at Yale,ESPN+,N,6:00 PM,8:30 PM,ECAC,ECAC
-"Fri, Jan 01",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
-"Fri, Jan 01",NCAA Hockey (M),UMass Lowell at Princeton,ESPN+,N,6:00 PM,8:30 PM,Hockey East,ECAC
 "Fri, Jan 01",NCAA Hockey (M),#18 Colorado College at Alaska Anchorage,TBA,Y,6:00 PM,8:30 PM,NCHC,Independents
 "Fri, Jan 01",NCAA Hockey (M),#6 Denver at Bowling Green,TBA,Y,6:07 PM,8:37 PM,NCHC,CCHA
 "Fri, Jan 01",NBA,Clippers at Raptors,ClipperVision,Y,6:30 PM,9:00 PM,Western Conference,Eastern Conference
@@ -43,12 +43,14 @@
 "Fri, Jan 01",NBA,Celtics at Jazz,NBA LP,Y,8:30 PM,11:00 PM,Eastern Conference,Western Conference
 "Sat, Jan 02",Alpine Ski (M),Giant Slalom Run 1 at Kranjska Gora (SLO),Peacock,Y,3:00 AM,4:30 AM,FIS World Cup,FIS World Cup
 "Sat, Jan 02",Alpine Ski (M),Giant Slalom Run 2 at Kranjska Gora (SLO),Peacock,Y,6:00 AM,7:00 AM,FIS World Cup,FIS World Cup
-"Sat, Jan 02",English Premier League,Manchester United at Brighton & Hove Albion,USA,N,6:30 AM,8:30 AM,English Premier League,English Premier League
-"Sat, Jan 02",English Premier League,Fulham at Nottingham Forest,Peacock,N,9:00 AM,11:00 AM,English Premier League,English Premier League
-"Sat, Jan 02",English Premier League,Crystal Palace at Brentford,Peacock,N,9:00 AM,11:00 AM,English Premier League,English Premier League
-"Sat, Jan 02",English Premier League,Ipswich Town at Arsenal,Peacock,N,9:00 AM,11:00 AM,English Premier League,English Premier League
-"Sat, Jan 02",English Premier League,Hull City at Sunderland,Peacock,N,9:00 AM,11:00 AM,English Premier League,English Premier League
-"Sat, Jan 02",English Premier League,Coventry City at Liverpool,USA,N,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",English Premier League,Manchester United at Brighton & Hove Albion,USA,Y,6:30 AM,8:30 AM,English Premier League,English Premier League
+"Sat, Jan 02",LALIGA,Atlético Madrid at Rayo Vallecano,ESPN+,Y,7:00 AM,9:15 AM,LALIGA,LALIGA
+"Sat, Jan 02",English Premier League,Crystal Palace at Brentford,Peacock,Y,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",English Premier League,Hull City at Sunderland,Peacock,Y,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",English Premier League,Fulham at Nottingham Forest,Peacock,Y,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",English Premier League,Ipswich Town at Arsenal,Peacock,Y,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",English Premier League,Coventry City at Liverpool,USA,Y,9:00 AM,11:00 AM,English Premier League,English Premier League
+"Sat, Jan 02",LALIGA,Valencia at Levante,ESPN+,Y,9:15 AM,11:30 AM,LALIGA,LALIGA
 "Sat, Jan 02",Horse Racing,America's Day at the Races,FS1/FS2,Y,10:30 AM,5:00 PM,Horse Racing,Horse Racing
 "Sat, Jan 02",NCAA Football (Bowl),#14 Oklahoma vs #25 Wisconsin (Ethos Citrus Bowl),ABC,Y,11:00 AM,2:30 PM,SEC,Big Ten
 "Sat, Jan 02",NCAA Basketball (M),Rutgers at Purdue,BTN,N,11:00 AM,1:00 PM,Big Ten,Big Ten
@@ -60,12 +62,13 @@
 "Sat, Jan 02",NCAA Basketball (M),Seton Hall at Xavier,FS1,N,11:00 AM,1:00 PM,Big East,Big East
 "Sat, Jan 02",NCAA Basketball (M),Ohio State at Iowa,NBCSN,N,11:00 AM,1:00 PM,Big Ten,Big Ten
 "Sat, Jan 02",PWHL,Ottawa Charge at Boston Fleet,YouTube,Y,11:00 AM,1:30 PM,Eastern,Eastern
-"Sat, Jan 02",English Premier League,Aston Villa at AFC Bournemouth,NBC,N,11:30 AM,1:30 PM,English Premier League,English Premier League
+"Sat, Jan 02",LALIGA,Osasuna at Real Sociedad,ESPN+,Y,11:30 AM,1:45 PM,LALIGA,LALIGA
+"Sat, Jan 02",English Premier League,Aston Villa at AFC Bournemouth,NBC,Y,11:30 AM,1:30 PM,English Premier League,English Premier League
 "Sat, Jan 02",NCAA Basketball (M),Clemson at NC State,ACCN,N,12:00 PM,2:00 PM,ACC,ACC
-"Sat, Jan 02",NCAA Basketball (W),#24 Arizona State at UCF,ESPN+,Y,12:00 PM,2:00 PM,Big XII,Big XII
-"Sat, Jan 02",NCAA Basketball (W),Eastern Michigan at Western Michigan,ESPN+,N,12:00 PM,2:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (W),Central Michigan at Ball State,ESPN+,N,12:00 PM,2:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (W),Bowling Green at Ohio,ESPN+,N,12:00 PM,2:00 PM,MAC,MAC
+"Sat, Jan 02",NCAA Basketball (W),#24 Arizona State at UCF,ESPN+,Y,12:00 PM,2:00 PM,Big XII,Big XII
+"Sat, Jan 02",NCAA Basketball (W),Eastern Michigan at Western Michigan,ESPN+,N,12:00 PM,2:00 PM,MAC,MAC
 "Sat, Jan 02",NHL,Canadiens at FL Panthers,ESPN+,Y,12:00 PM,2:30 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Sat, Jan 02",NBA,Cavaliers at Hornets,NBA LP,Y,12:00 PM,2:30 PM,Eastern Conference,Eastern Conference
 "Sat, Jan 02",NCAA Basketball (M),Georgia at #19 Ole Miss,SECN,Y,12:00 PM,2:00 PM,SEC,SEC
@@ -75,10 +78,10 @@
 "Sat, Jan 02",NCAA Basketball (M),Oregon at Penn State,BTN,N,1:00 PM,3:00 PM,Big Ten,Big Ten
 "Sat, Jan 02",NCAA Basketball (M),Eastern Michigan at Miami (OH),CBSSN,N,1:00 PM,3:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (M),#18 Miami at Pitt,ESPN,Y,1:00 PM,3:00 PM,ACC,ACC
-"Sat, Jan 02",NCAA Basketball (M),Ball State at UMass,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (M),Ohio at Bowling Green,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
-"Sat, Jan 02",NCAA Basketball (M),Western Michigan at Akron,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
+"Sat, Jan 02",NCAA Basketball (M),Ball State at UMass,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (M),Buffalo at Kent State,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
+"Sat, Jan 02",NCAA Basketball (M),Western Michigan at Akron,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Basketball (W),Miami (OH) at Buffalo,ESPN+,N,1:00 PM,3:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Hockey (W),#1 Ohio State at #12 Yale,ESPN+,Y,1:00 PM,3:15 PM,WCHA,ECAC
 "Sat, Jan 02",NCAA Hockey (W),RIT at New Hampshire,ESPN+,N,1:00 PM,3:15 PM,AHA,Hockey East
@@ -89,11 +92,12 @@
 "Sat, Jan 02",NCAA Basketball (M),Cal at #6 Duke,CW,Y,1:15 PM,3:15 PM,ACC,ACC
 "Sat, Jan 02",NCAA Hockey (M),Bemidji State at Minnesota,B1G+,N,2:00 PM,4:30 PM,CCHA,Big Ten
 "Sat, Jan 02",NCAA Hockey (W),#11 Cornell at #7 Penn State,B1G+,Y,2:00 PM,4:15 PM,ECAC,AHA
+"Sat, Jan 02",LALIGA,Barcelona at Espanyol,ESPN+,Y,2:00 PM,4:15 PM,LALIGA,LALIGA
 "Sat, Jan 02",NCAA Basketball (M),Toledo at Central Michigan,ESPN+,N,2:00 PM,4:00 PM,MAC,MAC
 "Sat, Jan 02",NCAA Hockey (M),#13 Merrimack at UConn,ESPN+,Y,2:00 PM,4:30 PM,Hockey East,Hockey East
 "Sat, Jan 02",NCAA Hockey (W),Syracuse at Union,ESPN+,N,2:00 PM,4:15 PM,AHA,ECAC
-"Sat, Jan 02",NCAA Hockey (W),LIU at Harvard,ESPN+,N,2:00 PM,4:15 PM,NEWHA,ECAC
 "Sat, Jan 02",NCAA Hockey (W),St. Anselm at Dartmouth,ESPN+,N,2:00 PM,4:15 PM,NEWHA,ECAC
+"Sat, Jan 02",NCAA Hockey (W),LIU at Harvard,ESPN+,N,2:00 PM,4:15 PM,NEWHA,ECAC
 "Sat, Jan 02",NCAA Basketball (W),Black Hills State at South Dakota State,Midco/Summit,N,2:00 PM,4:00 PM,Summit League,Summit League
 "Sat, Jan 02",NCAA Basketball (M),St. Olaf at St. Thomas-Minnesota,Summit,N,2:00 PM,4:00 PM,Summit League,Summit League
 "Sat, Jan 02",NCAA Hockey (W),Minnesota State at Lindenwood,TBA,N,2:00 PM,4:15 PM,WCHA,AHA
@@ -103,22 +107,22 @@
 "Sat, Jan 02",NCAA Basketball (M),#5 Michigan State at #20 Nebraska,CBS,Y,2:45 PM,4:45 PM,Big Ten,Big Ten
 "Sat, Jan 02",NCAA Football (CFP),#5 Texas vs #4 Wake Forest (CFP Quarterfinal Rose Bowl Game),ABC,Y,3:00 PM,6:30 PM,SEC,ACC
 "Sat, Jan 02",NCAA Basketball (W),#20 Maryland at #17 Ohio State,BTN,Y,3:00 PM,5:00 PM,Big Ten,Big Ten
-"Sat, Jan 02",NCAA Basketball (M),#25 Kentucky at Oklahoma,ESPN,Y,3:00 PM,5:00 PM,SEC,SEC
 "Sat, Jan 02",NCAA Football (Bowl),Memphis vs Louisiana Tech (SERVPRO First Responder Bowl),ESPN,N,3:00 PM,6:30 PM,American,Sun Belt
 "Sat, Jan 02",NCAA Basketball (M),Utah at UCF,ESPN+,N,3:00 PM,5:00 PM,Big XII,Big XII
-"Sat, Jan 02",NCAA Basketball (W),Houston at BYU,ESPN+,N,3:00 PM,5:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Basketball (W),UMass at Akron,ESPN+,N,3:00 PM,5:00 PM,MAC,MAC
+"Sat, Jan 02",NCAA Basketball (W),Houston at BYU,ESPN+,N,3:00 PM,5:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Hockey (M),Vermont at RPI,ESPN+,N,3:00 PM,5:30 PM,Hockey East,ECAC
 "Sat, Jan 02",NCAA Hockey (M),UMass Lowell at Princeton,ESPN+,N,3:00 PM,5:30 PM,Hockey East,ECAC
 "Sat, Jan 02",NCAA Basketball (M),North Carolina at Boston College,ESPN2,N,3:00 PM,5:00 PM,ACC,ACC
+"Sat, Jan 02",NCAA Basketball (M),#25 Kentucky at Oklahoma,ESPN2,Y,3:00 PM,5:00 PM,SEC,SEC
 "Sat, Jan 02",NCAA Basketball (M),Missouri at Arkansas,ESPNU,N,3:00 PM,5:00 PM,SEC,SEC
 "Sat, Jan 02",NCAA Hockey (M),Stonehill at Notre Dame,TBA,N,3:00 PM,5:30 PM,Independents,Big Ten
 "Sat, Jan 02",NCAA Football (Bowl),Ohio vs North Dakota State (Snoop Dogg Arizona Bowl),CW,N,3:30 PM,7:00 PM,MAC,Mountain West
 "Sat, Jan 02",NFL,Commanders at Jaguars,NBC,Y,3:30 PM,6:55 PM,NFC East,AFC South
 "Sat, Jan 02",NCAA Basketball (W),Northwestern at #4 USC,B1G+,Y,4:00 PM,6:00 PM,Big Ten,Big Ten
 "Sat, Jan 02",NCAA Basketball (W),Wisconsin at #16 Washington,B1G+,Y,4:00 PM,6:00 PM,Big Ten,Big Ten
-"Sat, Jan 02",NCAA Hockey (M),St. Thomas-Minnesota at #1 Providence,ESPN+,Y,4:00 PM,6:30 PM,NCHC,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),Harvard at Brown,ESPN+,N,4:00 PM,6:30 PM,ECAC,ECAC
+"Sat, Jan 02",NCAA Hockey (M),St. Thomas-Minnesota at #1 Providence,ESPN+,Y,4:00 PM,6:30 PM,NCHC,Hockey East
 "Sat, Jan 02",NBA,Knicks at Nuggets,NBA TV,Y,4:00 PM,6:30 PM,Eastern Conference,Western Conference
 "Sat, Jan 02",NCAA Basketball (M),Ozark Christian at South Dakota,Summit,N,4:00 PM,6:00 PM,Summit League,Summit League
 "Sat, Jan 02",NCAA Hockey (M),Sacred Heart at Canisius,TBA,N,4:00 PM,6:30 PM,AHA,AHA
@@ -136,23 +140,23 @@
 "Sat, Jan 02",NCAA Hockey (M),#6 Denver at Bowling Green,TBA,Y,5:07 PM,7:37 PM,NCHC,CCHA
 "Sat, Jan 02",NCAA Basketball (W),Kansas at Cincinnati,ESPN+,N,5:30 PM,7:30 PM,Big XII,Big XII
 "Sat, Jan 02",NBA,Timberwolves at Pacers,DAZN MIN,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
-"Sat, Jan 02",NCAA Basketball (W),Texas Tech at #10 TCU,ESPN+,Y,6:00 PM,8:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Basketball (W),Kansas State at Utah,ESPN+,N,6:00 PM,8:00 PM,Big XII,Big XII
+"Sat, Jan 02",NCAA Basketball (W),Texas Tech at #10 TCU,ESPN+,Y,6:00 PM,8:00 PM,Big XII,Big XII
 "Sat, Jan 02",NCAA Hockey (M),Bentley at Union,ESPN+,N,6:00 PM,8:30 PM,AHA,ECAC
-"Sat, Jan 02",NCAA Hockey (M),RIT at New Hampshire,ESPN+,N,6:00 PM,8:30 PM,AHA,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),#14 Miami (OH) at Maine,ESPN+,Y,6:00 PM,8:30 PM,NCHC,Hockey East
 "Sat, Jan 02",NCAA Hockey (M),#5 Dartmouth at Yale,ESPN+,Y,6:00 PM,8:30 PM,ECAC,ECAC
+"Sat, Jan 02",NCAA Hockey (M),RIT at New Hampshire,ESPN+,N,6:00 PM,8:30 PM,AHA,Hockey East
+"Sat, Jan 02",NHL,Flames at Jets,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NHL,Blues at Wild,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Western (Central)
 "Sat, Jan 02",NHL,Maple Leafs at Sharks,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Western (Pacific)
-"Sat, Jan 02",NHL,Flames at Jets,ESPN+,Y,6:00 PM,8:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NHL,Bruins at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
-"Sat, Jan 02",NHL,Predators at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Senators at Capitals,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Sat, Jan 02",NHL,Sabres at Lightning,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Atlantic)
+"Sat, Jan 02",NHL,Predators at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
 "Sat, Jan 02",NBA,Heat at Pelicans,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Western Conference
+"Sat, Jan 02",NCAA Hockey (M),St. Lawrence at Robert Morris,TBA,N,6:00 PM,8:30 PM,ECAC,AHA
 "Sat, Jan 02",NCAA Hockey (M),Penn State at Niagara,TBA,N,6:00 PM,8:30 PM,Big Ten,AHA
 "Sat, Jan 02",NCAA Hockey (M),Alaska at St. Cloud State,TBA,N,6:00 PM,8:30 PM,Independents,NCHC
-"Sat, Jan 02",NCAA Hockey (M),St. Lawrence at Robert Morris,TBA,N,6:00 PM,8:30 PM,ECAC,AHA
 "Sat, Jan 02",PWHL,New York Sirens at Vancouver Goldeneyes,YouTube,Y,6:00 PM,8:30 PM,Eastern,Western
 "Sat, Jan 02",NCAA Hockey (M),Lake Superior State at Air Force,TBA,N,6:05 PM,8:35 PM,CCHA,AHA
 "Sat, Jan 02",NCAA Hockey (M),Clarkson at #9 North Dakota,TBA,Y,6:07 PM,8:37 PM,ECAC,NCHC
@@ -173,29 +177,33 @@
 "Sat, Jan 02",NCAA Basketball (M),Auburn at #23 Texas A&M,SECN,Y,7:30 PM,9:30 PM,SEC,SEC
 "Sat, Jan 02",NHL,Devils at LA Kings,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sat, Jan 02",NBA,Kings at Suns,NBA LP,Y,8:00 PM,10:30 PM,Western Conference,Western Conference
-"Sat, Jan 02",NHL,Islanders at Kraken,ESPN+,Y,9:00 PM,11:30 PM,Eastern (Metropolitan),Western (Pacific)
-"Sat, Jan 02",NHL,Canucks at Mammoth,ESPN+,Y,9:00 PM,11:30 PM,Western (Pacific),Western (Central)
 "Sat, Jan 02",NHL,Avalanche at Golden Knights,ESPN+,Y,9:00 PM,11:30 PM,Western (Central),Western (Pacific)
+"Sat, Jan 02",NHL,Canucks at Mammoth,ESPN+,Y,9:00 PM,11:30 PM,Western (Pacific),Western (Central)
+"Sat, Jan 02",NHL,Islanders at Kraken,ESPN+,Y,9:00 PM,11:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sat, Jan 02",NCAA Basketball (M),BYU at Arizona State,ESPN2,N,9:00 PM,11:00 PM,Big XII,Big XII
 "Sat, Jan 02",NBA,Celtics at Trail Blazers,NBA TV,Y,9:00 PM,11:30 PM,Eastern Conference,Western Conference
 "Sun, Jan 03",Alpine Ski (M),Slalom Run 1 at Kranjska Gora (SLO),Peacock,Y,3:00 AM,4:30 AM,FIS World Cup,FIS World Cup
 "Sun, Jan 03",Alpine Ski (M),Slalom Run 2 at Kranjska Gora (SLO),Peacock,Y,6:00 AM,7:00 AM,FIS World Cup,FIS World Cup
-"Sun, Jan 03",English Premier League,Newcastle United at Chelsea,USA,N,8:00 AM,10:00 AM,English Premier League,English Premier League
-"Sun, Jan 03",English Premier League,Tottenham Hotspur at Manchester City,Peacock,N,10:30 AM,12:30 PM,English Premier League,English Premier League
+"Sun, Jan 03",LALIGA,Sevilla at Villarreal,ESPN+,Y,7:00 AM,9:15 AM,LALIGA,LALIGA
+"Sun, Jan 03",English Premier League,Newcastle United at Chelsea,USA,Y,8:00 AM,10:00 AM,English Premier League,English Premier League
+"Sun, Jan 03",LALIGA,Getafe at Real Madrid,ESPN+,Y,9:15 AM,11:30 AM,LALIGA,LALIGA
+"Sun, Jan 03",English Premier League,Tottenham Hotspur at Manchester City,Peacock,Y,10:30 AM,12:30 PM,English Premier League,English Premier League
 "Sun, Jan 03",NCAA Basketball (W),Georgia Tech at Virginia,ACCN,N,11:00 AM,1:00 PM,ACC,ACC
 "Sun, Jan 03",Horse Racing,America's Day at the Races,FS1/FS2,Y,11:00 AM,5:00 PM,Horse Racing,Horse Racing
 "Sun, Jan 03",NCAA Basketball (M),Villanova at Georgetown,NBCSN,N,11:00 AM,1:00 PM,Big East,Big East
 "Sun, Jan 03",NCAA Basketball (W),Auburn at #5 Kentucky,SECN,Y,11:00 AM,1:00 PM,SEC,SEC
+"Sun, Jan 03",LALIGA,Athletic Club at Racing Santander,ESPN+,Y,11:30 AM,1:45 PM,LALIGA,LALIGA
+"Sun, Jan 03",LALIGA,Elche at Málaga,ESPN+,Y,11:30 AM,1:45 PM,LALIGA,LALIGA
 "Sun, Jan 03",NCAA Basketball (W),#13 Vanderbilt at #6 LSU,ABC,Y,12:00 PM,2:00 PM,SEC,SEC
 "Sun, Jan 03",NFL,Steelers at Titans,CBS,Y,12:00 PM,3:25 PM,AFC North,AFC South
-"Sun, Jan 03",NFL,Bills at Dolphins,CBS,Y,12:00 PM,3:25 PM,AFC East,AFC East
 "Sun, Jan 03",NFL,Vikings at NY Jets,CBS,Y,12:00 PM,3:25 PM,NFC North,AFC East
+"Sun, Jan 03",NFL,Bills at Dolphins,CBS,Y,12:00 PM,3:25 PM,AFC East,AFC East
 "Sun, Jan 03",NFL,Seahawks at Panthers,CBS,Y,12:00 PM,3:25 PM,NFC West,NFC South
 "Sun, Jan 03",TGL,The Bay GC vs New York GC,ESPN,Y,12:00 PM,2:00 PM,TGL,TGL
-"Sun, Jan 03",NFL,Colts at Browns,FOX,Y,12:00 PM,3:25 PM,AFC South,AFC North
-"Sun, Jan 03",NFL,NY Giants at Cowboys,FOX,Y,12:00 PM,3:25 PM,NFC East,NFC East
 "Sun, Jan 03",NFL,Rams at Buccaneers,FOX,Y,12:00 PM,3:25 PM,AFC West,NFC South
+"Sun, Jan 03",NFL,NY Giants at Cowboys,FOX,Y,12:00 PM,3:25 PM,NFC East,NFC East
 "Sun, Jan 03",NFL,Saints at Falcons,FOX,Y,12:00 PM,3:25 PM,NFC South,NFC South
+"Sun, Jan 03",NFL,Colts at Browns,FOX,Y,12:00 PM,3:25 PM,AFC South,AFC North
 "Sun, Jan 03",NCAA Basketball (W),Cal at #9 Louisville,ACCN,Y,1:00 PM,3:00 PM,ACC,ACC
 "Sun, Jan 03",NCAA Basketball (W),Pitt at Wake Forest,ACCNX,N,1:00 PM,3:00 PM,ACC,ACC
 "Sun, Jan 03",NCAA Basketball (W),North Carolina at Clemson,CW,N,1:00 PM,3:00 PM,ACC,ACC
@@ -207,6 +215,7 @@
 "Sun, Jan 03",NCAA Basketball (W),#1 South Carolina at #3 Texas,ABC,Y,2:00 PM,4:00 PM,SEC,SEC
 "Sun, Jan 03",NCAA Basketball (W),Stanford at SMU,ACCNX,N,2:00 PM,4:00 PM,ACC,ACC
 "Sun, Jan 03",NCAA Basketball (W),#15 Duke at NC State,ESPN,Y,2:00 PM,4:00 PM,ACC,ACC
+"Sun, Jan 03",LALIGA,Deportivo at Celta Vigo,ESPN+,Y,2:00 PM,4:15 PM,LALIGA,LALIGA
 "Sun, Jan 03",NCAA Hockey (W),LIU at Harvard,ESPN+,N,2:00 PM,4:15 PM,NEWHA,ECAC
 "Sun, Jan 03",NHL,Oilers at Penguins,ESPN+,Y,2:00 PM,4:30 PM,Western (Pacific),Eastern (Metropolitan)
 "Sun, Jan 03",NCAA Basketball (W),Texas A&M at Mississippi State,SECN+,N,2:00 PM,4:00 PM,SEC,SEC
@@ -239,13 +248,14 @@
 "Sun, Jan 03",NBA,Lakers at Raptors,Spectrum,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Sun, Jan 03",NCAA Hockey (M),Lake Superior State at Air Force,TBA,N,6:05 PM,8:35 PM,CCHA,AHA
 "Sun, Jan 03",NCAA Basketball (M),Minnesota at Northwestern,BTN,N,6:30 PM,8:30 PM,Big Ten,Big Ten
-"Sun, Jan 03",NHL,Flyers at Ducks,ESPN+,Y,7:00 PM,9:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sun, Jan 03",NHL,Canucks at Kraken,ESPN+,Y,7:00 PM,9:30 PM,Western (Pacific),Western (Pacific)
+"Sun, Jan 03",NHL,Flyers at Ducks,ESPN+,Y,7:00 PM,9:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Sun, Jan 03",NCAA Basketball (W),#23 West Virginia at Oklahoma State,ESPN2,Y,7:00 PM,9:00 PM,Big XII,Big XII
 "Sun, Jan 03",NBA,Kings at Thunder,NBA LP,Y,7:00 PM,9:30 PM,Western Conference,Western Conference
 "Sun, Jan 03",NFL,Broncos at Patriots,NBC,Y,7:20 PM,10:45 PM,AFC West,AFC East
 "Mon, Jan 04",Alpine Ski (W),Giant Slalom Run 1 at Flachau (AUT),Peacock,Y,10:45 AM,12:15 PM,FIS World Cup,FIS World Cup
 "Mon, Jan 04",Alpine Ski (W),Giant Slalom Run 2 at Flachau (AUT),Peacock,Y,1:45 PM,3:15 PM,FIS World Cup,FIS World Cup
+"Mon, Jan 04",LALIGA,Alavés at Real Betis,ESPN+,Y,2:00 PM,4:15 PM,LALIGA,LALIGA
 "Mon, Jan 04",NBA,Hawks at 76ers,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Mon, Jan 04",NBA,Bulls at Pacers,NBCSN,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Mon, Jan 04",NHL,Jets at Sabres,ESPN+,Y,6:30 PM,9:00 PM,Western (Central),Eastern (Atlantic)
@@ -265,34 +275,34 @@
 "Tue, Jan 05",NCAA Hockey (W),Boston University at #14 Brown,ESPN+,Y,10:30 AM,12:45 PM,Hockey East,ECAC
 "Tue, Jan 05",NCAA Hockey (W),#9 Princeton at Delaware,TBA,Y,10:30 AM,12:45 PM,ECAC,AHA
 "Tue, Jan 05",Alpine Ski (W),Slalom Run 1 at Flachau (AUT),Peacock,Y,11:00 AM,12:30 PM,FIS World Cup,FIS World Cup
-"Tue, Jan 05",English Premier League,Hull City at Nottingham Forest,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Tue, Jan 05",English Premier League,AFC Bournemouth at Brighton & Hove Albion,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Tue, Jan 05",English Premier League,Brentford at Arsenal,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Tue, Jan 05",English Premier League,Aston Villa at Everton,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Tue, Jan 05",English Premier League,AFC Bournemouth at Brighton & Hove Albion,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Tue, Jan 05",English Premier League,Hull City at Nottingham Forest,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Tue, Jan 05",English Premier League,Brentford at Arsenal,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Tue, Jan 05",English Premier League,Aston Villa at Everton,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
 "Tue, Jan 05",Alpine Ski (W),Slalom Run 2 at Flachau (AUT),Peacock,Y,2:00 PM,3:15 PM,FIS World Cup,FIS World Cup
-"Tue, Jan 05",English Premier League,Liverpool at Sunderland,TBA,N,2:15 PM,4:15 PM,English Premier League,English Premier League
+"Tue, Jan 05",English Premier League,Liverpool at Sunderland,TBA,Y,2:15 PM,4:15 PM,English Premier League,English Premier League
 "Tue, Jan 05",NCAA Basketball (M),#10 UCLA at Rutgers,BTN,Y,5:00 PM,7:00 PM,Big Ten,Big Ten
 "Tue, Jan 05",NCAA Basketball (M),Oklahoma State at #22 West Virginia,CBSSN,Y,5:00 PM,7:00 PM,Big XII,Big XII
 "Tue, Jan 05",NCAA Hockey (W),#5 Northeastern at #12 Yale,ESPN+,Y,5:00 PM,7:15 PM,Hockey East,ECAC
 "Tue, Jan 05",NCAA Basketball (M),UMass at Buffalo,ESPN+,N,5:30 PM,7:30 PM,MAC,MAC
 "Tue, Jan 05",NCAA Basketball (M),Washington at #5 Michigan State,FS1,Y,5:30 PM,7:30 PM,Big Ten,Big Ten
 "Tue, Jan 05",NCAA Basketball (M),#18 Miami at Georgia Tech,ACCN,Y,6:00 PM,8:00 PM,ACC,ACC
-"Tue, Jan 05",NCAA Basketball (W),#14 UCLA at Purdue,B1G+,Y,6:00 PM,8:00 PM,Big Ten,Big Ten
 "Tue, Jan 05",NCAA Basketball (W),#20 Maryland at Indiana,B1G+,Y,6:00 PM,8:00 PM,Big Ten,Big Ten
+"Tue, Jan 05",NCAA Basketball (W),#14 UCLA at Purdue,B1G+,Y,6:00 PM,8:00 PM,Big Ten,Big Ten
 "Tue, Jan 05",NBA,Clippers at Magic,ClipperVision,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Tue, Jan 05",NCAA Basketball (M),#6 Duke at Syracuse,ESPN,Y,6:00 PM,8:00 PM,ACC,ACC
-"Tue, Jan 05",NCAA Basketball (M),Eastern Michigan at Western Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
-"Tue, Jan 05",NCAA Basketball (M),Bowling Green at Central Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Tue, Jan 05",NCAA Basketball (M),Miami (OH) at Toledo,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Tue, Jan 05",NCAA Basketball (M),Akron at Ohio,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Tue, Jan 05",NCAA Basketball (M),Eastern Michigan at Western Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
+"Tue, Jan 05",NCAA Basketball (M),Bowling Green at Central Michigan,ESPN+,N,6:00 PM,8:00 PM,MAC,MAC
 "Tue, Jan 05",NCAA Basketball (W),Cincinnati at Texas Tech,ESPN+,N,6:00 PM,8:00 PM,Big XII,Big XII
 "Tue, Jan 05",NCAA Hockey (M),#19 Army at Brown,ESPN+,Y,6:00 PM,8:30 PM,AHA,ECAC
-"Tue, Jan 05",NHL,NY Rangers at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Jan 05",NHL,Blues at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
+"Tue, Jan 05",NHL,NY Rangers at Blue Jackets,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Tue, Jan 05",NCAA Basketball (M),#19 Ole Miss at #25 Kentucky,ESPN2,Y,6:00 PM,8:00 PM,SEC,SEC
 "Tue, Jan 05",NCAA Basketball (M),Wake Forest at SMU,ESPNU,N,6:00 PM,8:00 PM,ACC,ACC
-"Tue, Jan 05",NBA,Hawks at Hornets,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Jan 05",NBA,Raptors at Cavaliers,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
+"Tue, Jan 05",NBA,Hawks at Hornets,NBA LP,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Tue, Jan 05",NCAA Basketball (M),Michigan at #20 Nebraska,NBCSN,Y,6:00 PM,8:00 PM,Big Ten,Big Ten
 "Tue, Jan 05",NCAA Basketball (M),#4 LSU at Alabama,SECN,Y,6:00 PM,8:00 PM,SEC,SEC
 "Tue, Jan 05",NBA,Lakers at Wizards,Spectrum,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
@@ -326,10 +336,10 @@
 "Tue, Jan 05",NBA,Pistons at Kings,NBA LP,Y,9:00 PM,11:30 PM,Eastern Conference,Western Conference
 "Tue, Jan 05",NBA,Suns at Nuggets,NBC,Y,9:00 PM,11:30 PM,Western Conference,Western Conference
 "Tue, Jan 05",NCAA Basketball (M),Iowa State at Colorado,ESPN2,N,10:00 PM,12:00 AM,Big XII,Big XII
-"Wed, Jan 06",English Premier League,Coventry City at Ipswich Town,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Wed, Jan 06",English Premier League,Tottenham Hotspur at Fulham,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Wed, Jan 06",English Premier League,Chelsea at Crystal Palace,TBA,N,1:30 PM,3:30 PM,English Premier League,English Premier League
-"Wed, Jan 06",English Premier League,Manchester City at Leeds United,TBA,N,2:15 PM,4:15 PM,English Premier League,English Premier League
+"Wed, Jan 06",English Premier League,Coventry City at Ipswich Town,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Wed, Jan 06",English Premier League,Tottenham Hotspur at Fulham,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Wed, Jan 06",English Premier League,Chelsea at Crystal Palace,TBA,Y,1:30 PM,3:30 PM,English Premier League,English Premier League
+"Wed, Jan 06",English Premier League,Manchester City at Leeds United,TBA,Y,2:15 PM,4:15 PM,English Premier League,English Premier League
 "Wed, Jan 06",NCAA Basketball (W),Buffalo at UMass,ESPN+,N,5:00 PM,7:00 PM,MAC,MAC
 "Wed, Jan 06",NCAA Basketball (M),Creighton at Seton Hall,Peacock,N,5:00 PM,7:00 PM,Big East,Big East
 "Wed, Jan 06",NCAA Hockey (W),#9 Princeton at #7 Penn State,TBA,Y,5:00 PM,7:15 PM,ECAC,AHA
@@ -347,10 +357,10 @@
 "Wed, Jan 06",PWHL,Vegas Vanguards at Montréal Victoire,YouTube,Y,6:00 PM,8:30 PM,Western,Eastern
 "Wed, Jan 06",NBA,Jazz at Nets,DAZN (YES),Y,6:30 PM,9:00 PM,Western Conference,Eastern Conference
 "Wed, Jan 06",NBA,Thunder at 76ers,ESPN,Y,6:30 PM,9:00 PM,Western Conference,Eastern Conference
-"Wed, Jan 06",NCAA Basketball (W),Utah at #10 TCU,ESPN+,Y,6:30 PM,8:30 PM,Big XII,Big XII
 "Wed, Jan 06",NCAA Basketball (W),Arizona at Kansas,ESPN+,N,6:30 PM,8:30 PM,Big XII,Big XII
-"Wed, Jan 06",NCAA Basketball (W),UCF at Kansas State,ESPN+,N,6:30 PM,8:30 PM,Big XII,Big XII
 "Wed, Jan 06",NCAA Basketball (W),Colorado at Oklahoma State,ESPN+,N,6:30 PM,8:30 PM,Big XII,Big XII
+"Wed, Jan 06",NCAA Basketball (W),Utah at #10 TCU,ESPN+,Y,6:30 PM,8:30 PM,Big XII,Big XII
+"Wed, Jan 06",NCAA Basketball (W),UCF at Kansas State,ESPN+,N,6:30 PM,8:30 PM,Big XII,Big XII
 "Wed, Jan 06",NHL,Bruins at Canadiens,TNT,Y,6:30 PM,9:00 PM,Eastern (Atlantic),Eastern (Atlantic)
 "Wed, Jan 06",NBA,Trail Blazers at Pelicans,BlazerVision,Y,7:00 PM,9:30 PM,Western Conference,Western Conference
 "Wed, Jan 06",NBA,Pacers at Spurs,DAZN IND,Y,7:00 PM,9:30 PM,Eastern Conference,Western Conference
@@ -367,33 +377,33 @@
 "Wed, Jan 06",NCAA Basketball (M),Arkansas at South Carolina,SECN,N,8:00 PM,10:00 PM,SEC,SEC
 "Wed, Jan 06",NHL,Senators at Avalanche,ESPN+,Y,8:30 PM,11:00 PM,Eastern (Atlantic),Western (Central)
 "Wed, Jan 06",NBA,Knicks at Warriors,ESPN,Y,9:00 PM,11:30 PM,Eastern Conference,Western Conference
-"Wed, Jan 06",NHL,Stars at Sharks,ESPN+,Y,9:00 PM,11:30 PM,Western (Central),Western (Pacific)
 "Wed, Jan 06",NHL,Capitals at LA Kings,ESPN+,Y,9:00 PM,11:30 PM,Eastern (Metropolitan),Western (Pacific)
+"Wed, Jan 06",NHL,Stars at Sharks,ESPN+,Y,9:00 PM,11:30 PM,Western (Central),Western (Pacific)
 "Wed, Jan 06",NCAA Basketball (M),Boise State at #17 Utah State,TBA,Y,9:00 PM,11:00 PM,Pac-12,Pac-12
 "Wed, Jan 06",NCAA Basketball (M),San Diego State at Oregon State,TBA,N,9:00 PM,11:00 PM,Pac-12,Pac-12
 "Wed, Jan 06",NCAA Basketball (M),#13 Indiana at Oregon,BTN,Y,9:30 PM,11:30 PM,Big Ten,Big Ten
 "Wed, Jan 06",NCAA Basketball (M),Cincinnati at BYU,FS1,N,9:30 PM,11:30 PM,Big XII,Big XII
 "Wed, Jan 06",NCAA Basketball (M),#12 Kansas at Utah,ESPN2,Y,10:00 PM,12:00 AM,Big XII,Big XII
 "Thu, Jan 07",Horse Racing,America's Day at the Races,FS2,Y,11:00 AM,4:00 PM,Horse Racing,Horse Racing
-"Thu, Jan 07",English Premier League,Newcastle United at Manchester United,TBA,N,2:00 PM,4:00 PM,English Premier League,English Premier League
+"Thu, Jan 07",English Premier League,Newcastle United at Manchester United,TBA,Y,2:00 PM,4:00 PM,English Premier League,English Premier League
 "Thu, Jan 07",NCAA Basketball (W),#9 Louisville at Florida State,ACCN,Y,5:00 PM,7:00 PM,ACC,ACC
-"Thu, Jan 07",NCAA Basketball (W),Pitt at Syracuse,ACCNX,N,5:00 PM,7:00 PM,ACC,ACC
 "Thu, Jan 07",NCAA Basketball (W),#7 Notre Dame at #18 Virginia Tech,ACCNX,Y,5:00 PM,7:00 PM,ACC,ACC
+"Thu, Jan 07",NCAA Basketball (W),Pitt at Syracuse,ACCNX,N,5:00 PM,7:00 PM,ACC,ACC
 "Thu, Jan 07",NCAA Basketball (W),SMU at Boston College,TBA,N,5:00 PM,7:00 PM,ACC,ACC
 "Thu, Jan 07",NCAA Basketball (W),Clemson at Georgia Tech,ACCNX,N,6:00 PM,8:00 PM,ACC,ACC
 "Thu, Jan 07",NBA,Cavaliers at Magic,DAZN CLE,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Thu, Jan 07",NHL,Blackhawks at NY Rangers,ESPN,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Metropolitan)
+"Thu, Jan 07",NHL,Mammoth at Red Wings,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
 "Thu, Jan 07",NHL,Blue Jackets at Devils,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
 "Thu, Jan 07",NHL,Maple Leafs at Flyers,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Atlantic),Eastern (Metropolitan)
 "Thu, Jan 07",NHL,Penguins at Hurricanes,ESPN+,Y,6:00 PM,8:30 PM,Eastern (Metropolitan),Eastern (Metropolitan)
-"Thu, Jan 07",NHL,Mammoth at Red Wings,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Eastern (Atlantic)
 "Thu, Jan 07",NHL,Predators at Jets,ESPN+,Y,6:00 PM,8:30 PM,Western (Central),Western (Central)
 "Thu, Jan 07",NCAA Basketball (W),Tennessee at #3 Texas,ESPN2,Y,6:00 PM,8:00 PM,SEC,SEC
 "Thu, Jan 07",NCAA Basketball (W),#17 Ohio State at #2 Michigan,Peacock,Y,6:00 PM,8:00 PM,Big Ten,Big Ten
 "Thu, Jan 07",NCAA Basketball (W),#1 South Carolina at Mississippi State,SECN,Y,6:00 PM,8:00 PM,SEC,SEC
-"Thu, Jan 07",NCAA Basketball (W),#13 Vanderbilt at Auburn,SECN+,Y,6:00 PM,8:00 PM,SEC,SEC
-"Thu, Jan 07",NCAA Basketball (W),Georgia at #22 Oklahoma,SECN+,Y,6:00 PM,8:00 PM,SEC,SEC
 "Thu, Jan 07",NCAA Basketball (W),Florida at Alabama,SECN+,N,6:00 PM,8:00 PM,SEC,SEC
+"Thu, Jan 07",NCAA Basketball (W),Georgia at #22 Oklahoma,SECN+,Y,6:00 PM,8:00 PM,SEC,SEC
+"Thu, Jan 07",NCAA Basketball (W),#13 Vanderbilt at Auburn,SECN+,Y,6:00 PM,8:00 PM,SEC,SEC
 "Thu, Jan 07",NBA,Pacers at Hawks,TBA,Y,6:00 PM,8:30 PM,Eastern Conference,Eastern Conference
 "Thu, Jan 07",NBA,Nuggets at Hornets,TBA,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
 "Thu, Jan 07",NBA,Thunder at Wizards,Thunder App,Y,6:00 PM,8:30 PM,Western Conference,Eastern Conference
@@ -411,13 +421,13 @@
 "Thu, Jan 07",NHL,Islanders at Flames,ESPN+,Y,7:00 PM,9:30 PM,Eastern (Metropolitan),Western (Pacific)
 "Thu, Jan 07",NHL,FL Panthers at Oilers,ESPN+,Y,7:00 PM,9:30 PM,Eastern (Atlantic),Western (Pacific)
 "Thu, Jan 07",NCAA Basketball (W),St. Thomas-Minnesota at North Dakota State,Midco Sports,N,7:00 PM,9:00 PM,Summit League,Summit League
-"Thu, Jan 07",NCAA Basketball (W),Kansas City at South Dakota State,Midco/Summit,N,7:00 PM,9:00 PM,Summit League,Summit League
 "Thu, Jan 07",NCAA Basketball (W),Oral Roberts at South Dakota,Midco/Summit,N,7:00 PM,9:00 PM,Summit League,Summit League
 "Thu, Jan 07",NCAA Basketball (W),Omaha at North Dakota,Midco/Summit,N,7:00 PM,9:00 PM,Summit League,Summit League
+"Thu, Jan 07",NCAA Basketball (W),Kansas City at South Dakota State,Midco/Summit,N,7:00 PM,9:00 PM,Summit League,Summit League
 "Thu, Jan 07",NCAA Basketball (M),North Dakota at Omaha,Summit,N,7:00 PM,9:00 PM,Summit League,Summit League
-"Thu, Jan 07",NCAA Basketball (M),South Dakota State at Kansas City,TBA,N,7:00 PM,9:00 PM,Summit League,Summit League
-"Thu, Jan 07",NCAA Basketball (M),South Dakota at Oral Roberts,TBA,N,7:00 PM,9:00 PM,Summit League,Summit League
 "Thu, Jan 07",NCAA Basketball (M),North Dakota State at St. Thomas-Minnesota,TBA,N,7:00 PM,9:00 PM,Summit League,Summit League
+"Thu, Jan 07",NCAA Basketball (M),South Dakota at Oral Roberts,TBA,N,7:00 PM,9:00 PM,Summit League,Summit League
+"Thu, Jan 07",NCAA Basketball (M),South Dakota State at Kansas City,TBA,N,7:00 PM,9:00 PM,Summit League,Summit League
 "Thu, Jan 07",NBA,Grizzlies at Rockets,DAZN MEM,Y,7:30 PM,10:00 PM,Western Conference,Western Conference
 "Thu, Jan 07",NCAA Basketball (W),NC State at Cal,ACCNX,N,8:00 PM,10:00 PM,ACC,ACC
 "Thu, Jan 07",NHL,Lightning at Canucks,ESPN+,Y,8:00 PM,10:30 PM,Eastern (Atlantic),Western (Pacific)
