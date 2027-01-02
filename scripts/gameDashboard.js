@@ -1161,7 +1161,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "PWHL": "#33058d",
     "Alpine Ski (M)": "#89cff0",
     "Alpine Ski (W)": "#89cff0",
-    "English Premier League": "#3d195b",
+    "English Premier League": "#37003c",
     "LALIGA": "#ff4b44",
     "Tennis (M)": "#95BA00",
     "Tennis (W)": "#95BA00"
