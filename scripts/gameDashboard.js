@@ -1163,7 +1163,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "Alpine Ski (W)": "#89cff0",
     "English Premier League": "#3d195b",
     "LALIGA": "#ff4b44",
-    "Tennis (M)": "#95BA00"
+    "Tennis (M)": "#95BA00",
+    "Tennis (W)": "#95BA00"
     // "Horse Racing": "#2a8948"  // if turfgrass track hex color is preferred
     // "Horse Racing": "#c2b280", // if Tapeta track hex color is preferred in winter months
   };
